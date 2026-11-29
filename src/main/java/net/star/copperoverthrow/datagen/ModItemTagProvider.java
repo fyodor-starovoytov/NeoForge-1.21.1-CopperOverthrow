@@ -30,6 +30,10 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.COPPER_NUGGET.get());
 
         tag(ModTags.Items.CONNECTIBLE_CHAINS_HANGABLE_ITEMS)
+                .add(ModBlocks.LUNAR_WIND_CHIME.get().asItem())
+                .add(ModBlocks.RED_WIND_CHIME.get().asItem())
+                .add(ModBlocks.BAMBOO_WIND_CHIME.get().asItem())
+
                 .add(ModBlocks.COPPER_LANTERN.get().asItem())
                 .add(ModBlocks.EXPOSED_COPPER_LANTERN.get().asItem())
                 .add(ModBlocks.WEATHERED_COPPER_LANTERN.get().asItem())
