@@ -214,34 +214,32 @@ public class ModEvents {
 
     @SubscribeEvent
     public static void onHeadHit(LivingDamageEvent.Pre event) {
-        if (event.getEntity() instanceof LivingEntity victim) {
+        LivingEntity victim = event.getEntity();
+        ItemStack headStack = victim.getItemBySlot(EquipmentSlot.HEAD);
+        for (var entry : headStack.getAttributeModifiers().modifiers()) {
+            if (entry.modifier().is(ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "head_impact_resistance"))) {
 
-            ItemStack headStack = victim.getItemBySlot(EquipmentSlot.HEAD);
-            for (var entry : headStack.getAttributeModifiers().modifiers()) {
-                if (entry.modifier().is(ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "head_impact_resistance"))) {
+                float originalDamage = event.getOriginalDamage();
+                Vec3 sourcePos = event.getSource().getSourcePosition();
+                double deductible = entry.modifier().amount();
 
-                    float originalDamage = event.getOriginalDamage();
-                    Vec3 sourcePos = event.getSource().getSourcePosition();
-                    double deductible = entry.modifier().amount();
+                boolean isFallingBlockDamage = event.getSource().is(DamageTypes.FALLING_ANVIL)
+                        || event.getSource().is(DamageTypes.FALLING_STALACTITE)
+                        || event.getSource().is(DamageTypes.FALLING_BLOCK);
 
-                    boolean isFallingBlockDamage = event.getSource().is(DamageTypes.FALLING_ANVIL)
-                            || event.getSource().is(DamageTypes.FALLING_STALACTITE)
-                            || event.getSource().is(DamageTypes.FALLING_BLOCK);
+                boolean isElytraCrash = event.getSource().is(DamageTypes.FLY_INTO_WALL);
 
-                    boolean isElytraCrash = event.getSource().is(DamageTypes.FLY_INTO_WALL);
+                boolean isMaceSmashFromAbove = sourcePos != null
+                        && event.getSource().getWeaponItem() != null
+                        && event.getSource().getWeaponItem().is(Items.MACE)
+                        && sourcePos.y() >= victim.getY() + 1.11;
 
-                    boolean isMaceSmashFromAbove = sourcePos != null
-                            && event.getSource().getWeaponItem() != null
-                            && event.getSource().getWeaponItem().is(Items.MACE)
-                            && sourcePos.y() >= victim.getY() + 1.11;
-
-                    if (isFallingBlockDamage || isMaceSmashFromAbove || isElytraCrash) {
-                        event.setNewDamage((float) (originalDamage * (1.0F - deductible)));
-                        if (isMaceSmashFromAbove) {
-                            Level level = victim.level();
-                            if (!level.isClientSide) {
-                                level.playSound(null, victim.getOnPos(), ModSounds.CRASH_HELMET_BONK.get(), SoundSource.PLAYERS);
-                            }
+                if (isFallingBlockDamage || isMaceSmashFromAbove || isElytraCrash) {
+                    event.setNewDamage((float) (originalDamage * (1.0F - deductible)));
+                    if (isMaceSmashFromAbove) {
+                        Level level = victim.level();
+                        if (!level.isClientSide) {
+                            level.playSound(null, victim.getOnPos(), ModSounds.CRASH_HELMET_BONK.get(), SoundSource.PLAYERS);
                         }
                     }
                 }
