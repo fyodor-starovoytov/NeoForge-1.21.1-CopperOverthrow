@@ -2,6 +2,7 @@ package net.star.copperoverthrow;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -63,7 +64,7 @@ public class CopperOverthrow {
 
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.accept(ModBlocks.TAMTAM);
+            event.accept(ModBlocks.LOG_STRIPPER.get(WeatheringCopper.WeatherState.UNAFFECTED, false ));
         }
 
     }

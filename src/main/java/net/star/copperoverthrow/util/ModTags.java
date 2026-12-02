@@ -16,16 +16,6 @@ public class ModTags {
         public static final TagKey<Block> MINEABLE_WITH_HAMMER = createTag(CopperOverthrow.MOD_ID, "mineable_with_hammer");
         public static final TagKey<Block> MINEABLE_WITH_CROWBAR = createTag(CopperOverthrow.MOD_ID, "mineable_with_crowbar");
 
-        public static final TagKey<Block> RAIN_DRUMS = createTag("c", "musical_blocks/rain_drums");
-        public static final TagKey<Block> PLATES = createTag("c", "musical_blocks/plates");
-        public static final TagKey<Block> WIND_CHIMES = createTag("c", "musical_blocks/wind_chimes");
-        public static final TagKey<Block> KITCHEN_BELLS = createTag("c", "musical_blocks/bells/kitchen_bells");
-        public static final TagKey<Block> BELLS = createTag("c", "musical_blocks/bells");
-        public static final TagKey<Block> MUSICAL_BLOCKS = createTag("c", "musical_blocks");
-
-        public static final TagKey<Block> COPPER_LANTERNS = createTag("c", "lights/copper_lanterns");
-        public static final TagKey<Block> LIGHTS = createTag("c", "lights");
-
         public static final TagKey<Block> LOG_STRIPPING_STATION = createTag(CopperOverthrow.MOD_ID, "log_stripping_stations");
 
         private static TagKey<Block> createTag(String namespace, String path) {
@@ -43,10 +33,6 @@ public class ModTags {
         public static final TagKey<Item> C_COPPER_NUGGETS = createTag("c", "nuggets/copper");
 
         public static final TagKey<Item> HAMMER_ENCHANTABLE = createTag("c", "hammer/enchantable");
-
-        //COMPAT TAGS
-        public static final TagKey<Item> CONNECTIBLE_CHAINS_HANGABLE_ITEMS = createTag("connectiblechains", "hangable_items");
-
 
         private static TagKey<Item> createTag(String namespace, String path) {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath(namespace, path));

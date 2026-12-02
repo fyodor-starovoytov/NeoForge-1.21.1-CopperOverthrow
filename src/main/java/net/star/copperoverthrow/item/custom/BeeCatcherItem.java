@@ -19,7 +19,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.star.copperoverthrow.block.custom.CopperBeeosphereBlock;
 import net.star.copperoverthrow.component.ModDataComponents;
 
 import java.util.ArrayList;
@@ -67,10 +66,6 @@ public class BeeCatcherItem extends Item {
 
         List<CustomData> bees = getBees(stack);
         List<CustomData> remaining = new ArrayList<>(bees);
-
-        if (level.getBlockState(context.getClickedPos()).getBlock() instanceof CopperBeeosphereBlock) {
-            return InteractionResult.SUCCESS;
-        }
 
         if (!(bees.isEmpty()) && !level.isClientSide) {
 

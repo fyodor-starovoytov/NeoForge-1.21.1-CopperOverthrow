@@ -59,43 +59,6 @@ public class ServerConfig {
             .translation("copperoverthrow.config.log_stripper_tool_damage")
             .defineInRange("logStripperToolDamage", 0.5, 0.0, 5.0);
 
-    public static final ModConfigSpec.DoubleValue TAMTAM_BASIC_VOLUME_RADIUS = BUILDER
-            .comment("Tam-Tam's Volume radius (16 blocks * x volume")
-            .translation("copperoverthrow.config.tam_tam_volume")
-            .defineInRange("tamtamVolumeRadius", 8.0, 0.0, 32.0);
-    public static final ModConfigSpec.IntValue TAMTAM_FULL_MOON_VOLUME_RADIUS = BUILDER
-            .comment("Tam-Tam's Volume radius (16 blocks * x volume")
-            .translation("copperoverthrow.config.tam_tam_full_moon_volume")
-            .defineInRange("tamtamMoonVolumeRadius", 2, 0, 32);
-    public static final ModConfigSpec.DoubleValue TAMTAM_FULL_MOON_VOLUME_CHANCE = BUILDER
-            .comment("Tam-Tam's Volume radius (16 blocks * x volume")
-            .translation("copperoverthrow.config.tam_tam_full_moon_chance")
-            .defineInRange("tamtamMoonVolumeChance", 0.02, 0.0, 1.0);
-
-    public static final ModConfigSpec.DoubleValue DESK_BELL_VOLUME_RAIDUS = BUILDER
-            .comment("Desk Bell's Volume radius (16 blocks * x volume")
-            .translation("copperoverthrow.config.kitchen_bell_volume")
-            .defineInRange("kitchenbellVolumeRadius", 1.0, 0.0, 32.0);
-
-    public static final ModConfigSpec.BooleanValue JAMMING = BUILDER
-            .comment("Whether Desk Bell has a small chance to get jammed. Default: TRUE")
-            .translation("copperoverthrow.config.jamming")
-            .define("jamming", true);
-
-    public static final ModConfigSpec.IntValue WIND_CHIME_MAX_ROTATION = BUILDER
-            .comment("Wind Chimes' maximum rotation in degrees on hit")
-            .translation("copperoverthrow.config.wind_chime_max_rotation")
-            .defineInRange("windChimeMaxRotation", 60, 1, 360);
-    public static final ModConfigSpec.DoubleValue WIND_CHIME_IDLE_SOUND_CHANCE = BUILDER
-            .comment("Wind Chimes' probability to play idle sound")
-            .translation("copperoverthrow.config.wind_chime_idle_sound_chance")
-            .defineInRange("windChimeIdleSoundChance", 0.003, 0.0, 1.0);
-
-    public static final ModConfigSpec.IntValue CHIME_CHECK_RANGE = BUILDER
-            .comment("Wind Chimes' check range to see if the chime is open enough to play idle sounds, needs to be walk through to be updated")
-            .translation("copperoverthrow.config.wind_chime_idle_range")
-            .defineInRange("windChimeIdleRange", 12, 0, 20);
-
     public static final ModConfigSpec.BooleanValue GOGGLES_BLINDING = BUILDER
             .comment("Whether Glowing Goggles should blind the wearer in the light. Default: TRUE")
             .translation("copperoverthrow.config.blinding")

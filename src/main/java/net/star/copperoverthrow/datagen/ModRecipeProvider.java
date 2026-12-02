@@ -6,6 +6,7 @@ import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import net.star.copperoverthrow.block.ModBlocks;
@@ -190,58 +191,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_amethyst", has(Tags.Items.GEMS_AMETHYST))
                 .save(recipeOutput);
 
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BAMBOO_WIND_CHIME.get(), 2)
-                .pattern(" C ")
-                .pattern("AAA")
-                .pattern(" A ")
-                .define('C', ItemTags.LOGS)
-                .define('A', Items.BAMBOO)
-                .unlockedBy("has_bamboo", has(Items.BAMBOO)).save(recipeOutput);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.RED_WIND_CHIME.get(), 2)
-                .pattern("BCB")
-                .pattern("AAA")
-                .pattern(" A ")
-                .define('A', Tags.Items.INGOTS_GOLD)
-                .define('B', Items.GOLD_NUGGET)
-                .define('C', Items.RED_WOOL)
-                .unlockedBy("has_gold", has(Items.GOLD_INGOT)).save(recipeOutput);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LUNAR_WIND_CHIME.get(), 2)
-                .pattern(" B ")
-                .pattern("AAA")
-                .pattern(" A ")
-                .define('A', Tags.Items.INGOTS_IRON)
-                .define('B', Tags.Items.GEMS_AMETHYST)
-                .unlockedBy("has_amethyst", has(Items.AMETHYST_SHARD)).save(recipeOutput);
-
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.RAIN_DRUM.get(), 2)
-                .pattern("CBC")
-                .pattern(" A ")
-                .define('A', Tags.Items.INGOTS_IRON)
-                .define('B', Items.NOTE_BLOCK)
-                .define('C', Items.COPPER_BLOCK)
-                .unlockedBy("has_note_block", has(Items.NOTE_BLOCK)).save(recipeOutput);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TINY_RAIN_DRUM.get(), 2)
-                .pattern("C")
-                .pattern("B")
-                .pattern("A")
-                .define('A', Tags.Items.INGOTS_IRON)
-                .define('B', Items.NOTE_BLOCK)
-                .define('C', Items.COPPER_BLOCK)
-                .unlockedBy("has_note_block", has(Items.NOTE_BLOCK)).save(recipeOutput);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LARGE_RAIN_DRUM.get(), 2)
-                .pattern("CBC")
-                .pattern("AAA")
-                .define('A', Items.IRON_INGOT)
-                .define('B', Items.NOTE_BLOCK)
-                .define('C', Items.COPPER_BLOCK)
-                .unlockedBy("has_note_block", has(Items.NOTE_BLOCK)).save(recipeOutput);
-
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.COPPER_SCAFFOLDING.get(), 6)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.COPPER_SCAFFOLDING.get(WeatheringCopper.WeatherState.UNAFFECTED, false), 6)
                 .pattern("ABA")
                 .pattern("A A")
                 .pattern("A A")
@@ -249,31 +199,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('B', Items.COPPER_TRAPDOOR)
                 .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.COPPER_CHAIN.get(), 1)
-                .pattern("B")
-                .pattern("A")
-                .pattern("B")
-                .define('A', Tags.Items.INGOTS_COPPER)
-                .define('B', ModTags.Items.C_COPPER_NUGGETS)
-                .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TAMTAM.get(), 1)
-                .pattern("AA")
-                .pattern("BB")
-                .pattern("BB")
-                .define('A', ModBlocks.COPPER_CHAIN.get())
-                .define('B', Items.COPPER_BLOCK)
-                .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.COPPER_LANTERN.get(), 1)
-                .pattern("AAA")
-                .pattern("ABA")
-                .pattern("AAA")
-                .define('A', ModTags.Items.C_COPPER_NUGGETS)
-                .define('B', Items.TORCH)
-                .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LOG_STRIPPER.get(), 1)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LOG_STRIPPER.get(WeatheringCopper.WeatherState.UNAFFECTED, false), 1)
                 .pattern("BCB")
                 .pattern("AAA")
                 .define('A', Items.COPPER_BLOCK)
@@ -281,27 +207,6 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('C', ItemTags.PLANKS)
                 .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.KITCHEN_BELL.get(), 1)
-                .pattern(" D ")
-                .pattern("CBC")
-                .pattern("AAA")
-                .define('A', Tags.Items.INGOTS_IRON)
-                .define('B', ModTags.Items.C_COPPER_NUGGETS)
-                .define('C', Tags.Items.INGOTS_COPPER)
-                .define('D', Tags.Items.NUGGETS_IRON)
-                .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
-
-/*
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.COPPER_BEEOSPHERE.get(), 1)
-                .pattern("CAC")
-                .pattern("DBD")
-                .pattern("CAC")
-                .define('A', Items.COPPER_BLOCK)
-                .define('B', Items.BEEHIVE)
-                .define('C', Tags.Items.DUSTS_REDSTONE)
-                .define('D', Tags.Items.GLASS_BLOCKS_COLORLESS)
-                .unlockedBy("has_honeycomb", has(Items.HONEYCOMB)).save(recipeOutput);
-*/
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COPPER_COOKIE.get(), 1)
                 .pattern("AAA")
                 .pattern("ABA")
@@ -376,52 +281,11 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(recipeOutput, "copperoverthrow:hologram_from_inverted");
 
 
-//        addWaxingRecipe(recipeOutput, ModBlocks.LOG_STRIPPER.get(), ModBlocks.WAXED_LOG_STRIPPER.get(), "log_stripper");
-//        addWaxingRecipe(recipeOutput, ModBlocks.EXPOSED_LOG_STRIPPER.get(), ModBlocks.WAXED_EXPOSED_LOG_STRIPPER.get(), "exposed_log_stripper");
-//        addWaxingRecipe(recipeOutput, ModBlocks.WEATHERED_LOG_STRIPPER.get(), ModBlocks.WAXED_WEATHERED_LOG_STRIPPER.get(), "weathered_log_stripper");
-//        addWaxingRecipe(recipeOutput, ModBlocks.OXIDIZED_LOG_STRIPPER.get(), ModBlocks.WAXED_OXIDIZED_LOG_STRIPPER.get(), "oxidized_log_stripper");
+        ModBlocks.LOG_STRIPPER.forEachWaxable((unwaxedBlock, waxedBlock) ->
+                addWaxingRecipe(recipeOutput, unwaxedBlock.get(), waxedBlock.get(), unwaxedBlock.getId().getPath()));
 
-        addWaxingRecipe(recipeOutput, ModBlocks.COPPER_SCAFFOLDING.get(), ModBlocks.WAXED_COPPER_SCAFFOLDING.get(), "copper_scaffolding");
-        addWaxingRecipe(recipeOutput, ModBlocks.EXPOSED_COPPER_SCAFFOLDING.get(), ModBlocks.WAXED_EXPOSED_COPPER_SCAFFOLDING.get(), "exposed_copper_scaffolding");
-        addWaxingRecipe(recipeOutput, ModBlocks.WEATHERED_COPPER_SCAFFOLDING.get(), ModBlocks.WAXED_WEATHERED_COPPER_SCAFFOLDING.get(), "weathered_copper_scaffolding");
-        addWaxingRecipe(recipeOutput, ModBlocks.OXIDIZED_COPPER_SCAFFOLDING.get(), ModBlocks.WAXED_OXIDIZED_COPPER_SCAFFOLDING.get(), "oxidized_copper_scaffolding");
-
-        addWaxingRecipe(recipeOutput, ModBlocks.RAIN_DRUM.get(), ModBlocks.WAXED_RAIN_DRUM.get(), "rain_drum");
-        addWaxingRecipe(recipeOutput, ModBlocks.EXPOSED_RAIN_DRUM.get(), ModBlocks.WAXED_EXPOSED_RAIN_DRUM.get(), "exposed_rain_drum");
-        addWaxingRecipe(recipeOutput, ModBlocks.WEATHERED_RAIN_DRUM.get(), ModBlocks.WAXED_WEATHERED_RAIN_DRUM.get(), "weathered_rain_drum");
-        addWaxingRecipe(recipeOutput, ModBlocks.OXIDIZED_RAIN_DRUM.get(), ModBlocks.WAXED_OXIDIZED_RAIN_DRUM.get(), "oxidized_rain_drum");
-
-        addWaxingRecipe(recipeOutput, ModBlocks.TINY_RAIN_DRUM.get(), ModBlocks.WAXED_TINY_RAIN_DRUM.get(), "tiny_rain_drum");
-        addWaxingRecipe(recipeOutput, ModBlocks.EXPOSED_TINY_RAIN_DRUM.get(), ModBlocks.WAXED_EXPOSED_TINY_RAIN_DRUM.get(), "exposed_tiny_rain_drum");
-        addWaxingRecipe(recipeOutput, ModBlocks.WEATHERED_TINY_RAIN_DRUM.get(), ModBlocks.WAXED_WEATHERED_TINY_RAIN_DRUM.get(), "weathered_tiny_rain_drum");
-        addWaxingRecipe(recipeOutput, ModBlocks.OXIDIZED_TINY_RAIN_DRUM.get(), ModBlocks.WAXED_OXIDIZED_TINY_RAIN_DRUM.get(), "oxidized_tiny_rain_drum");
-
-        addWaxingRecipe(recipeOutput, ModBlocks.LARGE_RAIN_DRUM.get(), ModBlocks.WAXED_LARGE_RAIN_DRUM.get(), "large_rain_drum");
-        addWaxingRecipe(recipeOutput, ModBlocks.EXPOSED_LARGE_RAIN_DRUM.get(), ModBlocks.WAXED_EXPOSED_LARGE_RAIN_DRUM.get(), "exposed_large_rain_drum");
-        addWaxingRecipe(recipeOutput, ModBlocks.WEATHERED_LARGE_RAIN_DRUM.get(), ModBlocks.WAXED_WEATHERED_LARGE_RAIN_DRUM.get(), "weathered_large_rain_drum");
-        addWaxingRecipe(recipeOutput, ModBlocks.OXIDIZED_LARGE_RAIN_DRUM.get(), ModBlocks.WAXED_OXIDIZED_LARGE_RAIN_DRUM.get(), "oxidized_large_rain_drum");
-
-        addWaxingRecipe(recipeOutput, ModBlocks.TAMTAM.get(), ModBlocks.WAXED_TAMTAM.get(), "tamtam");
-        addWaxingRecipe(recipeOutput, ModBlocks.EXPOSED_TAMTAM.get(), ModBlocks.WAXED_EXPOSED_TAMTAM.get(), "exposed_tamtam");
-        addWaxingRecipe(recipeOutput, ModBlocks.WEATHERED_TAMTAM.get(), ModBlocks.WAXED_WEATHERED_TAMTAM.get(), "weathered_tamtam");
-        addWaxingRecipe(recipeOutput, ModBlocks.OXIDIZED_TAMTAM.get(), ModBlocks.WAXED_OXIDIZED_TAMTAM.get(), "oxidized_tamtam");
-
-        addWaxingRecipe(recipeOutput, ModBlocks.COPPER_CHAIN.get(), ModBlocks.WAXED_COPPER_CHAIN.get(), "copper_chain");
-        addWaxingRecipe(recipeOutput, ModBlocks.EXPOSED_COPPER_CHAIN.get(), ModBlocks.WAXED_EXPOSED_COPPER_CHAIN.get(), "exposed_copper_chain");
-        addWaxingRecipe(recipeOutput, ModBlocks.WEATHERED_COPPER_CHAIN.get(), ModBlocks.WAXED_WEATHERED_COPPER_CHAIN.get(), "weathered_copper_chain");
-        addWaxingRecipe(recipeOutput, ModBlocks.OXIDIZED_COPPER_CHAIN.get(), ModBlocks.WAXED_OXIDIZED_COPPER_CHAIN.get(), "oxidized_copper_chain");
-
-        addWaxingRecipe(recipeOutput, ModBlocks.COPPER_LANTERN.get(), ModBlocks.WAXED_COPPER_LANTERN.get(), "copper_lantern");
-        addWaxingRecipe(recipeOutput, ModBlocks.EXPOSED_COPPER_LANTERN.get(), ModBlocks.WAXED_EXPOSED_COPPER_LANTERN.get(), "exposed_copper_lantern");
-        addWaxingRecipe(recipeOutput, ModBlocks.WEATHERED_COPPER_LANTERN.get(), ModBlocks.WAXED_WEATHERED_COPPER_LANTERN.get(), "weathered_copper_lantern");
-        addWaxingRecipe(recipeOutput, ModBlocks.OXIDIZED_COPPER_LANTERN.get(), ModBlocks.WAXED_OXIDIZED_COPPER_LANTERN.get(), "oxidized_copper_lantern");
-
-        addWaxingRecipe(recipeOutput, ModBlocks.KITCHEN_BELL.get(), ModBlocks.WAXED_KITCHEN_BELL.get(), "kitchen_bell");
-        addWaxingRecipe(recipeOutput, ModBlocks.EXPOSED_KITCHEN_BELL.get(), ModBlocks.WAXED_EXPOSED_KITCHEN_BELL.get(), "exposed_kitchen_bell");
-        addWaxingRecipe(recipeOutput, ModBlocks.WEATHERED_KITCHEN_BELL.get(), ModBlocks.WAXED_WEATHERED_KITCHEN_BELL.get(), "weathered_kitchen_bell");
-        addWaxingRecipe(recipeOutput, ModBlocks.OXIDIZED_KITCHEN_BELL.get(), ModBlocks.WAXED_OXIDIZED_KITCHEN_BELL.get(), "oxidized_kitchen_bell");
-
-
+        ModBlocks.COPPER_SCAFFOLDING.forEachWaxable((unwaxedBlock, waxedBlock) ->
+                addWaxingRecipe(recipeOutput, unwaxedBlock.get(), waxedBlock.get(), unwaxedBlock.getId().getPath()));
     }
 
 

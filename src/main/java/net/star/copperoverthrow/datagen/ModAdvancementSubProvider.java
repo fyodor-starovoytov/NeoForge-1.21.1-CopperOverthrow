@@ -2,7 +2,6 @@ package net.star.copperoverthrow.datagen;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.core.HolderLookup;
@@ -10,6 +9,7 @@ import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.neoforged.neoforge.common.data.AdvancementProvider;
 import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.block.ModBlocks;
@@ -39,7 +39,7 @@ public class ModAdvancementSubProvider implements AdvancementProvider.Advancemen
         AdvancementHolder copperScaffolding = Advancement.Builder.advancement()
                 .parent(copperIngotAdv)
                 .display(
-                        ModBlocks.COPPER_SCAFFOLDING.get(),
+                        ModBlocks.COPPER_SCAFFOLDING.get(WeatheringCopper.WeatherState.UNAFFECTED, false),
                         Component.translatable("advancements.copperoverthrow.copper_scaffolding.title"),
                         Component.translatable("advancements.copperoverthrow.copper_scaffolding.description"),
                         null,
@@ -48,7 +48,7 @@ public class ModAdvancementSubProvider implements AdvancementProvider.Advancemen
                         true,
                         false
                 )
-                .addCriterion("has_scaffolding", InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.COPPER_SCAFFOLDING.get()))
+                .addCriterion("has_scaffolding", InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.COPPER_SCAFFOLDING.get(WeatheringCopper.WeatherState.UNAFFECTED, false)))
                 .save(saver, ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "copper_scaffolding"), existingFileHelper);
 
         AdvancementHolder artist = Advancement.Builder.advancement()
@@ -85,7 +85,7 @@ public class ModAdvancementSubProvider implements AdvancementProvider.Advancemen
         AdvancementHolder logStripper = Advancement.Builder.advancement()
                 .parent(copperIngotAdv)
                 .display(
-                        ModBlocks.LOG_STRIPPER.get(),
+                        ModBlocks.LOG_STRIPPER.get(WeatheringCopper.WeatherState.UNAFFECTED, false),
                         Component.translatable("advancements.copperoverthrow.log_stripper.title"),
                         Component.translatable("advancements.copperoverthrow.log_stripper.description"),
                         null,
@@ -94,7 +94,7 @@ public class ModAdvancementSubProvider implements AdvancementProvider.Advancemen
                         true,
                         false
                 )
-                .addCriterion("has_stripper", InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.LOG_STRIPPER.get()))
+                .addCriterion("has_stripper", InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.LOG_STRIPPER.get(WeatheringCopper.WeatherState.UNAFFECTED, false)))
                 .save(saver, ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "log_stripper"), existingFileHelper);
 
         AdvancementHolder copperHandsaw = Advancement.Builder.advancement()
@@ -173,96 +173,5 @@ public class ModAdvancementSubProvider implements AdvancementProvider.Advancemen
                 )
                 .addCriterion("has_hammer", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.COPPER_HAMMER.get()))
                 .save(saver, ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "copper_hammer"), existingFileHelper);
-
-        AdvancementHolder musical = Advancement.Builder.advancement()
-                .parent(copperIngotAdv)
-                .display(
-                        ModBlocks.LARGE_RAIN_DRUM,
-                        Component.translatable("advancements.copperoverthrow.musical.title"),
-                        Component.translatable("advancements.copperoverthrow.musical.description"),
-                        null,
-                        AdvancementType.GOAL,
-                        true,
-                        true,
-                        false
-                )
-                .addCriterion("has_musical", InventoryChangeTrigger.TriggerInstance.hasItems(
-                        ModBlocks.RAIN_DRUM.get(),
-                        ModBlocks.TINY_RAIN_DRUM.get(),
-                        ModBlocks.LARGE_RAIN_DRUM.get(),
-                        ModBlocks.TAMTAM.get()))
-                .save(saver, ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "musical"), existingFileHelper);
-
-        AdvancementHolder avatar = Advancement.Builder.advancement()
-                .parent(musical)
-                .display(
-                        ModBlocks.BAMBOO_WIND_CHIME,
-                        Component.translatable("advancements.copperoverthrow.avatar.title"),
-                        Component.translatable("advancements.copperoverthrow.avatar.description"),
-                        null,
-                        AdvancementType.GOAL,
-                        true,
-                        true,
-                        false
-                )
-                .addCriterion("has_avatar", InventoryChangeTrigger.TriggerInstance.hasItems(
-                        ModBlocks.BAMBOO_WIND_CHIME.get(),
-                        ModBlocks.LUNAR_WIND_CHIME.get(),
-                        ModBlocks.RED_WIND_CHIME.get()))
-                .save(saver, ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "avatar"), existingFileHelper);
-
-        AdvancementHolder orchestra = Advancement.Builder.advancement()
-                .parent(musical)
-                .display(
-                        ModBlocks.WAXED_OXIDIZED_LARGE_RAIN_DRUM,
-                        Component.translatable("advancements.copperoverthrow.orchestra.title"),
-                        Component.translatable("advancements.copperoverthrow.orchestra.description"),
-                        null,
-                        AdvancementType.CHALLENGE,
-                        true,
-                        true,
-                        true
-                )
-                .addCriterion("has_orchestra", InventoryChangeTrigger.TriggerInstance.hasItems(
-
-                        ModBlocks.RAIN_DRUM.get(),
-                        ModBlocks.EXPOSED_RAIN_DRUM.get(),
-                        ModBlocks.WEATHERED_RAIN_DRUM.get(),
-                        ModBlocks.OXIDIZED_RAIN_DRUM.get(),
-                        ModBlocks.WAXED_RAIN_DRUM.get(),
-                        ModBlocks.WAXED_EXPOSED_RAIN_DRUM.get(),
-                        ModBlocks.WAXED_WEATHERED_RAIN_DRUM.get(),
-                        ModBlocks.WAXED_OXIDIZED_RAIN_DRUM.get(),
-
-                        ModBlocks.TINY_RAIN_DRUM.get(),
-                        ModBlocks.EXPOSED_TINY_RAIN_DRUM.get(),
-                        ModBlocks.WEATHERED_TINY_RAIN_DRUM.get(),
-                        ModBlocks.OXIDIZED_TINY_RAIN_DRUM.get(),
-                        ModBlocks.WAXED_TINY_RAIN_DRUM.get(),
-                        ModBlocks.WAXED_EXPOSED_TINY_RAIN_DRUM.get(),
-                        ModBlocks.WAXED_WEATHERED_TINY_RAIN_DRUM.get(),
-                        ModBlocks.WAXED_OXIDIZED_TINY_RAIN_DRUM.get(),
-
-                        ModBlocks.LARGE_RAIN_DRUM.get(),
-                        ModBlocks.EXPOSED_LARGE_RAIN_DRUM.get(),
-                        ModBlocks.WEATHERED_LARGE_RAIN_DRUM.get(),
-                        ModBlocks.OXIDIZED_LARGE_RAIN_DRUM.get(),
-                        ModBlocks.WAXED_LARGE_RAIN_DRUM.get(),
-                        ModBlocks.WAXED_EXPOSED_LARGE_RAIN_DRUM.get(),
-                        ModBlocks.WAXED_WEATHERED_LARGE_RAIN_DRUM.get(),
-                        ModBlocks.WAXED_OXIDIZED_LARGE_RAIN_DRUM.get(),
-
-                        ModBlocks.TAMTAM.get(),
-                        ModBlocks.EXPOSED_TAMTAM.get(),
-                        ModBlocks.WEATHERED_TAMTAM.get(),
-                        ModBlocks.OXIDIZED_TAMTAM.get(),
-                        ModBlocks.WAXED_TAMTAM.get(),
-                        ModBlocks.WAXED_EXPOSED_TAMTAM.get(),
-                        ModBlocks.WAXED_WEATHERED_TAMTAM.get(),
-                        ModBlocks.WAXED_OXIDIZED_TAMTAM.get()
-                ))
-                .rewards(AdvancementRewards.Builder.recipe(ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "experience"))
-                        .addExperience(300))
-                .save(saver, ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "orchestra"), existingFileHelper);
     }
 }
