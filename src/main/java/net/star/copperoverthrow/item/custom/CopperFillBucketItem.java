@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -101,45 +102,46 @@ public class CopperFillBucketItem extends AbstractRepairableCopperItem {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
-        BlockPos pos = context.getClickedPos();
-        BlockState clickedBlock = level.getBlockState(pos);
         Player player = context.getPlayer();
-
         if (player == null) {
             return InteractionResult.FAIL;
         }
 
-        ItemStack consumableStack = player.getOffhandItem();
-        if (context.getHand() == InteractionHand.OFF_HAND) {
-            consumableStack = player.getMainHandItem();
-        }
+        InteractionHand bucketHand = context.getHand();
+        InteractionHand offhand = bucketHand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        ItemStack bucketStack = context.getItemInHand();
+        ItemStack offhandStack = player.getItemInHand(offhand);
 
-        if (!(consumableStack.getItem() instanceof BlockItem blockItem)) {
+        boolean isTrowel = offhandStack.getItem() instanceof CopperTrowelItem;
+        if (!isTrowel && !(offhandStack.getItem() instanceof BlockItem)) {
             return InteractionResult.FAIL;
         }
 
-        if (level.isClientSide) {
-            level.playLocalSound(pos, SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 1, 1, false);
-            level.playLocalSound(pos, SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 1, 1, false);
-            return InteractionResult.SUCCESS;
+        List<ItemStack> hotbarBlocks = isTrowel ? CopperTrowelItem.getHotbarBlockItems(player) : List.of();
+        if (isTrowel && hotbarBlocks.isEmpty()) {
+            return InteractionResult.PASS;
         }
 
-        List<BlockPos> blocksToBeFilled = new ArrayList<>();
+        BlockPos clickedPos = context.getClickedPos();
+        boolean isHologram = level.getBlockState(clickedPos).getBlock() instanceof HologramBlock;
+        BlockPos startPos = isHologram ? clickedPos : clickedPos.relative(context.getClickedFace());
+        List<BlockPos> blocksToFill = getBlocksToBeFilled(startPos, level, isHologram);
 
-        if (!(clickedBlock.getBlock() instanceof HologramBlock)) {
-            Direction dir = context.getClickedFace();
-            BlockPos newPos = pos.relative(dir);
-            blocksToBeFilled = new ArrayList<>(getBlocksToBeFilled(newPos, level, false));
+        if (blocksToFill.isEmpty()) {
+            return InteractionResult.PASS;
         }
 
-        if (clickedBlock.getBlock() instanceof HologramBlock) {
-            blocksToBeFilled = new ArrayList<>(getBlocksToBeFilled(pos, level, true));
-        }
+        EquipmentSlot bucketSlot = bucketHand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
+        EquipmentSlot offhandSlot = offhand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
+        boolean placedAny = false;
 
-        ServerLevel serverLevel = (ServerLevel) level;
+        for (BlockPos fillPos : blocksToFill) {
+            if (bucketStack.isEmpty() || offhandStack.isEmpty()) {
+                break;
+            }
 
-        for (BlockPos fillPos : blocksToBeFilled) {
-            if (consumableStack.isEmpty()) {
+            ItemStack stackToPlace = resolveStackToPlace(offhandStack, hotbarBlocks, fillPos);
+            if (!(stackToPlace.getItem() instanceof BlockItem blockItem)) {
                 break;
             }
 
@@ -153,8 +155,8 @@ public class CopperFillBucketItem extends AbstractRepairableCopperItem {
             BlockPlaceContext placeContext = new BlockPlaceContext(
                     level,
                     player,
-                    context.getHand(),
-                    consumableStack,
+                    offhand,
+                    stackToPlace,
                     hitResult
             );
 
@@ -162,23 +164,54 @@ public class CopperFillBucketItem extends AbstractRepairableCopperItem {
                 continue;
             }
 
-            InteractionResult result = blockItem.place(placeContext);
-            if (result.consumesAction()) {
-                //Particles from server to client
-                serverLevel.sendParticles(
-                        new BlockParticleOption(ParticleTypes.BLOCK, blockItem.getBlock().defaultBlockState()),
-                        fillPos.getX() + 0.5, fillPos.getY() + 0.5, fillPos.getZ() + 0.5,
-                        4, 0.2, 0.2, 0.2, 0.05
-                );
-
-                EquipmentSlot slot = context.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
-                context.getItemInHand().hurtAndBreak(1, player, (entity) -> {
-                    entity.broadcastBreakEvent(slot);
-                });
+            if (blockItem.place(placeContext).consumesAction()) {
+                placedAny = true;
+                if (level instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(
+                            new BlockParticleOption(ParticleTypes.BLOCK, blockItem.getBlock().defaultBlockState()),
+                            fillPos.getX() + 0.5, fillPos.getY() + 0.5, fillPos.getZ() + 0.5,
+                            4, 0.2, 0.2, 0.2, 0.05
+                    );
+                    bucketStack.hurtAndBreak(1, player, (entity) -> {
+                        entity.broadcastBreakEvent(bucketHand);
+                    });
+                    if (isTrowel) {
+                        offhandStack.hurtAndBreak(1, player, (entity) -> {
+                            entity.broadcastBreakEvent(offhandSlot);
+                        });
+                    }
+                }
             }
         }
-        return InteractionResult.SUCCESS;
+
+        if (!placedAny) {
+            return InteractionResult.PASS;
+        }
+
+        if (level.isClientSide) {
+            level.playLocalSound(clickedPos, SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 1, 1, false);
+            level.playLocalSound(clickedPos, SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 1, 1, false);
+        } else {
+            player.inventoryMenu.broadcastChanges();
+        }
+
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
+
+    private static ItemStack resolveStackToPlace(ItemStack offhandStack, List<ItemStack> hotbarBlocks, BlockPos pos) {
+        if (!(offhandStack.getItem() instanceof CopperTrowelItem)) {
+            return offhandStack;
+        }
+
+        hotbarBlocks.removeIf(ItemStack::isEmpty);
+        if (hotbarBlocks.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+
+        RandomSource posRandom = RandomSource.create(pos.asLong());
+        return hotbarBlocks.get(posRandom.nextInt(hotbarBlocks.size()));
+    }
+
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag isAdvanced) {
