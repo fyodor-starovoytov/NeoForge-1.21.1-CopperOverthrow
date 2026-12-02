@@ -130,7 +130,7 @@
   "tooltip.copperoverthrow.rain_drum_block.tooltip": "§e - Будет воспроизводить случайные ноты во время§r §6Дождя§r",
   "tooltip.copperoverthrow.copper_sextant.tooltip": "§e - Создает§r §6круг§r§e из голографических блоков вокруг первой точки, очерчивая вторую",
   "tooltip.copperoverthrow.copper_long_ruler.tooltip": "§e - Создает§r §6линию§r§e из голографических блоков от одной точки до другой",
-  "tooltip.copperoverthrow.copper_fill_bucket.tooltip": "§e - Затапливает область внизу блоками из дополнительной руки  \nЗаполняет все соединенные§r §6Голографические блоки§r§e блоками из дополнительной руки.",
+  "tooltip.copperoverthrow.copper_fill_bucket.tooltip": "§e - Затапливает область внизу блоками из дополнительной руки  \nЗаполняет все соединенные§r §6Голографические блоки§r§e блоками из дополнительной руки. \n - Если держать §r §6медную стамеску§r§e в левой руке, заполнение блоками будет происходить в случайном порядке из панели быстрого доступа.",
   "tooltip.copperoverthrow.sounding.tooltip": "§7Звучание:§r",
   "tooltip.copperoverthrow.high_pitch.tooltip": "§7Высота:§r §bВысокая§r",
   "tooltip.copperoverthrow.medium_pitch.tooltip": "§7Высота:§r §aСредняя§r",
