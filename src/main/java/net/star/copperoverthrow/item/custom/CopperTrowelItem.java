@@ -24,7 +24,7 @@ public class CopperTrowelItem extends AbstractRepairableCopperItem {
         super(properties);
     }
 
-    private static List<ItemStack> getHotbarBlockItems(Player player) {
+    public static List<ItemStack> getHotbarBlockItems(Player player) {
         List<ItemStack> list = new ArrayList<>();
         for (int i = 0; i < 9; i++) {
             ItemStack stack = player.getInventory().getItem(i);
