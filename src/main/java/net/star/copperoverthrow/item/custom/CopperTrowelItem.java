@@ -85,8 +85,6 @@ public class CopperTrowelItem extends AbstractRepairableCopperItem {
                     });
                     return InteractionResult.SUCCESS;
                 }
-            } else {
-                return InteractionResult.SUCCESS;
             }
         }
         return InteractionResult.PASS;
