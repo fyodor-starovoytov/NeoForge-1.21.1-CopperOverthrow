@@ -2,13 +2,13 @@ package net.star.copperoverthrow.item.custom;
 
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -35,109 +35,109 @@ public class CopperFillBucketItem extends AbstractRepairableCopperItem {
         super(properties);
     }
 
-    public static List<BlockPos> getBlocksToBeFilled(BlockPos initalBlockPos, Level level, boolean isHologramBlock) {
+    public static List<BlockPos> getBlocksToBeFilled(BlockPos initialBlockPos, Level level, boolean isHologramBlock) {
         List<BlockPos> toBeChecked = new ArrayList<>();
         List<BlockPos> toBeDestroyed = new ArrayList<>();
         Set<BlockPos> visited = new HashSet<>();
-        Block targetBlock = level.getBlockState(initalBlockPos).getBlock();
+        Block targetBlock = level.getBlockState(initialBlockPos).getBlock();
 
-        int r = 1;
+        int maxDistance = ServerConfig.MEASURE_MAX_DISTANCE.get();
+        int radius = 1;
 
-        BlockPos initialImmutable = initalBlockPos.immutable();
+        BlockPos initialImmutable = initialBlockPos.immutable();
         toBeChecked.addFirst(initialImmutable);
         toBeDestroyed.addFirst(initialImmutable);
         visited.add(initialImmutable);
 
-        while (!toBeChecked.isEmpty() && toBeDestroyed.size() < ServerConfig.MEASURE_MAX_DISTANCE.get() && isHologramBlock) {
-            BlockPos comparable = toBeChecked.removeLast();
-            for (BlockPos pos : BlockPos.betweenClosed(comparable.offset(-r, -r, -r), comparable.offset(r, r, r))) {
-                BlockState state = level.getBlockState(pos);
-                BlockPos immutablePos = pos.immutable();
-
-                if (state.is(targetBlock) && !visited.contains(immutablePos)) {
-                    toBeChecked.add(immutablePos);
-                    toBeDestroyed.add(immutablePos);
-                    visited.add(immutablePos);
+        if (isHologramBlock) {
+            while (!toBeChecked.isEmpty() && toBeDestroyed.size() < maxDistance) {
+                BlockPos current = toBeChecked.removeLast();
+                for (BlockPos pos : BlockPos.betweenClosed(current.offset(-radius, -radius, -radius), current.offset(radius, radius, radius))) {
+                    BlockPos immutablePos = pos.immutable();
+                    if (level.getBlockState(pos).is(targetBlock) && visited.add(immutablePos)) {
+                        toBeChecked.add(immutablePos);
+                        toBeDestroyed.add(immutablePos);
+                    }
                 }
             }
+            return toBeDestroyed;
         }
 
-        while (!toBeChecked.isEmpty() && toBeDestroyed.size() < ServerConfig.MEASURE_MAX_DISTANCE.get() && !isHologramBlock) {
-            BlockPos comparable = toBeChecked.removeFirst();
+        while (!toBeChecked.isEmpty() && toBeDestroyed.size() < maxDistance) {
+            BlockPos current = toBeChecked.removeFirst();
+            BlockPos below = current.below();
 
-            BlockPos below = comparable.below();
-            BlockState stateBelow = level.getBlockState(below);
-
-            if (stateBelow.canBeReplaced() && !visited.contains(below)) {
+            if (level.getBlockState(below).canBeReplaced() && visited.add(below)) {
                 toBeChecked.addFirst(below);
                 toBeDestroyed.add(below);
-                visited.add(below);
-            } else {
-                BlockPos[] horizontalNeighbors = {
-                        comparable.north(),
-                        comparable.south(),
-                        comparable.east(),
-                        comparable.west()
-                };
+                continue;
+            }
 
-                for (BlockPos neighbor : horizontalNeighbors) {
-                    if (toBeDestroyed.size() >= ServerConfig.MEASURE_MAX_DISTANCE.get()) {
-                        break;
-                    }
+            BlockPos[] horizontalNeighbors = {
+                    current.north(),
+                    current.south(),
+                    current.east(),
+                    current.west()
+            };
 
-                    BlockState stateNeighbor = level.getBlockState(neighbor);
-                    if (stateNeighbor.canBeReplaced() && !visited.contains(neighbor)) {
-                        toBeChecked.add(neighbor);
-                        toBeDestroyed.add(neighbor);
-                        visited.add(neighbor);
-                    }
+            for (BlockPos neighbor : horizontalNeighbors) {
+                if (toBeDestroyed.size() >= maxDistance) {
+                    break;
+                }
+
+                if (level.getBlockState(neighbor).canBeReplaced() && visited.add(neighbor)) {
+                    toBeChecked.add(neighbor);
+                    toBeDestroyed.add(neighbor);
                 }
             }
         }
+
         return toBeDestroyed;
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
-        BlockPos pos = context.getClickedPos();
-        BlockState clickedBlock = level.getBlockState(pos);
         Player player = context.getPlayer();
-
         if (player == null) {
             return InteractionResult.FAIL;
         }
 
-        ItemStack consumableStack = player.getOffhandItem();
-        if (context.getHand() == InteractionHand.OFF_HAND) {
-            consumableStack = player.getMainHandItem();
-        }
+        InteractionHand bucketHand = context.getHand();
+        InteractionHand offhand = bucketHand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        ItemStack bucketStack = context.getItemInHand();
+        ItemStack offhandStack = player.getItemInHand(offhand);
 
-        if (!(consumableStack.getItem() instanceof BlockItem blockItem)) {
+        boolean isTrowel = offhandStack.getItem() instanceof CopperTrowelItem;
+        if (!isTrowel && !(offhandStack.getItem() instanceof BlockItem)) {
             return InteractionResult.FAIL;
         }
 
-        if (level.isClientSide) {
-            level.playLocalSound(pos, SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 1, 1, false);
-            level.playLocalSound(pos, SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 1, 1, false);
-            return InteractionResult.SUCCESS;
+        List<ItemStack> hotbarBlocks = isTrowel ? CopperTrowelItem.getHotbarBlockItems(player) : List.of();
+        if (isTrowel && hotbarBlocks.isEmpty()) {
+            return InteractionResult.PASS;
         }
 
-        List<BlockPos> blocksToBeFilled = new ArrayList<>();
-        if (!(clickedBlock.getBlock() instanceof HologramBlock)) {
-            Direction dir = context.getClickedFace();
-            BlockPos newPos = pos.relative(dir);
-            blocksToBeFilled = new ArrayList<>(getBlocksToBeFilled(newPos, level, false));
+        BlockPos clickedPos = context.getClickedPos();
+        boolean isHologram = level.getBlockState(clickedPos).getBlock() instanceof HologramBlock;
+        BlockPos startPos = isHologram ? clickedPos : clickedPos.relative(context.getClickedFace());
+        List<BlockPos> blocksToFill = getBlocksToBeFilled(startPos, level, isHologram);
+
+        if (blocksToFill.isEmpty()) {
+            return InteractionResult.PASS;
         }
 
-        if (clickedBlock.getBlock() instanceof HologramBlock) {
-            blocksToBeFilled = new ArrayList<>(getBlocksToBeFilled(pos, level, true));
-        }
+        EquipmentSlot bucketSlot = bucketHand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
+        EquipmentSlot offhandSlot = offhand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
+        boolean placedAny = false;
 
-        ServerLevel serverLevel = (ServerLevel) level;
+        for (BlockPos fillPos : blocksToFill) {
+            if (bucketStack.isEmpty() || offhandStack.isEmpty()) {
+                break;
+            }
 
-        for (BlockPos fillPos : blocksToBeFilled) {
-            if (consumableStack.isEmpty()) {
+            ItemStack stackToPlace = resolveStackToPlace(offhandStack, hotbarBlocks, fillPos);
+            if (!(stackToPlace.getItem() instanceof BlockItem blockItem)) {
                 break;
             }
 
@@ -151,8 +151,8 @@ public class CopperFillBucketItem extends AbstractRepairableCopperItem {
             BlockPlaceContext placeContext = new BlockPlaceContext(
                     level,
                     player,
-                    context.getHand(),
-                    consumableStack,
+                    offhand,
+                    stackToPlace,
                     hitResult
             );
 
@@ -160,31 +160,57 @@ public class CopperFillBucketItem extends AbstractRepairableCopperItem {
                 continue;
             }
 
-            InteractionResult result = blockItem.place(placeContext);
-            if (result.consumesAction()) {
-                //Particles from server to client
-                serverLevel.sendParticles(
-                        new BlockParticleOption(ParticleTypes.BLOCK, blockItem.getBlock().defaultBlockState()),
-                        fillPos.getX() + 0.5, fillPos.getY() + 0.5, fillPos.getZ() + 0.5,
-                        4, 0.2, 0.2, 0.2, 0.05
-                );
-
-                EquipmentSlot slot = context.getHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
-                context.getItemInHand().hurtAndBreak(1, serverLevel, player, tool -> player.onEquippedItemBroken(tool, slot));
+            if (blockItem.place(placeContext).consumesAction()) {
+                placedAny = true;
+                if (level instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(
+                            new BlockParticleOption(ParticleTypes.BLOCK, blockItem.getBlock().defaultBlockState()),
+                            fillPos.getX() + 0.5, fillPos.getY() + 0.5, fillPos.getZ() + 0.5,
+                            4, 0.2, 0.2, 0.2, 0.05
+                    );
+                    bucketStack.hurtAndBreak(1, serverLevel, player, tool -> player.onEquippedItemBroken(tool, bucketSlot));
+                    if (isTrowel) {
+                        offhandStack.hurtAndBreak(1, serverLevel, player, tool -> player.onEquippedItemBroken(tool, offhandSlot));
+                    }
+                }
             }
         }
-        return InteractionResult.SUCCESS;
+
+        if (!placedAny) {
+            return InteractionResult.PASS;
+        }
+
+        if (level.isClientSide) {
+            level.playLocalSound(clickedPos, SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 1, 1, false);
+            level.playLocalSound(clickedPos, SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 1, 1, false);
+        } else {
+            player.inventoryMenu.broadcastChanges();
+        }
+
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private static ItemStack resolveStackToPlace(ItemStack offhandStack, List<ItemStack> hotbarBlocks, BlockPos pos) {
+        if (!(offhandStack.getItem() instanceof CopperTrowelItem)) {
+            return offhandStack;
+        }
+
+        hotbarBlocks.removeIf(ItemStack::isEmpty);
+        if (hotbarBlocks.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+
+        RandomSource posRandom = RandomSource.create(pos.asLong());
+        return hotbarBlocks.get(posRandom.nextInt(hotbarBlocks.size()));
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        tooltipComponents.add(Component.translatable("tooltip.copperoverthrow.press_shift.tooltip"));
         if (Screen.hasShiftDown()) {
-            tooltipComponents.add(Component.translatable("tooltip.copperoverthrow.press_shift.tooltip"));
             tooltipComponents.add(Component.empty());
             tooltipComponents.add(Component.translatable("tooltip.copperoverthrow.when_used_on_block.tooltip"));
             tooltipComponents.add(Component.translatable("tooltip.copperoverthrow.copper_fill_bucket.tooltip"));
-        } else {
-            tooltipComponents.add(Component.translatable("tooltip.copperoverthrow.press_shift.tooltip"));
         }
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }
