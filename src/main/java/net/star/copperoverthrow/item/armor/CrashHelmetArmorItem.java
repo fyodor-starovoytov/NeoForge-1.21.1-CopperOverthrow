@@ -19,6 +19,7 @@ import net.star.copperoverthrow.item.armor.client.provider.ArmorModelProvider;
 import net.star.copperoverthrow.item.armor.client.provider.SimpleModelProvider;
 
 import javax.annotation.Nullable;
+import java.util.UUID;
 
 public class CrashHelmetArmorItem extends AbstractExtendedArmorItem {
     private static final String TEXTURE = makeCustomTextureLocation(CopperOverthrow.MOD_ID, "crash_helmet");
@@ -37,6 +38,8 @@ public class CrashHelmetArmorItem extends AbstractExtendedArmorItem {
         return TEXTURE;
     }
 
+    private static final UUID HEAD_IMPACT_RESISTANCE_MODIFIER_UUID = UUID.randomUUID();
+
     @Override
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
         if (slot == EquipmentSlot.HEAD) {
@@ -47,6 +50,7 @@ public class CrashHelmetArmorItem extends AbstractExtendedArmorItem {
             builder.put(
                     ModAttributes.HEAD_IMPACT_RESISTANCE.get(),
                     new AttributeModifier(
+                            HEAD_IMPACT_RESISTANCE_MODIFIER_UUID,
                             "Head impact resistance",
                             CommonConfig.CRASH_HELMET_HEAD_IMPACT_RESISTANCE.get(),
                             AttributeModifier.Operation.ADDITION

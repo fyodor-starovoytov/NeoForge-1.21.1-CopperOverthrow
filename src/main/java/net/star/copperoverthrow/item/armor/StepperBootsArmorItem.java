@@ -15,10 +15,15 @@ import net.minecraftforge.common.ForgeMod;
 import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.attribute.ModAttributes;
 
+import java.util.UUID;
+
 public class StepperBootsArmorItem extends ArmorItem {
     public StepperBootsArmorItem(ArmorMaterial material, Type type, Properties properties) {
         super(material, type, properties);
     }
+
+    private static final UUID STEP_HEIGHT_MODIFIER_UUID = UUID.randomUUID();
+    private static final UUID SAFE_FALL_MODIFIER_UUID = UUID.randomUUID();
 
     @Override
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
@@ -30,6 +35,7 @@ public class StepperBootsArmorItem extends ArmorItem {
             builder.put(
                     ForgeMod.STEP_HEIGHT_ADDITION.get(),
                     new AttributeModifier(
+                            STEP_HEIGHT_MODIFIER_UUID,
                             "Stepper step-height",
                             CommonConfig.STEPPER_BOOTS_STEP_HEIGHT.get(),
                             AttributeModifier.Operation.ADDITION
@@ -39,6 +45,7 @@ public class StepperBootsArmorItem extends ArmorItem {
             builder.put(
                     ModAttributes.SAFE_FALL_DISTANCE.get(),
                     new AttributeModifier(
+                            SAFE_FALL_MODIFIER_UUID,
                             "Stepper safe fall distance",
                             CommonConfig.STEPPER_BOOTS_SAFE_FALL_DISTANCE.get(),
                             AttributeModifier.Operation.ADDITION

@@ -20,6 +20,7 @@ import net.star.copperoverthrow.item.armor.client.provider.ArmorModelProvider;
 import net.star.copperoverthrow.item.armor.client.provider.SimpleModelProvider;
 
 import javax.annotation.Nullable;
+import java.util.UUID;
 
 public class CopperExoskeletonArmorItem extends AbstractExtendedArmorItem {
     private static final String TEXTURE = makeCustomTextureLocation(CopperOverthrow.MOD_ID, "copper_exoskeleton");
@@ -38,6 +39,10 @@ public class CopperExoskeletonArmorItem extends AbstractExtendedArmorItem {
         return TEXTURE;
     }
 
+    private static final UUID BLOCK_REACH_MODIFIER_UUID = UUID.randomUUID();
+    private static final UUID BREAK_SPEED_MODIFIER_UUID = UUID.randomUUID();
+
+
     @Override
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
         if (slot == EquipmentSlot.CHEST) {
@@ -48,6 +53,7 @@ public class CopperExoskeletonArmorItem extends AbstractExtendedArmorItem {
             builder.put(
                     ForgeMod.BLOCK_REACH.get(),
                     new AttributeModifier(
+                            BLOCK_REACH_MODIFIER_UUID,
                             "Exoskeleton reach",
                             CommonConfig.EXOSKELETON_REACH.get(),
                             AttributeModifier.Operation.ADDITION
@@ -57,6 +63,7 @@ public class CopperExoskeletonArmorItem extends AbstractExtendedArmorItem {
             builder.put(
                     ModAttributes.BREAK_SPEED.get(),
                     new AttributeModifier(
+                            BREAK_SPEED_MODIFIER_UUID,
                             "Exoskeleton breaking speed",
                             CommonConfig.EXOSKELETON_BLOCK_BREAK_SPEED.get(),
                             AttributeModifier.Operation.ADDITION

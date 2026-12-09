@@ -14,10 +14,15 @@ import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraftforge.common.ForgeMod;
 import net.star.copperoverthrow.CommonConfig;
 
+import java.util.UUID;
+
 public class StepperLeggingsArmorItem extends ArmorItem {
     public StepperLeggingsArmorItem(ArmorMaterial material, Type type, Properties properties) {
         super(material, type, properties);
     }
+
+    private static final UUID SPEED_MODIFIER_UUID = UUID.randomUUID();
+    private static final UUID SWIM_MODIFIER_UUID = UUID.randomUUID();
 
     @Override
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
@@ -29,6 +34,7 @@ public class StepperLeggingsArmorItem extends ArmorItem {
             builder.put(
                     Attributes.MOVEMENT_SPEED,
                     new AttributeModifier(
+                            SPEED_MODIFIER_UUID,
                             "Stepper movement speed",
                             CommonConfig.STEPPER_LEGGINGS_SPEED_BOOST.get(),
                             AttributeModifier.Operation.ADDITION
@@ -38,6 +44,7 @@ public class StepperLeggingsArmorItem extends ArmorItem {
             builder.put(
                     ForgeMod.SWIM_SPEED.get(),
                     new AttributeModifier(
+                            SWIM_MODIFIER_UUID,
                             "Stepper swim boost",
                             CommonConfig.STEPPER_LEGGINGS_WATER_MOBILITY.get(),
                             AttributeModifier.Operation.ADDITION

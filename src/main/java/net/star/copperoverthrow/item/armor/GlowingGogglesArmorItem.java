@@ -24,6 +24,7 @@ import net.star.copperoverthrow.item.armor.client.provider.ArmorModelProvider;
 import net.star.copperoverthrow.item.armor.client.provider.SimpleModelProvider;
 
 import javax.annotation.Nullable;
+import java.util.UUID;
 
 public class GlowingGogglesArmorItem extends AbstractExtendedArmorItem {
     private static final String TEXTURE = makeCustomTextureLocation(CopperOverthrow.MOD_ID, "copper_glowing_goggles");
@@ -37,6 +38,7 @@ public class GlowingGogglesArmorItem extends AbstractExtendedArmorItem {
         return TEXTURE;
     }
 
+    private static final UUID NIGHT_VISION_MODIFIER_UUID = UUID.randomUUID();
 
     @Override
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
@@ -48,6 +50,7 @@ public class GlowingGogglesArmorItem extends AbstractExtendedArmorItem {
             builder.put(
                     ModAttributes.NIGHT_VISION.get(),
                     new AttributeModifier(
+                            NIGHT_VISION_MODIFIER_UUID,
                             "Night vision modifier",
                             1.0,
                             AttributeModifier.Operation.ADDITION
