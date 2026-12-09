@@ -46,7 +46,6 @@ import java.util.concurrent.ConcurrentHashMap;
 @Mod.EventBusSubscriber(modid = CopperOverthrow.MOD_ID)
 public class ModEvents {
     private static final Set<BlockPos> HARVESTED_BLOCKS = ConcurrentHashMap.newKeySet();
-    private static boolean swingOffhandNext = false;
 
     @SubscribeEvent
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
@@ -120,27 +119,6 @@ public class ModEvents {
 
     private static boolean hasOreTag(BlockEvent.BreakEvent event, BlockPos pos) {
         return event.getLevel().getBlockState(pos).is(Tags.Blocks.ORES);
-    }
-    @SubscribeEvent
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
-
-        Player player = event.player;
-        if (!player.level().isClientSide() || player != Minecraft.getInstance().player) return;
-
-        if (!player.getMainHandItem().is(ModItems.COPPER_DOUBLE_PICKAXES.get()) || !player.getOffhandItem().is(ModItems.COPPER_DOUBLE_PICKAXES_LEFT.get())) {
-            swingOffhandNext = false;
-            return;
-        }
-
-        if (player.swinging && player.swingTime == 0 && player.swingingArm == InteractionHand.MAIN_HAND) {
-            if (swingOffhandNext) {
-                swingOffhandNext = false;
-                player.swingingArm = InteractionHand.OFF_HAND;
-            } else {
-                swingOffhandNext = true;
-            }
-        }
     }
 
     @SubscribeEvent
