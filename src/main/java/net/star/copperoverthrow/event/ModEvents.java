@@ -1,14 +1,12 @@
 package net.star.copperoverthrow.event;
 
 import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -29,7 +27,6 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.neoforged.neoforge.registries.datamaps.builtin.Waxable;
 import net.star.copperoverthrow.CopperOverthrow;
@@ -46,7 +43,8 @@ import java.util.concurrent.ConcurrentHashMap;
 @EventBusSubscriber(modid = CopperOverthrow.MOD_ID)
 public class ModEvents {
     private static final Set<BlockPos> HARVESTED_BLOCKS = ConcurrentHashMap.newKeySet();
-    private static boolean swingOffhandNext = false;
+    private static final ResourceLocation HEAD_IMPACT_RESISTANCE_ID =
+            ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "head_impact_resistance");
 
     @SubscribeEvent
     public static void onHammerUsage(BlockEvent.BreakEvent event) {
@@ -103,26 +101,6 @@ public class ModEvents {
 
     private static boolean hasOreTag(BlockEvent.BreakEvent event, BlockPos pos) {
         return event.getLevel().getBlockState(pos).is(Tags.Blocks.ORES);
-    }
-
-    @SubscribeEvent
-    public static void onPlayerTick(PlayerTickEvent.Post event) {
-        Player player = event.getEntity();
-        if (!player.level().isClientSide() || player != Minecraft.getInstance().player) return;
-
-        if (!player.getMainHandItem().is(ModItems.COPPER_DOUBLE_PICKAXES.get()) || !player.getOffhandItem().is(ModItems.COPPER_DOUBLE_PICKAXES_LEFT.get())) {
-            swingOffhandNext = false;
-            return;
-        }
-
-        if (player.swinging && player.swingTime == 0 && player.swingingArm == InteractionHand.MAIN_HAND) {
-            if (swingOffhandNext) {
-                swingOffhandNext = false;
-                player.swingingArm = InteractionHand.OFF_HAND;
-            } else {
-                swingOffhandNext = true;
-            }
-        }
     }
 
     @SubscribeEvent
@@ -216,10 +194,14 @@ public class ModEvents {
     public static void onHeadHit(LivingDamageEvent.Pre event) {
         LivingEntity victim = event.getEntity();
         ItemStack headStack = victim.getItemBySlot(EquipmentSlot.HEAD);
-        for (var entry : headStack.getAttributeModifiers().modifiers()) {
-            if (entry.modifier().is(ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "head_impact_resistance"))) {
+        if (headStack.isEmpty()) {
+            return;
+        }
 
-                float originalDamage = event.getOriginalDamage();
+        for (var entry : headStack.getAttributeModifiers().modifiers()) {
+            if (entry.modifier().is(HEAD_IMPACT_RESISTANCE_ID)) {
+
+                float currentDamage = event.getNewDamage();
                 Vec3 sourcePos = event.getSource().getSourcePosition();
                 double deductible = entry.modifier().amount();
 
@@ -235,7 +217,7 @@ public class ModEvents {
                         && sourcePos.y() >= victim.getY() + 1.11;
 
                 if (isFallingBlockDamage || isMaceSmashFromAbove || isElytraCrash) {
-                    event.setNewDamage((float) (originalDamage * (1.0F - deductible)));
+                    event.setNewDamage(Math.max(0.0F, (float) (currentDamage * (1.0D - deductible))));
                     if (isMaceSmashFromAbove) {
                         Level level = victim.level();
                         if (!level.isClientSide) {
