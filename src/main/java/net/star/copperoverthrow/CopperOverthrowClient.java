@@ -28,10 +28,6 @@ import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.star.copperoverthrow.block.entity.ModBlockEntities;
-import net.star.copperoverthrow.block.entity.renderer.LogStripperBlockEntityRenderer;
-import net.star.copperoverthrow.client.*;
-import net.star.copperoverthrow.client.renderer.*;
 import net.star.copperoverthrow.item.ModItems;
 import net.star.copperoverthrow.util.ModItemProperties;
 
@@ -40,9 +36,6 @@ import java.util.List;
 
 @Mod.EventBusSubscriber(modid = CopperOverthrow.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class CopperOverthrowClient {
-
-    private static final ResourceLocation OVERLAY_TEXTURE =
-            ResourceLocation.tryBuild(CopperOverthrow.MOD_ID, "textures/gui/waxed_overlay.png");
 
     @SubscribeEvent
     public static void onRenderHand(RenderHandEvent event) {
@@ -113,13 +106,6 @@ public class CopperOverthrowClient {
 
             poseStack.popPose();
         }
-    }
-
-    public static boolean isWaxedByName(ItemStack stack) {
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        String path = id.getPath();
-
-        return path.startsWith("waxed_") || path.contains("_waxed_") || path.contains("_waxed");
     }
 
     private static void applyFaceTransforms(PoseStack poseStack, Direction face, Direction playerFace, float pushPull) {
@@ -292,43 +278,10 @@ public class CopperOverthrowClient {
 
         @SubscribeEvent
         public static void registerBER(EntityRenderersEvent.RegisterRenderers event) {
-            event.registerBlockEntityRenderer(ModBlockEntities.LOG_STRIPPER_BE.get(), LogStripperBlockEntityRenderer::new);
-            event.registerBlockEntityRenderer(ModBlockEntities.TAMTAM_BE.get(), TamTamRenderer::new);
-            event.registerBlockEntityRenderer(ModBlockEntities.KITCHEN_BELL_BE.get(), KitchenBellRenderer::new);
-            event.registerBlockEntityRenderer(ModBlockEntities.RED_WIND_CHIME_BE.get(), RedWindChimeRenderer::new);
-            event.registerBlockEntityRenderer(ModBlockEntities.LUNAR_WIND_CHIME_BE.get(), LunarWindChimeRenderer::new);
-            event.registerBlockEntityRenderer(ModBlockEntities.BAMBOO_WIND_CHIME_BE.get(), BambooWindChimeRenderer::new);
         }
 
         @SubscribeEvent
         public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
-            event.registerLayerDefinition(TamTamModel.LAYER_LOCATION, TamTamModel::createBodyLayer);
-            event.registerLayerDefinition(KitchenBellModel.LAYER_LOCATION, KitchenBellModel::createBodyLayer);
-            event.registerLayerDefinition(RedWindChimeModel.LAYER_LOCATION, RedWindChimeModel::createBodyLayer);
-            event.registerLayerDefinition(LunarWindChimeModel.LAYER_LOCATION, LunarWindChimeModel::createBodyLayer);
-            event.registerLayerDefinition(BambooWindChimeModel.LAYER_LOCATION, BambooWindChimeModel::createBodyLayer);
-        }
-
-        @SubscribeEvent
-        public static void registerItemDecorators(RegisterItemDecorationsEvent event) {
-            for (Item item : BuiltInRegistries.ITEM) {
-                event.register(item, (guiGraphics, font, stack, x, y) -> {
-                    if (isWaxedByName(stack)) {
-                        RenderSystem.enableBlend();
-                        RenderSystem.defaultBlendFunc();
-
-                        guiGraphics.pose().pushPose();
-                        guiGraphics.pose().translate(0, 0, 200.0F);
-
-                        guiGraphics.blit(OVERLAY_TEXTURE, x, y, 0, 0, 16, 16, 16, 16);
-
-                        guiGraphics.pose().popPose();
-                        RenderSystem.disableBlend();
-                    }
-
-                    return false;
-                });
-            }
         }
     }
 }

@@ -13,6 +13,7 @@ out/
 !**/src/**/out/
 
 .run/
+**/copperoverthrow-2.0.0-log.md
 
 ### Eclipse ###
 .apt_generated
