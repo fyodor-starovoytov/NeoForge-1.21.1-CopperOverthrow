@@ -54,11 +54,6 @@ public class ServerConfig {
             .translation("copperoverthrow.config.stepper_leggings_water")
             .defineInRange("stepperLeggingsWaterMobility", 0.5, 0.0, 1.0);
 
-    public static final ModConfigSpec.DoubleValue LOG_STRIPPER_TOOL_DAMAGE = BUILDER
-            .comment("Durability of used Tool lost per ingredient on a log stripping station")
-            .translation("copperoverthrow.config.log_stripper_tool_damage")
-            .defineInRange("logStripperToolDamage", 0.5, 0.0, 5.0);
-
     public static final ModConfigSpec.BooleanValue GOGGLES_BLINDING = BUILDER
             .comment("Whether Glowing Goggles should blind the wearer in the light. Default: TRUE")
             .translation("copperoverthrow.config.blinding")

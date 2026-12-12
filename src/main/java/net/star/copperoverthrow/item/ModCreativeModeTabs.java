@@ -63,10 +63,6 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("creativetab.copperoverthrow.copperoverthrow_blocks"))
                     .displayItems((itemDisplayParameters, output) -> {
 
-                        for (Block block : ModBlocks.LOG_STRIPPER.allBlocks()) {
-                            output.accept(block);
-                        }
-
                         for (Block block : ModBlocks.COPPER_SCAFFOLDING.allBlocks()) {
                             output.accept(block);
                         }

@@ -22,12 +22,10 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.COPPER_SCAFFOLDING.allBlocks())
-                .addTag(ModTags.Blocks.LOG_STRIPPING_STATION)
         ;
 
         tag(BlockTags.NEEDS_STONE_TOOL)
                 .add(ModBlocks.COPPER_SCAFFOLDING.allBlocks())
-                .addTag(ModTags.Blocks.LOG_STRIPPING_STATION)
         ;
 
         tag(BlockTags.CLIMBABLE)
@@ -57,8 +55,5 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .addTag(BlockTags.INCORRECT_FOR_STONE_TOOL)
                 .remove(ModTags.Blocks.NEEDS_COPPER_TOOL);
 
-        tag(ModTags.Blocks.LOG_STRIPPING_STATION)
-                .add(ModBlocks.LOG_STRIPPER.allBlocks());
     }
-
 }

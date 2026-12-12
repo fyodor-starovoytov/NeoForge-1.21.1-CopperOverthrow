@@ -20,16 +20,10 @@ public class ModDataMapProvider extends DataMapProvider {
     protected void gather(HolderLookup.Provider provider) {
         var oxidizables = this.builder(NeoForgeDataMaps.OXIDIZABLES);
 
-        ModBlocks.LOG_STRIPPER.forEachOxidationStep((current, next) ->
-                oxidizables.add(current.getId(), new Oxidizable(next.get()), false));
-
         ModBlocks.COPPER_SCAFFOLDING.forEachOxidationStep((current, next) ->
                 oxidizables.add(current.getId(), new Oxidizable(next.get()), false));
 
         var waxables = this.builder(NeoForgeDataMaps.WAXABLES);
-
-        ModBlocks.LOG_STRIPPER.forEachWaxable((unwaxedBlock, waxedBlock) ->
-                waxables.add(unwaxedBlock.getId(), new Waxable(waxedBlock.get()), false));
 
         ModBlocks.COPPER_SCAFFOLDING.forEachWaxable((unwaxedBlock, waxedBlock) ->
                 waxables.add(unwaxedBlock.getId(), new Waxable(waxedBlock.get()), false));

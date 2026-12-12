@@ -4,6 +4,9 @@ build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/**/build/
 
+**/copperoverthrow-2.0.0-log.md
+src/main/resources/copperoverthrow-2.0.0-log.md
+
 ### IntelliJ IDEA ###
 .idea/
 *.iws

@@ -17,7 +17,6 @@ import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.block.custom.ConductBlock;
 import net.star.copperoverthrow.block.custom.CopperScaffoldingBlock;
 import net.star.copperoverthrow.block.custom.HologramBlock;
-import net.star.copperoverthrow.block.custom.LogStripperBlock;
 import net.star.copperoverthrow.item.ModItems;
 
 import java.util.Collections;
@@ -61,16 +60,6 @@ public class ModBlocks {
         }
 
     }
-
-    public static final CopperBlockSet<LogStripperBlock> LOG_STRIPPER = registerCopperVariants(
-            "log_stripper",
-            state -> BlockBehaviour.Properties.of()
-                    .strength(4f)
-                    .isValidSpawn(Blocks::never)
-                    .mapColor(DyeColor.GRAY),
-            LogStripperBlock::new,
-            block -> new BlockItem(block, new Item.Properties())
-    );
 
     public static final CopperBlockSet<CopperScaffoldingBlock> COPPER_SCAFFOLDING = registerCopperVariants(
             "copper_scaffolding",

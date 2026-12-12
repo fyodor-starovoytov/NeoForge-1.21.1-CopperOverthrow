@@ -6,23 +6,11 @@
     "copperoverthrow:exposed_copper_scaffolding": {
       "waxed": "copperoverthrow:waxed_exposed_copper_scaffolding"
     },
-    "copperoverthrow:exposed_log_stripper": {
-      "waxed": "copperoverthrow:waxed_exposed_log_stripper"
-    },
-    "copperoverthrow:log_stripper": {
-      "waxed": "copperoverthrow:waxed_log_stripper"
-    },
     "copperoverthrow:oxidized_copper_scaffolding": {
       "waxed": "copperoverthrow:waxed_oxidized_copper_scaffolding"
     },
-    "copperoverthrow:oxidized_log_stripper": {
-      "waxed": "copperoverthrow:waxed_oxidized_log_stripper"
-    },
     "copperoverthrow:weathered_copper_scaffolding": {
       "waxed": "copperoverthrow:waxed_weathered_copper_scaffolding"
-    },
-    "copperoverthrow:weathered_log_stripper": {
-      "waxed": "copperoverthrow:waxed_weathered_log_stripper"
     }
   }
 }

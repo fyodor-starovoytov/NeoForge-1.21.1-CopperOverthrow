@@ -21,16 +21,6 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
             dropSelf(block);
         }
 
-        for (Block block : ModBlocks.LOG_STRIPPER.allBlocks()) {
-            dropSelf(block);
-        }
-
-        ModBlocks.LOG_STRIPPER.waxed().forEach(
-                (weatherState, deferredBlock) -> dropSelf(deferredBlock.get()));
-
-        ModBlocks.LOG_STRIPPER.waxed().forEach(
-                (weatherState, deferredBlock) -> dropSelf(deferredBlock.get()));
-
         dropSelf(ModBlocks.HOLOGRAM_BLOCK.get());
         dropSelf(ModBlocks.INVERTED_HOLOGRAM_BLOCK.get());
 

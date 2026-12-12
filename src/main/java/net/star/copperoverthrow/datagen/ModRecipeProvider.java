@@ -199,14 +199,6 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('B', Items.COPPER_TRAPDOOR)
                 .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LOG_STRIPPER.get(WeatheringCopper.WeatherState.UNAFFECTED, false), 1)
-                .pattern("BCB")
-                .pattern("AAA")
-                .define('A', Items.COPPER_BLOCK)
-                .define('B', Tags.Items.STONES)
-                .define('C', ItemTags.PLANKS)
-                .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
-
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COPPER_COOKIE.get(), 1)
                 .pattern("AAA")
                 .pattern("ABA")
@@ -280,9 +272,6 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_hologram", has(ModBlocks.HOLOGRAM_BLOCK))
                 .save(recipeOutput, "copperoverthrow:hologram_from_inverted");
 
-
-        ModBlocks.LOG_STRIPPER.forEachWaxable((unwaxedBlock, waxedBlock) ->
-                addWaxingRecipe(recipeOutput, unwaxedBlock.get(), waxedBlock.get(), unwaxedBlock.getId().getPath()));
 
         ModBlocks.COPPER_SCAFFOLDING.forEachWaxable((unwaxedBlock, waxedBlock) ->
                 addWaxingRecipe(recipeOutput, unwaxedBlock.get(), waxedBlock.get(), unwaxedBlock.getId().getPath()));

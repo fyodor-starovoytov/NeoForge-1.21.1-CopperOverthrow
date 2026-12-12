@@ -82,23 +82,8 @@ public class ModAdvancementSubProvider implements AdvancementProvider.Advancemen
                 .addCriterion("has_builder", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.COPPER_TROWEL.get(), ModItems.COPPER_CHISEL, ModItems.COPPER_CROWBAR))
                 .save(saver, ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "copper_trowel"), existingFileHelper);
 
-        AdvancementHolder logStripper = Advancement.Builder.advancement()
-                .parent(copperIngotAdv)
-                .display(
-                        ModBlocks.LOG_STRIPPER.get(WeatheringCopper.WeatherState.UNAFFECTED, false),
-                        Component.translatable("advancements.copperoverthrow.log_stripper.title"),
-                        Component.translatable("advancements.copperoverthrow.log_stripper.description"),
-                        null,
-                        AdvancementType.TASK,
-                        true,
-                        true,
-                        false
-                )
-                .addCriterion("has_stripper", InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.LOG_STRIPPER.get(WeatheringCopper.WeatherState.UNAFFECTED, false)))
-                .save(saver, ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "log_stripper"), existingFileHelper);
-
         AdvancementHolder copperHandsaw = Advancement.Builder.advancement()
-                .parent(logStripper)
+                .parent(copperIngotAdv)
                 .display(
                         ModItems.COPPER_HANDSAW.get(),
                         Component.translatable("advancements.copperoverthrow.copper_handsaw.title"),

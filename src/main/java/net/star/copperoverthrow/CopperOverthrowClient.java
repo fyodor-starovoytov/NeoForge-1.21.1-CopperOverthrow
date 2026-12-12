@@ -10,8 +10,6 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.star.copperoverthrow.block.entity.ModBlockEntities;
-import net.star.copperoverthrow.block.entity.renderer.LogStripperBlockEntityRenderer;
 import net.star.copperoverthrow.util.ModItemProperties;
 
 @Mod(value = CopperOverthrow.MOD_ID, dist = Dist.CLIENT)
@@ -29,7 +27,6 @@ public class CopperOverthrowClient {
 
     @SubscribeEvent
     public static void registerBER(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ModBlockEntities.LOG_STRIPPER_BE.get(), LogStripperBlockEntityRenderer::new);
     }
 
     @SubscribeEvent

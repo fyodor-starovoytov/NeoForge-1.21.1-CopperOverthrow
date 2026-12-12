@@ -14,7 +14,6 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.star.copperoverthrow.attribute.ModAttributes;
 import net.star.copperoverthrow.block.ModBlocks;
-import net.star.copperoverthrow.block.entity.ModBlockEntities;
 import net.star.copperoverthrow.component.ModDataComponents;
 import net.star.copperoverthrow.effect.ModEffects;
 import net.star.copperoverthrow.item.ModCreativeModeTabs;
@@ -38,8 +37,6 @@ public class CopperOverthrow {
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
 
-        ModBlockEntities.register(modEventBus);
-
         ModSounds.SOUND_EVENTS.register(modEventBus);
         ModDataComponents.register(modEventBus);
 
@@ -58,15 +55,6 @@ public class CopperOverthrow {
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(ModItems.COPPER_HAMMER);
-
-        }
-        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.accept(ModBlocks.LOG_STRIPPER.get(WeatheringCopper.WeatherState.UNAFFECTED, false ));
-        }
-
     }
 
     @SubscribeEvent

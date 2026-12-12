@@ -1,5 +1,5 @@
 {
-  "parent": "copperoverthrow:log_stripper",
+  "parent": "copperoverthrow:copper_ingot",
   "criteria": {
     "has_handsaw": {
       "conditions": {
