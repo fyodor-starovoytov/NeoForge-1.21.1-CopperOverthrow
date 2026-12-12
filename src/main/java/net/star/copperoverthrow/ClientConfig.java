@@ -19,7 +19,8 @@ public class ClientConfig {
 
     @SubscribeEvent
     static void onLoad(final ModConfigEvent event) {
-        if (event.getConfig().getSpec() != SPEC || event instanceof ModConfigEvent.Unloading) return;
+        if (event.getConfig().getSpec() != SPEC || event instanceof ModConfigEvent.Unloading) {
+        }
 
     }
 }

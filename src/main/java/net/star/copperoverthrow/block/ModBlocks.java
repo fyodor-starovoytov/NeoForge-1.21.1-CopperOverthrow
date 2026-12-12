@@ -101,9 +101,9 @@ public class ModBlocks {
 
         return switch (state) {
             case UNAFFECTED -> props.destroyTime(0.10f).mapColor(DyeColor.ORANGE);
-            case EXPOSED    -> props.destroyTime(0.20f).mapColor(DyeColor.ORANGE);
-            case WEATHERED  -> props.destroyTime(0.40f).mapColor(DyeColor.GREEN).speedFactor(0.95f);
-            case OXIDIZED   -> props.destroyTime(0.60f).mapColor(DyeColor.GREEN).speedFactor(0.90f);
+            case EXPOSED -> props.destroyTime(0.20f).mapColor(DyeColor.ORANGE);
+            case WEATHERED -> props.destroyTime(0.40f).mapColor(DyeColor.GREEN).speedFactor(0.95f);
+            case OXIDIZED -> props.destroyTime(0.60f).mapColor(DyeColor.GREEN).speedFactor(0.90f);
         };
     }
 

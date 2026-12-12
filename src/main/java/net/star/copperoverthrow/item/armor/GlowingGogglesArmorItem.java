@@ -53,7 +53,7 @@ public class GlowingGogglesArmorItem extends AbstractExtendedArmorItem {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        if (!ServerConfig.GOGGLES_BLINDING.getAsBoolean()){
+        if (!ServerConfig.GOGGLES_BLINDING.getAsBoolean()) {
             return;
         }
 

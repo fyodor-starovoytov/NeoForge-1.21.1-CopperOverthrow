@@ -24,7 +24,9 @@ public class GogglesOverlayLayeredDraw implements LayeredDraw.Layer {
 
     @Override
     public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
-        if (!ClientConfig.GOGGLES_GREEN_OVERLAY.getAsBoolean()){return;}
+        if (!ClientConfig.GOGGLES_GREEN_OVERLAY.getAsBoolean()) {
+            return;
+        }
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;

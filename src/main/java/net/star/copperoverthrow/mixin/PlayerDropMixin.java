@@ -16,7 +16,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class PlayerDropMixin {
     @Shadow
     public abstract Slot getSlot(int slotId);
-    @Shadow public abstract ItemStack getCarried();
+
+    @Shadow
+    public abstract ItemStack getCarried();
 
     @Inject(
             method = "doClick",
