@@ -20,7 +20,7 @@ import net.star.copperoverthrow.component.ModDataComponents;
 import net.star.copperoverthrow.item.ModItems;
 
 @EventBusSubscriber(modid = CopperOverthrow.MOD_ID, value = Dist.CLIENT)
-public class GogglesOverlayLayeredDraw implements LayeredDraw.Layer {
+public class GogglesOverlayLayeredDrawEvent implements LayeredDraw.Layer {
 
     @Override
     public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
@@ -59,7 +59,7 @@ public class GogglesOverlayLayeredDraw implements LayeredDraw.Layer {
         event.registerBelow(
                 VanillaGuiLayers.CAMERA_OVERLAYS,
                 ResourceLocation.fromNamespaceAndPath("copperoverthrow", "goggles_overlay"),
-                new GogglesOverlayLayeredDraw()
+                new GogglesOverlayLayeredDrawEvent()
         );
     }
 }

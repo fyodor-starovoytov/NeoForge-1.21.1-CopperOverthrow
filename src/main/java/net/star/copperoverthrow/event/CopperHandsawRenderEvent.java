@@ -28,7 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @EventBusSubscriber(modid = CopperOverthrow.MOD_ID, value = Dist.CLIENT)
-public class CopperHandsawRender {
+public class CopperHandsawRenderEvent {
 
     @SubscribeEvent
     public static void onRenderHand(RenderHandEvent event) {

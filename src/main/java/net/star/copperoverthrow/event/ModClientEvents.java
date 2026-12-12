@@ -21,7 +21,7 @@ public class ModClientEvents {
         event.registerItem(new ArmorClientExtension(new SimpleModelProvider(GlowingGogglesModel::createBodyLayer, GlowingGogglesModel::new)), ModItems.COPPER_GLOWING_GOGGLES);
         event.registerItem(new ArmorClientExtension(new SimpleModelProvider(CopperExoskeletonModel::createBodyLayer, CopperExoskeletonModel::new)), ModItems.COPPER_EXOSKELETON);
 
-        event.registerItem(CustomSpyglassArmposeExtension.INSTANCE, ModItems.COPPER_SEXTANT.get());
-        event.registerItem(CustomSpyglassArmposeExtension.INSTANCE, ModItems.COPPER_LONG_RULER.get());
+        event.registerItem(SpyglassArmposeEvent.INSTANCE, ModItems.COPPER_SEXTANT.get());
+        event.registerItem(SpyglassArmposeEvent.INSTANCE, ModItems.COPPER_LONG_RULER.get());
     }
 }
