@@ -25,7 +25,7 @@ import net.star.copperoverthrow.item.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CopperLongRuler extends AbstractRepairableCopperItem {
+public class CopperLongRuler extends AbstractHologramBuilderTool {
     private final Block hologramBlock;
 
 
@@ -112,14 +112,6 @@ public class CopperLongRuler extends AbstractRepairableCopperItem {
         vectorBlocks.add(new BlockPos(x2, y2, z2));
 
         return vectorBlocks;
-    }
-
-    private static BlockPos getBlockLookedAt(Player player) {
-        BlockHitResult traceResult = player.level().clip(new ClipContext(player.getEyePosition(1f),
-                (player.getEyePosition(1f).add(player.getViewVector(1f).scale(3f))),
-                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-        BlockPos secondaryPos = traceResult.getBlockPos();
-        return secondaryPos;
     }
 
     @Override

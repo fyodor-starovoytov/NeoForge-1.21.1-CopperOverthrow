@@ -26,92 +26,39 @@ import net.star.copperoverthrow.item.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CopperTapeMeasureItem extends AbstractRepairableCopperItem {
+public class CopperTapeMeasureItem extends AbstractHologramBuilderTool {
     private final Block hologramBlock;
 
     public CopperTapeMeasureItem(Properties properties, HologramBlock block) {
         super(properties);
         this.hologramBlock = block;
     }
-
-    private static BlockPos getBlockLookedAt(Player player) {
-
-        BlockHitResult traceResult = player.level().clip(new ClipContext(player.getEyePosition(1f),
-                (player.getEyePosition(1f).add(player.getViewVector(1f).scale(3f))),
-                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-
-        BlockPos secondaryPos = traceResult.getBlockPos();
-
-        return secondaryPos;
-    }
-
-    public static List<BlockPos> getFlatCircleBlocksY(BlockPos initial, BlockPos secondary) {
+    public static List<BlockPos> getFlatCircleBlocks(BlockPos initial, BlockPos secondary, Direction.Axis axis) {
         List<BlockPos> circleBlocks = new ArrayList<>();
 
-        Vec2 center = new Vec2(initial.getX(), initial.getZ());
-        Vec2 target = new Vec2(secondary.getX(), secondary.getZ());
+        int u1 = axis == Direction.Axis.X ? initial.getY() : initial.getX();
+        int v1 = axis == Direction.Axis.Z ? initial.getY() : initial.getZ();
 
-        Vec2 diff = new Vec2(secondary.getX() - initial.getX(), target.y - center.y);
-        int r = Math.min(Math.round(diff.length()), ServerConfig.MEASURE_MAX_DISTANCE.get());
+        int u2 = axis == Direction.Axis.X ? secondary.getY() : secondary.getX();
+        int v2 = axis == Direction.Axis.Z ? secondary.getY() : secondary.getZ();
 
-        int centerX = Math.round(center.x);
-        int centerZ = Math.round(center.y);
+        double dist = Math.hypot(u2 - u1, v2 - v1);
+        int r = Math.min((int) Math.round(dist), ServerConfig.MEASURE_MAX_DISTANCE.get());
 
-        for (int x = -r; x <= r; x++) {
-            for (int z = -r; z <= r; z++) {
-                float distanceSq = (x * x) + (z * z);
+        double minSq = Math.pow(r - 0.5, 2);
+        double maxSq = Math.pow(r + 0.5, 2);
 
-                if (distanceSq >= Math.pow(r - 0.5f, 2) && distanceSq <= Math.pow(r + 0.5f, 2)) {
-                    circleBlocks.add(new BlockPos(centerX + x, initial.getY(), centerZ + z));
-                }
-            }
-        }
-        return circleBlocks;
-    }
+        for (int du = -r; du <= r; du++) {
+            for (int dv = -r; dv <= r; dv++) {
+                int distanceSq = (du * du) + (dv * dv);
 
-    public static List<BlockPos> getFlatCircleBlocksZ(BlockPos initial, BlockPos secondary) {
-        List<BlockPos> circleBlocks = new ArrayList<>();
-
-        Vec2 center = new Vec2(initial.getX(), initial.getY());
-        Vec2 target = new Vec2(secondary.getX(), secondary.getY());
-
-        Vec2 diff = new Vec2(target.x - center.x, target.y - center.y);
-        int r = Math.min(Math.round(diff.length()), ServerConfig.MEASURE_MAX_DISTANCE.get());
-
-        int centerX = Math.round(center.x);
-        int centerY = Math.round(center.y);
-
-        for (int x = -r; x <= r; x++) {
-            for (int y = -r; y <= r; y++) {
-                float distanceSq = (x * x) + (y * y);
-
-                if (distanceSq >= Math.pow(r - 0.5f, 2) && distanceSq <= Math.pow(r + 0.5f, 2)) {
-                    circleBlocks.add(new BlockPos(centerX + x, centerY + y, initial.getZ()));
-                }
-            }
-        }
-
-        return circleBlocks;
-    }
-
-    public static List<BlockPos> getFlatCircleBlocksX(BlockPos initial, BlockPos secondary) {
-        List<BlockPos> circleBlocks = new ArrayList<>();
-
-        Vec2 center = new Vec2(initial.getY(), initial.getZ());
-        Vec2 target = new Vec2(secondary.getY(), secondary.getZ());
-
-        Vec2 diff = new Vec2(target.x - center.x, target.y - center.y);
-        int r = Math.min(Math.round(diff.length()), ServerConfig.MEASURE_MAX_DISTANCE.get());
-
-        int centerY = Math.round(center.x);
-        int centerZ = Math.round(center.y);
-
-        for (int y = -r; y <= r; y++) {
-            for (int z = -r; z <= r; z++) {
-                float distanceSq = (y * y) + (z * z);
-
-                if (distanceSq >= Math.pow(r - 0.5f, 2) && distanceSq <= Math.pow(r + 0.5f, 2)) {
-                    circleBlocks.add(new BlockPos(initial.getX(), centerY + y, centerZ + z));
+                if (distanceSq >= minSq && distanceSq <= maxSq) {
+                    BlockPos pos = switch (axis) {
+                        case X -> new BlockPos(initial.getX(), u1 + du, v1 + dv);
+                        case Y -> new BlockPos(u1 + du, initial.getY(), v1 + dv);
+                        case Z -> new BlockPos(u1 + du, v1 + dv, initial.getZ());
+                    };
+                    circleBlocks.add(pos);
                 }
             }
         }
@@ -127,8 +74,12 @@ public class CopperTapeMeasureItem extends AbstractRepairableCopperItem {
         BlockPos pos = context.getClickedPos().relative(dir);
         ItemStack stack = context.getItemInHand();
 
+        Player player = context.getPlayer();
+
+        if (player != null) return InteractionResult.PASS;
+
         if (!level.isClientSide) {
-            if (stack.get(ModDataComponents.TEMPORAL_DIRECTION) == null
+            if (    stack.get(ModDataComponents.TEMPORAL_DIRECTION) == null
                     && stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) == null
                     && stack.get(ModDataComponents.IS_USED) == null) {
 
@@ -138,21 +89,30 @@ public class CopperTapeMeasureItem extends AbstractRepairableCopperItem {
                 stack.set(ModDataComponents.IS_USED, 1);
 
                 return InteractionResult.SUCCESS;
-            } else if (stack.get(ModDataComponents.TEMPORAL_DIRECTION) != null
+
+            } else if (
+                    stack.get(ModDataComponents.TEMPORAL_DIRECTION) != null
                     && stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) != null
                     && stack.get(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS) == null
                     && stack.get(ModDataComponents.IS_USED) != null) {
 
+                List<BlockPos> posList = stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST);
+
+                if (posList == null)  return InteractionResult.PASS;
+
+                for (BlockPos blockPos : posList){
+
+                }
+
                 stack.set(ModDataComponents.IS_USED, null);
                 stack.set(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS, pos);
 
-                Player player = context.getPlayer();
-                if (player != null) {
-                    EquipmentSlot equipmentslot = stack.equals(player.getItemBySlot(EquipmentSlot.OFFHAND))
-                            ? EquipmentSlot.OFFHAND
-                            : EquipmentSlot.MAINHAND;
-                    stack.hurtAndBreak(1, player, equipmentslot);
-                }
+
+                EquipmentSlot equipmentslot = stack.equals(player.getItemBySlot(EquipmentSlot.OFFHAND))
+                        ? EquipmentSlot.OFFHAND
+                        : EquipmentSlot.MAINHAND;
+                stack.hurtAndBreak(1, player, equipmentslot);
+
                 return InteractionResult.SUCCESS;
 
             } else if (context.getPlayer() != null && context.getPlayer().isShiftKeyDown() && stack.is(ModItems.COPPER_SEXTANT)) {
@@ -194,8 +154,9 @@ public class CopperTapeMeasureItem extends AbstractRepairableCopperItem {
                             level.destroyBlock(position, false);
                         }
                     }
-                }
 
+                    stack.set(ModDataComponents.TEMPORAL_BLOCKPOS_LIST, null);
+                }
                 return InteractionResultHolder.success(stack);
             }
         }
@@ -215,11 +176,7 @@ public class CopperTapeMeasureItem extends AbstractRepairableCopperItem {
         BlockPos lastLookedAtPos = stack.get(ModDataComponents.TEMPORARY_LAST_REGISTERED_BLOCK);
 
         if (!secondaryPos.equals(lastLookedAtPos)) {
-            List<BlockPos> previewPositions = switch (direction.getAxis()) {
-                case X -> getFlatCircleBlocksX(initialPos, secondaryPos);
-                case Y -> getFlatCircleBlocksY(initialPos, secondaryPos);
-                case Z -> getFlatCircleBlocksZ(initialPos, secondaryPos);
-            };
+            List<BlockPos> previewPositions = getFlatCircleBlocks(initialPos, secondaryPos, direction.getAxis());
 
             stack.set(ModDataComponents.TEMPORAL_BLOCKPOS_LIST, previewPositions);
             stack.set(ModDataComponents.TEMPORARY_LAST_REGISTERED_BLOCK, secondaryPos);
