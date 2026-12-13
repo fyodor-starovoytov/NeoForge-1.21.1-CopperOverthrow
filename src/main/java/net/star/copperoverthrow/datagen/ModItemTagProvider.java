@@ -80,6 +80,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .addTag(ModTags.Items.C_TOOLS_CATCHERS)
                 .addTag(ModTags.Items.C_TOOLS_HAMMERS)
                 .addTag(ModTags.Items.C_TOOLS_PAXELS)
+                .addTag(ModTags.Items.C_TOOLS_HOLOGRAM_TOOL)
                 .addTag(ModTags.Items.C_TOOLS_BUILDERS);
 
         tag(ItemTags.BREAKS_DECORATED_POTS)
@@ -99,6 +100,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ModTags.Items.C_TOOLS_BUILDERS)
                 .add(ModItems.COPPER_TROWEL.get())
                 .add(ModItems.COPPER_CHISEL.get())
+                .add(ModItems.COPPER_ERASER.get())
                 .add(ModItems.COPPER_FILL_BUCKET.get());
 
         tag(ModTags.Items.C_TOOLS_HOLOGRAM_TOOL)

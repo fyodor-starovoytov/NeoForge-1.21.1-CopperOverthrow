@@ -1,6 +1,5 @@
 package net.star.copperoverthrow.item.custom;
 
-import com.mojang.datafixers.kinds.IdF;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -14,24 +13,19 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec2;
 import net.star.copperoverthrow.ServerConfig;
 import net.star.copperoverthrow.block.custom.HologramBlock;
 import net.star.copperoverthrow.component.ModDataComponents;
-import net.star.copperoverthrow.item.ModItems;
-import net.star.copperoverthrow.util.ModTags;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class CopperTapeMeasureItem extends AbstractHologramBuilderTool {
+public class CopperSextant extends AbstractHologramBuilderTool {
     private final Block hologramBlock;
 
-    public CopperTapeMeasureItem(Properties properties, HologramBlock block) {
+    public CopperSextant(Properties properties, HologramBlock block) {
         super(properties);
         this.hologramBlock = block;
     }

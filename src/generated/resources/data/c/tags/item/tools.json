@@ -3,6 +3,7 @@
     "#c:tools/catchers",
     "#c:tools/hammers",
     "#c:tools/paxels",
+    "#c:tools/hologram_tool",
     "#c:tools/builders"
   ]
 }

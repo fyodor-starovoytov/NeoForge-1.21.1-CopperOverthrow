@@ -44,6 +44,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         handheldItem(ModItems.COPPER_CHISEL.get());
         handheldItem(ModItems.COPPER_FILL_BUCKET.get());
         handheldItem(ModItems.COPPER_CROWBAR.get());
+        handheldItem(ModItems.COPPER_ERASER.get());
 
         trimmedArmorItem(ModItems.COPPER_STEPPER_BOOTS);
         trimmedArmorItem(ModItems.COPPER_STEPPER_LEGGINGS);
