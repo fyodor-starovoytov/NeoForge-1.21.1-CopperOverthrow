@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "copperoverthrow:item/oxidized_low_note_rain_drum_item"
-  }
-}
