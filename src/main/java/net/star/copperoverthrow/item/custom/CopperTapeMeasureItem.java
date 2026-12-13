@@ -1,5 +1,6 @@
 package net.star.copperoverthrow.item.custom;
 
+import com.mojang.datafixers.kinds.IdF;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,6 +23,7 @@ import net.star.copperoverthrow.ServerConfig;
 import net.star.copperoverthrow.block.custom.HologramBlock;
 import net.star.copperoverthrow.component.ModDataComponents;
 import net.star.copperoverthrow.item.ModItems;
+import net.star.copperoverthrow.util.ModTags;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,100 +68,81 @@ public class CopperTapeMeasureItem extends AbstractHologramBuilderTool {
         return circleBlocks;
     }
 
-    //TODO: Add here the coordination saving and air click too instead on blcok for confirming pos. Also translucent client render
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         Direction dir = context.getClickedFace();
         BlockPos pos = context.getClickedPos().relative(dir);
         ItemStack stack = context.getItemInHand();
-
         Player player = context.getPlayer();
 
-        if (player != null) return InteractionResult.PASS;
+        if (player == null) return InteractionResult.PASS;
+
+        if (isValidToClearSelection(stack, player)) {
+            if (!level.isClientSide) {
+                cancelSelection(stack, level, hologramBlock);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
 
         if (!level.isClientSide) {
-            if (    stack.get(ModDataComponents.TEMPORAL_DIRECTION) == null
-                    && stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) == null
-                    && stack.get(ModDataComponents.IS_USED) == null) {
-
-                stack.set(ModDataComponents.TEMPORAL_DIRECTION, dir);
-                stack.set(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS, pos);
-                stack.set(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS, null);
-                stack.set(ModDataComponents.IS_USED, 1);
-
+            if (isNotSelecting(stack)) {
+                selectFirst(stack, dir, pos);
                 return InteractionResult.SUCCESS;
-
-            } else if (
-                    stack.get(ModDataComponents.TEMPORAL_DIRECTION) != null
-                    && stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) != null
-                    && stack.get(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS) == null
-                    && stack.get(ModDataComponents.IS_USED) != null) {
-
+            }
+            else if (isSelecting(stack)) {
                 List<BlockPos> posList = stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST);
+                selectSecond(stack);
 
-                if (posList == null)  return InteractionResult.PASS;
+                if (posList == null) return InteractionResult.PASS;
 
-                for (BlockPos blockPos : posList){
-
-                }
-
-                stack.set(ModDataComponents.IS_USED, null);
-                stack.set(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS, pos);
-
-
-                EquipmentSlot equipmentslot = stack.equals(player.getItemBySlot(EquipmentSlot.OFFHAND))
-                        ? EquipmentSlot.OFFHAND
-                        : EquipmentSlot.MAINHAND;
-                stack.hurtAndBreak(1, player, equipmentslot);
-
-                return InteractionResult.SUCCESS;
-
-            } else if (context.getPlayer() != null && context.getPlayer().isShiftKeyDown() && stack.is(ModItems.COPPER_SEXTANT)) {
-                stack.set(ModDataComponents.IS_USED, null);
-                stack.set(ModDataComponents.TEMPORAL_DIRECTION, null);
-                stack.set(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS, null);
-                stack.set(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS, null);
-
-                if (stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST) != null) {
-                    List<BlockPos> toDelete = new ArrayList<>(stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST));
-
-                    for (var position : toDelete) {
-                        if (level.getBlockState(position).is(hologramBlock)) {
-                            level.destroyBlock(position, false);
-                        }
+                for (BlockPos blockPos : posList) {
+                    if (level.getBlockState(blockPos).isAir()) {
+                        level.setBlockAndUpdate(blockPos, hologramBlock.defaultBlockState().setValue(HologramBlock.PLACED_BY_RULER, true));
+                        EquipmentSlot equipmentslot = context.getHand() == InteractionHand.OFF_HAND
+                                ? EquipmentSlot.OFFHAND
+                                : EquipmentSlot.MAINHAND;
+                        stack.hurtAndBreak(1, player, equipmentslot);
                     }
                 }
                 return InteractionResult.SUCCESS;
             }
         }
-        return InteractionResult.FAIL;
+
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
         ItemStack stack = player.getItemInHand(usedHand);
-        if (player.isShiftKeyDown()) {
-            if (!level.isClientSide && stack.is(ModItems.COPPER_SEXTANT)) {
-                stack.set(ModDataComponents.IS_USED, null);
-                stack.set(ModDataComponents.TEMPORAL_DIRECTION, null);
-                stack.set(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS, null);
-                stack.set(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS, null);
 
-                if (stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST) != null) {
-                    List<BlockPos> toDelete = new ArrayList<>(stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST));
+        if (isValidToClearSelection(stack, player)) {
+            if (!level.isClientSide) {
+                cancelSelection(stack, level, hologramBlock);
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        }
 
-                    for (var position : toDelete) {
-                        if (level.getBlockState(position).is(hologramBlock)) {
-                            level.destroyBlock(position, false);
-                        }
+        if (!level.isClientSide) {
+            if (isSelecting(stack)) {
+                List<BlockPos> posList = stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST);
+                selectSecond(stack);
+
+                if (posList == null) return InteractionResultHolder.pass(stack);
+
+                for (BlockPos blockPos : posList) {
+                    if (level.getBlockState(blockPos).isAir()) {
+                        level.setBlockAndUpdate(blockPos, hologramBlock.defaultBlockState().setValue(HologramBlock.PLACED_BY_RULER, true));
+                        EquipmentSlot equipmentslot = usedHand == InteractionHand.OFF_HAND
+                                ? EquipmentSlot.OFFHAND
+                                : EquipmentSlot.MAINHAND;
+                        stack.hurtAndBreak(1, player, equipmentslot);
                     }
-
-                    stack.set(ModDataComponents.TEMPORAL_BLOCKPOS_LIST, null);
                 }
                 return InteractionResultHolder.success(stack);
             }
         }
+
         return InteractionResultHolder.pass(stack);
     }
     @Override
@@ -195,11 +178,7 @@ public class CopperTapeMeasureItem extends AbstractHologramBuilderTool {
                 tooltipComponents.add(Component.literal("§7" + (stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS).toShortString())));
             }
 
-            if (stack.get(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS) != null) {
-                tooltipComponents.add(Component.literal("§7" + (stack.get(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS).toShortString())));
-            }
-
-            if (stack.get(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS) != null || stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) != null) {
+            if (stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) != null) {
                 tooltipComponents.add(Component.empty());
             }
 
