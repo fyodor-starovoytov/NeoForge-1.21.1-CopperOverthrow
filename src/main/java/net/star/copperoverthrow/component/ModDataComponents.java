@@ -25,9 +25,6 @@ public class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> TEMPORAL_INITIAL_BLOCKPOS =
             register("temporal_initial_blockpos", builder -> builder.persistent(BlockPos.CODEC));
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> TEMPORAL_SECONDARY_BLOCKPOS =
-            register("temporal_secondary_blockpos", builder -> builder.persistent(BlockPos.CODEC));
-
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Direction>> TEMPORAL_DIRECTION =
             register("temporal_direction", builder -> builder.persistent(Direction.CODEC));
 
@@ -39,9 +36,6 @@ public class ModDataComponents {
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> LIGHT_LEVEL =
             register("light_level", builder -> builder.persistent(Codec.INT));
-
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> LAST_RIGHT_SWUNG =
-            register("last_right_swung", builder -> builder.persistent(Codec.BOOL));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> TEMPORARY_LAST_REGISTERED_BLOCK =
             register("last_registered_block", builder -> builder.persistent(BlockPos.CODEC));

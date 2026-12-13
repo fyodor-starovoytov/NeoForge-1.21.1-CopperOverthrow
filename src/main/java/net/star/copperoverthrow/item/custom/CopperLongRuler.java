@@ -116,124 +116,100 @@ public class CopperLongRuler extends AbstractHologramBuilderTool {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-
         Level level = context.getLevel();
-        ItemStack stack = context.getItemInHand();
         Direction dir = context.getClickedFace();
         BlockPos pos = context.getClickedPos().relative(dir);
+        ItemStack stack = context.getItemInHand();
+        Player player = context.getPlayer();
+
+        if (player == null) return InteractionResult.PASS;
+
+        if (isValidToClearSelection(stack, player)) {
+            if (!level.isClientSide) {
+                cancelSelection(stack, level, hologramBlock);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
 
         if (!level.isClientSide) {
-            if (stack.get(ModDataComponents.TEMPORAL_DIRECTION) == null
-                    && stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) == null
-                    && stack.get(ModDataComponents.IS_USED) == null) {
-
-                stack.set(ModDataComponents.TEMPORAL_DIRECTION, dir);
-                stack.set(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS, pos);
-                stack.set(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS, null);
-                stack.set(ModDataComponents.IS_USED, 1);
-
+            if (isNotSelecting(stack)) {
+                selectFirst(stack, dir, pos);
                 return InteractionResult.SUCCESS;
-            } else if (stack.get(ModDataComponents.TEMPORAL_DIRECTION) != null
-                    && stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) != null
-                    && stack.get(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS) == null
-                    && stack.get(ModDataComponents.IS_USED) != null) {
+            }
+            else if (isSelecting(stack)) {
+                List<BlockPos> posList = stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST);
+                selectSecond(stack);
 
-                stack.set(ModDataComponents.IS_USED, null);
-                stack.set(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS, pos);
+                if (posList == null) return InteractionResult.PASS;
 
-                Player player = context.getPlayer();
-                if (player != null) {
-                    EquipmentSlot equipmentslot = stack.equals(player.getItemBySlot(EquipmentSlot.OFFHAND))
-                            ? EquipmentSlot.OFFHAND
-                            : EquipmentSlot.MAINHAND;
-                    stack.hurtAndBreak(1, player, equipmentslot);
-                }
-                return InteractionResult.SUCCESS;
-            } else if (context.getPlayer() != null && context.getPlayer().isShiftKeyDown() && stack.is(ModItems.COPPER_LONG_RULER)) {
-                stack.set(ModDataComponents.IS_USED, null);
-                stack.set(ModDataComponents.TEMPORAL_DIRECTION, null);
-                stack.set(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS, null);
-                stack.set(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS, null);
-
-                if (stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST) != null) {
-                    List<BlockPos> toDelete = new ArrayList<>(stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST));
-
-                    for (var position : toDelete) {
-                        if (level.getBlockState(position).is(hologramBlock)) {
-                            level.destroyBlock(position, false);
-                        }
+                for (BlockPos blockPos : posList) {
+                    if (level.getBlockState(blockPos).isAir()) {
+                        level.setBlockAndUpdate(blockPos, hologramBlock.defaultBlockState().setValue(HologramBlock.PLACED_BY_RULER, true));
+                        EquipmentSlot equipmentslot = context.getHand() == InteractionHand.OFF_HAND
+                                ? EquipmentSlot.OFFHAND
+                                : EquipmentSlot.MAINHAND;
+                        stack.hurtAndBreak(1, player, equipmentslot);
                     }
                 }
                 return InteractionResult.SUCCESS;
             }
         }
-        return InteractionResult.FAIL;
+
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
         ItemStack stack = player.getItemInHand(usedHand);
-        if (player.isShiftKeyDown()) {
-            if (!level.isClientSide && stack.is(ModItems.COPPER_LONG_RULER)) {
-                stack.set(ModDataComponents.IS_USED, null);
-                stack.set(ModDataComponents.TEMPORAL_DIRECTION, null);
-                stack.set(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS, null);
-                stack.set(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS, null);
 
-                if (stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST) != null) {
-                    List<BlockPos> toDelete = new ArrayList<>(stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST));
+        if (isValidToClearSelection(stack, player)) {
+            if (!level.isClientSide) {
+                cancelSelection(stack, level, hologramBlock);
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        }
 
-                    for (var position : toDelete) {
-                        if (level.getBlockState(position).is(hologramBlock)) {
-                            level.destroyBlock(position, false);
-                        }
+        if (!level.isClientSide) {
+            if (isSelecting(stack)) {
+                List<BlockPos> posList = stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST);
+                selectSecond(stack);
+
+                if (posList == null) return InteractionResultHolder.pass(stack);
+
+                for (BlockPos blockPos : posList) {
+                    if (level.getBlockState(blockPos).isAir()) {
+                        level.setBlockAndUpdate(blockPos, hologramBlock.defaultBlockState().setValue(HologramBlock.PLACED_BY_RULER, true));
+                        EquipmentSlot equipmentslot = usedHand == InteractionHand.OFF_HAND
+                                ? EquipmentSlot.OFFHAND
+                                : EquipmentSlot.MAINHAND;
+                        stack.hurtAndBreak(1, player, equipmentslot);
                     }
                 }
-
                 return InteractionResultHolder.success(stack);
             }
         }
+
         return InteractionResultHolder.pass(stack);
     }
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        if (entity instanceof Player player && !level.isClientSide) {
-            if (stack.get(ModDataComponents.IS_USED) != null && isSelected) {
-                BlockPos initialPos = stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS);
-                BlockPos secondaryPos = getBlockLookedAt(player);
+        if (!(entity instanceof Player player) || level.isClientSide) return;
+        if (stack.get(ModDataComponents.IS_USED) == null || !isSelected) return;
 
-                if (initialPos == null || secondaryPos == null) return;
+        BlockPos initialPos = stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS);
+        Direction direction = stack.get(ModDataComponents.TEMPORAL_DIRECTION);
+        BlockPos secondaryPos = getBlockLookedAt(player);
 
-                BlockPos lastLookedAtPos = stack.get(ModDataComponents.TEMPORARY_LAST_REGISTERED_BLOCK);
+        if (initialPos == null || direction == null || secondaryPos == null) return;
 
-                if (!secondaryPos.equals(lastLookedAtPos)) {
-                    List<BlockPos> toDelete = new ArrayList<>();
+        BlockPos lastLookedAtPos = stack.get(ModDataComponents.TEMPORARY_LAST_REGISTERED_BLOCK);
 
-                    if (stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST) != null) {
-                        toDelete.addAll(stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST));
-                    }
+        if (!secondaryPos.equals(lastLookedAtPos)) {
+            List<BlockPos> previewPositions = getVector(initialPos, secondaryPos);
 
-                    for (var position : toDelete) {
-                        if (level.getBlockState(position).is(hologramBlock)) {
-                            level.destroyBlock(position, false);
-                        }
-                    }
-                    toDelete.clear();
-
-                    List<BlockPos> toMark = getVector(initialPos, secondaryPos);
-
-                    for (var position : toMark) {
-                        if (level.getBlockState(position).isAir()) {
-                            level.setBlockAndUpdate(position, hologramBlock.defaultBlockState().setValue(HologramBlock.PLACED_BY_RULER, true));
-                            toDelete.add(position);
-                        }
-                    }
-
-                    stack.set(ModDataComponents.TEMPORAL_BLOCKPOS_LIST, toDelete);
-                    stack.set(ModDataComponents.TEMPORARY_LAST_REGISTERED_BLOCK, secondaryPos);
-                }
-            }
+            stack.set(ModDataComponents.TEMPORAL_BLOCKPOS_LIST, previewPositions);
+            stack.set(ModDataComponents.TEMPORARY_LAST_REGISTERED_BLOCK, secondaryPos);
         }
     }
 
@@ -249,11 +225,7 @@ public class CopperLongRuler extends AbstractHologramBuilderTool {
                 tooltipComponents.add(Component.literal("§7" + (stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS).toShortString())));
             }
 
-            if (stack.get(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS) != null) {
-                tooltipComponents.add(Component.literal("§7" + (stack.get(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS).toShortString())));
-            }
-
-            if (stack.get(ModDataComponents.TEMPORAL_SECONDARY_BLOCKPOS) != null || stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) != null) {
+            if (stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) != null) {
                 tooltipComponents.add(Component.empty());
             }
 
