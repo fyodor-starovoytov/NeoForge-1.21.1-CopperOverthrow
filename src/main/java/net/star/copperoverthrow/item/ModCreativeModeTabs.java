@@ -34,6 +34,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.COPPER_LONG_RULER);
                         output.accept(ModItems.COPPER_SEXTANT);
                         output.accept(ModItems.COPPER_FILL_BUCKET);
+                        output.accept(ModItems.COPPER_ERASER);
 
                         output.accept(ModItems.COPPER_DOUBLE_PICKAXES);
                         output.accept(ModItems.COPPER_CROWBAR);
@@ -67,6 +68,7 @@ public class ModCreativeModeTabs {
                             output.accept(block);
                         }
 
+                        output.accept(ModBlocks.LIGHT_HOLOGRAM_BLOCK);
                         output.accept(ModBlocks.HOLOGRAM_BLOCK);
                         output.accept(ModBlocks.DENSE_HOLOGRAM_BLOCK);
 

@@ -263,6 +263,16 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('C', Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DENSE_HOLOGRAM_BLOCK.get(), 2)
+                .pattern("AA")
+                .define('A', ModBlocks.HOLOGRAM_BLOCK)
+                .unlockedBy("has_hologram", has(ModBlocks.HOLOGRAM_BLOCK)).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LIGHT_HOLOGRAM_BLOCK.get(), 2)
+                .pattern("A")
+                .pattern("A")
+                .define('A', ModBlocks.HOLOGRAM_BLOCK)
+                .unlockedBy("has_hologram", has(ModBlocks.HOLOGRAM_BLOCK)).save(recipeOutput);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.COPPER_NUGGET.get(), 9)
                 .requires(Tags.Items.INGOTS_COPPER)
@@ -273,13 +283,14 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .requires(Tags.Items.DYES_BLACK)
                 .requires(Tags.Items.DYES_YELLOW)
                 .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.DENSE_HOLOGRAM_BLOCK.get(), 1)
-                .requires(ModBlocks.HOLOGRAM_BLOCK)
-                .unlockedBy("has_hologram", has(ModBlocks.HOLOGRAM_BLOCK)).save(recipeOutput);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.HOLOGRAM_BLOCK.get(), 1)
                 .requires(ModBlocks.DENSE_HOLOGRAM_BLOCK)
                 .unlockedBy("has_hologram", has(ModBlocks.HOLOGRAM_BLOCK))
-                .save(recipeOutput, "copperoverthrow:hologram_from_inverted");
+                .save(recipeOutput, "copperoverthrow:hologram_from_dense");
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.HOLOGRAM_BLOCK.get(), 1)
+                .requires(ModBlocks.LIGHT_HOLOGRAM_BLOCK)
+                .unlockedBy("has_hologram", has(ModBlocks.HOLOGRAM_BLOCK))
+                .save(recipeOutput, "copperoverthrow:hologram_from_light");
 
 
         ModBlocks.COPPER_SCAFFOLDING.forEachWaxable((unwaxedBlock, waxedBlock) ->

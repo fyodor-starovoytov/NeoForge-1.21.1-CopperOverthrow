@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "copperoverthrow:inverted_hologram_block"
+          "name": "copperoverthrow:light_hologram_block"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "copperoverthrow:blocks/inverted_hologram_block"
+  "random_sequence": "copperoverthrow:blocks/light_hologram_block"
 }

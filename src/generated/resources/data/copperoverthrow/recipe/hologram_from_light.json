@@ -3,11 +3,11 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "copperoverthrow:hologram_block"
+      "item": "copperoverthrow:light_hologram_block"
     }
   ],
   "result": {
     "count": 1,
-    "id": "copperoverthrow:inverted_hologram_block"
+    "id": "copperoverthrow:hologram_block"
   }
 }

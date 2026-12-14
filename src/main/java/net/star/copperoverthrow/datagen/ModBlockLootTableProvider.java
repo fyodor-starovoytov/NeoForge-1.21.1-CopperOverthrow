@@ -22,6 +22,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         }
 
         dropSelf(ModBlocks.HOLOGRAM_BLOCK.get());
+        dropSelf(ModBlocks.LIGHT_HOLOGRAM_BLOCK.get());
         dropSelf(ModBlocks.DENSE_HOLOGRAM_BLOCK.get());
 
     }
