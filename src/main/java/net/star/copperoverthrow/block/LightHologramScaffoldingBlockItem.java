@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-public class LightHologramBlockItem extends HologramScaffoldingBlockItem {
-    public LightHologramBlockItem(Block block, Properties properties) {
+public class LightHologramScaffoldingBlockItem extends HologramScaffoldingBlockItem {
+    public LightHologramScaffoldingBlockItem(Block block, Properties properties) {
         super(block, properties);
     }
 
@@ -41,7 +41,7 @@ public class LightHologramBlockItem extends HologramScaffoldingBlockItem {
     protected BlockHitResult getPosLookedAt(Level level, Player player) {
         return level.clip(new ClipContext(
                 player.getEyePosition(1f),
-                player.getEyePosition(1f).add(player.getViewVector(1f).scale(3f)),
+                player.getEyePosition(1f).add(player.getViewVector(1f).scale(player.blockInteractionRange())),
                 ClipContext.Block.OUTLINE,
                 ClipContext.Fluid.ANY,
                 player

@@ -95,7 +95,7 @@ public class ModBlocks {
     public static final DeferredBlock<HologramBlock> LIGHT_HOLOGRAM_BLOCK = registerBlock("light_hologram_block",
             () -> new HologramBlock(BlockBehaviour.Properties.of()
                     .replaceable().noOcclusion().instabreak().noTerrainParticles().dynamicShape()),
-            block -> new LightHologramBlockItem(block, new Item.Properties()));
+            block -> new LightHologramScaffoldingBlockItem(block, new Item.Properties()));
 
     private static BlockBehaviour.Properties copperScaffoldingProperties(WeatheringCopper.WeatherState state) {
         BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
