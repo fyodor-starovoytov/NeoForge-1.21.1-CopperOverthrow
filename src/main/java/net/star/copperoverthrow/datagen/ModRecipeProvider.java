@@ -3,6 +3,7 @@ package net.star.copperoverthrow.datagen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.WeatheringCopper;
@@ -188,6 +189,15 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('C', Tags.Items.GEMS_AMETHYST)
                 .define('D', Tags.Items.STRINGS)
                 .unlockedBy("has_amethyst", has(Tags.Items.GEMS_AMETHYST))
+                .save(recipeOutput);
+
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.COPPER_ERASER.get(), 1)
+                .pattern("A")
+                .pattern("B")
+                .define('A', Tags.Items.INGOTS_COPPER)
+                .define('B', ItemTags.WOOL)
+                .unlockedBy("has_copper", has(Tags.Items.INGOTS_COPPER))
                 .save(recipeOutput);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.COPPER_SCAFFOLDING.get(WeatheringCopper.WeatherState.UNAFFECTED, false), 6)
