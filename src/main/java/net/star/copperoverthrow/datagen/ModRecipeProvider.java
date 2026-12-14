@@ -193,8 +193,8 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.COPPER_ERASER.get(), 1)
-                .pattern("A")
                 .pattern("B")
+                .pattern("A")
                 .define('A', Tags.Items.INGOTS_COPPER)
                 .define('B', ItemTags.WOOL)
                 .unlockedBy("has_copper", has(Tags.Items.INGOTS_COPPER))

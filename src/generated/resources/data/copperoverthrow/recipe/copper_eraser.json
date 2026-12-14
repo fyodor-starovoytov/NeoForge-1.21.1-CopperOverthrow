@@ -10,8 +10,8 @@
     }
   },
   "pattern": [
-    "A",
-    "B"
+    "B",
+    "A"
   ],
   "result": {
     "count": 1,
