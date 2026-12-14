@@ -1,10 +1,11 @@
-package net.star.copperoverthrow.event;
+package net.star.copperoverthrow.event.client;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.star.copperoverthrow.CopperOverthrow;
+import net.star.copperoverthrow.event.SpyglassArmposeEvent;
 import net.star.copperoverthrow.item.ModItems;
 import net.star.copperoverthrow.item.armor.client.ArmorClientExtension;
 import net.star.copperoverthrow.item.armor.client.model.CopperExoskeletonModel;

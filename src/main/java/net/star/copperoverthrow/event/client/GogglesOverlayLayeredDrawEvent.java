@@ -1,4 +1,4 @@
-package net.star.copperoverthrow.event;
+package net.star.copperoverthrow.event.client;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
