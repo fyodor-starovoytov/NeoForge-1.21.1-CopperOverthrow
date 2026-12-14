@@ -7,6 +7,7 @@
   "item.copperoverthrow.copper_chisel": "Copper Chisel",
   "item.copperoverthrow.copper_trowel": "Copper Trowel",
   "item.copperoverthrow.copper_sextant": "Copper Sextant",
+  "item.copperoverthrow.copper_eraser": "Copper Eraser",
   "item.copperoverthrow.copper_long_ruler": "Copper Long Ruler",
   "item.copperoverthrow.copper_cookie": "Copper Cookie",
   "item.copperoverthrow.bee_catcher": "Bee Catcher",
@@ -22,7 +23,7 @@
   "item.copperoverthrow.copper_double_pickaxes": "Copper Dual Pickaxes",
 
   "block.copperoverthrow.hologram_block": "Hologram Block",
-  "block.copperoverthrow.inverted_hologram_block": "Inverted Hologram Block",
+  "block.copperoverthrow.inverted_hologram_block": "Dense Hologram Block",
 
   "block.copperoverthrow.copper_scaffolding": "Copper Scaffolding",
   "block.copperoverthrow.exposed_copper_scaffolding": "Exposed Copper Scaffolding",

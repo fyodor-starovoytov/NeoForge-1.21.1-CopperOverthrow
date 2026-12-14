@@ -68,7 +68,7 @@ public class ModCreativeModeTabs {
                         }
 
                         output.accept(ModBlocks.HOLOGRAM_BLOCK);
-                        output.accept(ModBlocks.INVERTED_HOLOGRAM_BLOCK);
+                        output.accept(ModBlocks.DENSE_HOLOGRAM_BLOCK);
 
                     }).build());
 

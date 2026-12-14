@@ -4,8 +4,8 @@
 	"render_type": "minecraft:cutout",
 	"texture_size": [64, 64],
 	"textures": {
-		"0": "copperoverthrow:block/inverted_hologram_block",
-		"particle": "copperoverthrow:block/inverted_hologram_block"
+		"0": "copperoverthrow:block/dense_hologram_block",
+		"particle": "copperoverthrow:block/dense_hologram_block"
 	},
 	"elements": [
 		{

@@ -46,7 +46,7 @@ public class HologramBlock extends ScaffoldingBlock {
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.is(ModBlocks.INVERTED_HOLOGRAM_BLOCK) ? Shapes.block() : Shapes.empty();
+        return state.is(ModBlocks.DENSE_HOLOGRAM_BLOCK) ? Shapes.block() : Shapes.empty();
     }
 
     @Override

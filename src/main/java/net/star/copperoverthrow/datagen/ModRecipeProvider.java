@@ -273,11 +273,11 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .requires(Tags.Items.DYES_BLACK)
                 .requires(Tags.Items.DYES_YELLOW)
                 .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.INVERTED_HOLOGRAM_BLOCK.get(), 1)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.DENSE_HOLOGRAM_BLOCK.get(), 1)
                 .requires(ModBlocks.HOLOGRAM_BLOCK)
                 .unlockedBy("has_hologram", has(ModBlocks.HOLOGRAM_BLOCK)).save(recipeOutput);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.HOLOGRAM_BLOCK.get(), 1)
-                .requires(ModBlocks.INVERTED_HOLOGRAM_BLOCK)
+                .requires(ModBlocks.DENSE_HOLOGRAM_BLOCK)
                 .unlockedBy("has_hologram", has(ModBlocks.HOLOGRAM_BLOCK))
                 .save(recipeOutput, "copperoverthrow:hologram_from_inverted");
 

@@ -87,7 +87,7 @@ public class ModBlocks {
                     .replaceable().noCollission().noOcclusion().instabreak().noTerrainParticles().noLootTable()),
             block -> new HologramScaffoldingBlockItem(block, new Item.Properties()));
 
-    public static final DeferredBlock<HologramBlock> INVERTED_HOLOGRAM_BLOCK = registerBlock("inverted_hologram_block",
+    public static final DeferredBlock<HologramBlock> DENSE_HOLOGRAM_BLOCK = registerBlock("dense_hologram_block",
             () -> new HologramBlock(BlockBehaviour.Properties.of()
                     .replaceable().noOcclusion().instabreak().noTerrainParticles().dynamicShape()),
             block -> new HologramScaffoldingBlockItem(block, new Item.Properties()));
