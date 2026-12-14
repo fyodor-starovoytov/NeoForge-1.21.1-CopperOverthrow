@@ -15,7 +15,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.star.copperoverthrow.ServerConfig;
+import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.block.custom.HologramBlock;
 import net.star.copperoverthrow.component.ModDataComponents;
 
@@ -39,7 +39,7 @@ public class CopperSextant extends AbstractHologramBuilderTool {
         int v2 = axis == Direction.Axis.Z ? secondary.getY() : secondary.getZ();
 
         double dist = Math.hypot(u2 - u1, v2 - v1);
-        int r = Math.min((int) Math.round(dist), ServerConfig.MEASURE_MAX_DISTANCE.get());
+        int r = Math.min((int) Math.round(dist), CommonConfig.MEASURE_MAX_DISTANCE.get());
 
         double minSq = Math.pow(r - 0.5, 2);
         double maxSq = Math.pow(r + 0.5, 2);

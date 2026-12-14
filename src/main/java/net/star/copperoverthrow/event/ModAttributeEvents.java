@@ -8,7 +8,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.star.copperoverthrow.CopperOverthrow;
-import net.star.copperoverthrow.ServerConfig;
+import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.attribute.ModAttributes;
 import net.star.copperoverthrow.item.armor.CopperExoskeletonArmorItem;
 import net.star.copperoverthrow.item.armor.CrashHelmetArmorItem;
@@ -25,7 +25,7 @@ public class ModAttributeEvents {
                     Attributes.MOVEMENT_SPEED,
                     new AttributeModifier(
                             ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "stepper_leggings_movement_speed"),
-                            ServerConfig.STEPPER_LEGGINGS_SPEED_BOOST.get(),
+                            CommonConfig.STEPPER_LEGGINGS_SPEED_BOOST.get(),
                             AttributeModifier.Operation.ADD_VALUE
                     ),
                     EquipmentSlotGroup.LEGS
@@ -35,7 +35,7 @@ public class ModAttributeEvents {
                     Attributes.WATER_MOVEMENT_EFFICIENCY,
                     new AttributeModifier(
                             ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "stepper_leggings_water_efficiency"),
-                            ServerConfig.STEPPER_LEGGINGS_WATER_MOBILITY.get(),
+                            CommonConfig.STEPPER_LEGGINGS_WATER_MOBILITY.get(),
                             AttributeModifier.Operation.ADD_VALUE
                     ),
                     EquipmentSlotGroup.LEGS
@@ -47,7 +47,7 @@ public class ModAttributeEvents {
                     Attributes.STEP_HEIGHT,
                     new AttributeModifier(
                             ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "stepper_boots_step_height"),
-                            ServerConfig.STEPPER_BOOTS_STEP_HEIGHT.get(),
+                            CommonConfig.STEPPER_BOOTS_STEP_HEIGHT.get(),
                             AttributeModifier.Operation.ADD_VALUE
                     ),
                     EquipmentSlotGroup.FEET
@@ -57,7 +57,7 @@ public class ModAttributeEvents {
                     Attributes.SAFE_FALL_DISTANCE,
                     new AttributeModifier(
                             ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "stepper_boots_fall_distance"),
-                            ServerConfig.STEPPER_BOOTS_SAFE_FALL_DISTANCE.get(),
+                            CommonConfig.STEPPER_BOOTS_SAFE_FALL_DISTANCE.get(),
                             AttributeModifier.Operation.ADD_VALUE
                     ),
                     EquipmentSlotGroup.FEET
@@ -69,7 +69,7 @@ public class ModAttributeEvents {
                     ModAttributes.HEAD_IMPACT_RESISTANCE,
                     new AttributeModifier(
                             ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "head_impact_resistance"),
-                            ServerConfig.CRASH_HELMET_HEAD_IMPACT_RESISTANCE.get(),
+                            CommonConfig.CRASH_HELMET_HEAD_IMPACT_RESISTANCE.get(),
                             AttributeModifier.Operation.ADD_VALUE
                     ),
                     EquipmentSlotGroup.HEAD
@@ -81,7 +81,7 @@ public class ModAttributeEvents {
                     Attributes.BLOCK_INTERACTION_RANGE,
                     new AttributeModifier(
                             ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "long_reach"),
-                            ServerConfig.EXOSKELETON_REACH.get(),
+                            CommonConfig.EXOSKELETON_REACH.get(),
                             AttributeModifier.Operation.ADD_VALUE
                     ),
                     EquipmentSlotGroup.CHEST
@@ -91,7 +91,7 @@ public class ModAttributeEvents {
                     Attributes.BLOCK_BREAK_SPEED,
                     new AttributeModifier(
                             ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "break_speed"),
-                            ServerConfig.EXOSKELETON_BLOCK_BREAK_SPEED.get(),
+                            CommonConfig.EXOSKELETON_BLOCK_BREAK_SPEED.get(),
                             AttributeModifier.Operation.ADD_VALUE
                     ),
                     EquipmentSlotGroup.CHEST

@@ -2,7 +2,7 @@ package net.star.copperoverthrow;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-public class ServerConfig {
+public class CommonConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public static final ModConfigSpec.IntValue HANDSAW_USE_TIME = BUILDER

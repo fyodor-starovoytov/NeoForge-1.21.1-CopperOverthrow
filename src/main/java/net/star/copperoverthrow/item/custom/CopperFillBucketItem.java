@@ -21,7 +21,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.BlockHitResult;
-import net.star.copperoverthrow.ServerConfig;
+import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.block.custom.HologramBlock;
 
 import java.util.ArrayList;
@@ -40,7 +40,7 @@ public class CopperFillBucketItem extends AbstractRepairableCopperItem {
         Set<BlockPos> visited = new HashSet<>();
         Block targetBlock = level.getBlockState(initialBlockPos).getBlock();
 
-        int maxDistance = ServerConfig.MEASURE_MAX_DISTANCE.get();
+        int maxDistance = CommonConfig.MEASURE_MAX_DISTANCE.get();
         int radius = 1;
 
         BlockPos initialImmutable = initialBlockPos.immutable();

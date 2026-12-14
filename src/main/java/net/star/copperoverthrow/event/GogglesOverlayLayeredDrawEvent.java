@@ -15,7 +15,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.star.copperoverthrow.ClientConfig;
 import net.star.copperoverthrow.CopperOverthrow;
-import net.star.copperoverthrow.ServerConfig;
+import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.component.ModDataComponents;
 import net.star.copperoverthrow.item.ModItems;
 
@@ -41,7 +41,7 @@ public class GogglesOverlayLayeredDrawEvent implements LayeredDraw.Layer {
         guiGraphics.fillGradient(0, 0, width, height, 0x4D067d00, 0x3A067d00);
 
 
-        if (ServerConfig.GOGGLES_BLINDING.getAsBoolean()) {
+        if (CommonConfig.GOGGLES_BLINDING.getAsBoolean()) {
             int lightLevel = Math.max(0, helmetStack.getOrDefault(ModDataComponents.LIGHT_LEVEL.get(), 0) - 10);
 
             float alpha = Mth.clamp(lightLevel / 5.0f, 0.0f, 1.0f);

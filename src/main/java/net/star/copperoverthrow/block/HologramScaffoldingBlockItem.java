@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ScaffoldingBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.star.copperoverthrow.ServerConfig;
+import net.star.copperoverthrow.CommonConfig;
 
 import javax.annotation.Nullable;
 
@@ -30,7 +30,7 @@ public class HologramScaffoldingBlockItem extends ScaffoldingBlockItem {
         BlockState blockstate = level.getBlockState(blockpos);
         Block block = this.getBlock();
         if (!blockstate.is(block)) {
-            return ScaffoldingBlock.getDistance(level, blockpos) == ServerConfig.MEASURE_MAX_DISTANCE.get() ? null : context;
+            return ScaffoldingBlock.getDistance(level, blockpos) == CommonConfig.MEASURE_MAX_DISTANCE.get() ? null : context;
         } else {
             Direction direction;
             if (context.isSecondaryUseActive()) {
@@ -42,7 +42,7 @@ public class HologramScaffoldingBlockItem extends ScaffoldingBlockItem {
             int i = 0;
             BlockPos.MutableBlockPos blockpos$mutableblockpos = blockpos.mutable().move(direction);
 
-            while (i < ServerConfig.MEASURE_MAX_DISTANCE.get()) {
+            while (i < CommonConfig.MEASURE_MAX_DISTANCE.get()) {
                 if (!level.isClientSide && !level.isInWorldBounds(blockpos$mutableblockpos)) {
                     Player player = context.getPlayer();
                     int j = level.getMaxBuildHeight();
