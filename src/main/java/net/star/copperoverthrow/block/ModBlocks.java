@@ -82,6 +82,15 @@ public class ModBlocks {
                     .replaceable().noCollission().noOcclusion().instabreak().noTerrainParticles().dynamicShape()),
             block -> new HologramScaffoldingBlockItem(block, new Item.Properties()));
 
+    /*
+    public static final DeferredBlock<HologramBlock> HEAVY_HOLOGRAM_BLOCK = registerBlock("heavy_hologram_block",
+            () -> new HologramBlock(BlockBehaviour.Properties.of()
+                    .replaceable().noOcclusion().instabreak().noTerrainParticles().dynamicShape()),
+            block -> new HologramScaffoldingBlockItem(block, new Item.Properties()));
+
+    Maybe Later...
+    */
+
     public static final DeferredBlock<HologramBlock> HOLOGRAM_BLOCK_PREVIEW = registerBlock("hologram_block_preview",
             () -> new HologramBlock(BlockBehaviour.Properties.of()
                     .replaceable().noCollission().noOcclusion().instabreak().noTerrainParticles().noLootTable()),
@@ -94,7 +103,7 @@ public class ModBlocks {
 
     public static final DeferredBlock<HologramBlock> LIGHT_HOLOGRAM_BLOCK = registerBlock("light_hologram_block",
             () -> new HologramBlock(BlockBehaviour.Properties.of()
-                    .replaceable().noOcclusion().instabreak().noTerrainParticles().dynamicShape()),
+                    .replaceable().noCollission().noOcclusion().instabreak().noTerrainParticles().dynamicShape()),
             block -> new LightHologramScaffoldingBlockItem(block, new Item.Properties()));
 
     private static BlockBehaviour.Properties copperScaffoldingProperties(WeatheringCopper.WeatherState state) {
