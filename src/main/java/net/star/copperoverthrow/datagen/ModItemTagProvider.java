@@ -5,9 +5,11 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.star.copperoverthrow.CopperOverthrow;
+import net.star.copperoverthrow.block.ModBlocks;
 import net.star.copperoverthrow.item.ModItems;
 import net.star.copperoverthrow.util.ModTags;
 import org.jetbrains.annotations.Nullable;
@@ -30,6 +32,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
 
         tag(ItemTags.DURABILITY_ENCHANTABLE)
                 .addTag(ModTags.Items.C_TOOLS_BUILDERS)
+                .addTag(ModTags.Items.C_TOOLS_HOLOGRAM_TOOL)
                 .addTag(ModTags.Items.C_TOOLS_HAMMERS)
                 .addTag(ModTags.Items.C_TOOLS_SAWS)
                 .addTag(ModTags.Items.C_TOOLS_PAXELS)
@@ -105,7 +108,13 @@ public class ModItemTagProvider extends ItemTagsProvider {
 
         tag(ModTags.Items.C_TOOLS_HOLOGRAM_TOOL)
                 .add(ModItems.COPPER_SEXTANT.get())
+                .add(ModItems.COPPER_PAN_TOOL.get())
                 .add(ModItems.COPPER_LONG_RULER.get());
+
+        tag(ModTags.Items.HOLOGRAM)
+                .add(ModBlocks.HOLOGRAM_BLOCK.asItem())
+                .add(ModBlocks.DENSE_HOLOGRAM_BLOCK.asItem())
+                .add(ModBlocks.LIGHT_HOLOGRAM_BLOCK.asItem());
 
         this.tag(ItemTags.TRIMMABLE_ARMOR)
                 .add(ModItems.COPPER_STEPPER_BOOTS.get())

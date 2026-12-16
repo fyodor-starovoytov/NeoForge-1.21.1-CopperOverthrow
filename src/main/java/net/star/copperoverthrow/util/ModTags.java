@@ -16,6 +16,8 @@ public class ModTags {
         public static final TagKey<Block> MINEABLE_WITH_HAMMER = createTag(CopperOverthrow.MOD_ID, "mineable_with_hammer");
         public static final TagKey<Block> MINEABLE_WITH_CROWBAR = createTag(CopperOverthrow.MOD_ID, "mineable_with_crowbar");
 
+        public static final TagKey<Block> HOLOGRAM = createTag(CopperOverthrow.MOD_ID, "hologram_block");
+
         private static TagKey<Block> createTag(String namespace, String path) {
             return BlockTags.create(ResourceLocation.fromNamespaceAndPath(namespace, path));
         }
@@ -30,6 +32,8 @@ public class ModTags {
         public static final TagKey<Item> C_TOOLS_PAXELS = createTag("c", "tools/paxels");
 
         public static final TagKey<Item> C_COPPER_NUGGETS = createTag("c", "nuggets/copper");
+
+        public static final TagKey<Item> HOLOGRAM = createTag(CopperOverthrow.MOD_ID, "hologram_block");
 
         public static final TagKey<Item> HAMMER_ENCHANTABLE = createTag("c", "hammer/enchantable");
 

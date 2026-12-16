@@ -55,5 +55,12 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .addTag(BlockTags.INCORRECT_FOR_STONE_TOOL)
                 .remove(ModTags.Blocks.NEEDS_COPPER_TOOL);
 
+
+        tag(ModTags.Blocks.HOLOGRAM)
+                .add(ModBlocks.HOLOGRAM_BLOCK.get())
+                .add(ModBlocks.DENSE_HOLOGRAM_BLOCK.get())
+                .add(ModBlocks.LIGHT_HOLOGRAM_BLOCK.get());
+
+
     }
 }
