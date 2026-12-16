@@ -27,6 +27,8 @@ public class ModItemProperties {
         ItemProperties.register(ModItems.COPPER_DOUBLE_PICKAXES.get(), ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "using_double_pickaxe"),
                 (stack, level, entity, seed) -> stack.get(ModDataComponents.IS_USED) != null ? 1f : 0f);
 
+        ItemProperties.register(ModItems.COPPER_COPY_HAND.get(), ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "using_pan"),
+                (stack, level, entity, seed) -> stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) != null ? 1f : 0f);
 
         ItemProperties.register(ModItems.COPPER_SEXTANT.get(), ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "using_tape"),
                 (stack, level, entity, seed) -> stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) != null ? 1f : 0f);

@@ -41,7 +41,6 @@ public class ModItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
         basicItem(ModItems.COPPER_NUGGET.get());
         basicItem(ModItems.COPPER_COOKIE.get());
-        basicItem(ModItems.COPPER_PAN_TOOL.get());
         handheldItem(ModItems.COPPER_CHISEL.get());
         handheldItem(ModItems.COPPER_FILL_BUCKET.get());
         handheldItem(ModItems.COPPER_CROWBAR.get());

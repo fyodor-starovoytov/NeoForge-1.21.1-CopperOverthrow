@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "neoforge:separate_transforms",
+
+  "base": {
+    "parent": "copperoverthrow:item/copper_pan_tool_2d"
+  },
+
+  "perspectives": {
+    "gui": {
+      "parent": "copperoverthrow:item/copper_pan_tool_2d"
+    },
+    "ground": {
+      "parent": "copperoverthrow:item/copper_pan_tool_2d"
+    },
+    "fixed": {
+      "parent": "copperoverthrow:item/copper_pan_tool_2d"
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "copperoverthrow:using_pan": 1
+      },
+      "model": "copperoverthrow:item/copper_pan_tool_override"
+    }
+  ]
+}

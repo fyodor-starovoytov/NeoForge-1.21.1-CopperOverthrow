@@ -5,7 +5,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.star.copperoverthrow.CopperOverthrow;
@@ -108,7 +107,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
 
         tag(ModTags.Items.C_TOOLS_HOLOGRAM_TOOL)
                 .add(ModItems.COPPER_SEXTANT.get())
-                .add(ModItems.COPPER_PAN_TOOL.get())
+                .add(ModItems.COPPER_COPY_HAND.get())
                 .add(ModItems.COPPER_LONG_RULER.get());
 
         tag(ModTags.Items.HOLOGRAM)

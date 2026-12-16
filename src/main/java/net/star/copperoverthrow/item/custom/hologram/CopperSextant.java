@@ -4,17 +4,11 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.block.custom.HologramBlock;
 import net.star.copperoverthrow.component.ModDataComponents;
@@ -23,12 +17,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CopperSextant extends AbstractHologramBuilderTool {
-    private final Block hologramBlock;
 
     public CopperSextant(Properties properties, HologramBlock block) {
-        super(properties);
-        this.hologramBlock = block;
+        super(properties, block);
     }
+
     public static List<BlockPos> getFlatCircleBlocks(BlockPos initial, BlockPos secondary, Direction.Axis axis) {
         List<BlockPos> circleBlocks = new ArrayList<>();
 
@@ -63,83 +56,6 @@ public class CopperSextant extends AbstractHologramBuilderTool {
     }
 
     @Override
-    public InteractionResult useOn(UseOnContext context) {
-        Level level = context.getLevel();
-        Direction dir = context.getClickedFace();
-        BlockPos pos = context.getClickedPos().relative(dir);
-        ItemStack stack = context.getItemInHand();
-        Player player = context.getPlayer();
-
-        if (player == null) return InteractionResult.PASS;
-
-        if (isValidToClearSelection(stack, player)) {
-            if (!level.isClientSide) {
-                cancelSelection(stack, level, hologramBlock);
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide);
-        }
-
-        if (!level.isClientSide) {
-            if (isNotSelecting(stack)) {
-                selectFirst(stack, dir, pos);
-                return InteractionResult.SUCCESS;
-            }
-            else if (isSelecting(stack)) {
-                List<BlockPos> posList = stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST);
-                selectSecond(stack);
-
-                if (posList == null) return InteractionResult.PASS;
-
-                for (BlockPos blockPos : posList) {
-                    if (level.getBlockState(blockPos).isAir()) {
-                        level.setBlockAndUpdate(blockPos, hologramBlock.defaultBlockState().setValue(HologramBlock.PLACED_BY_RULER, true));
-                        EquipmentSlot equipmentslot = context.getHand() == InteractionHand.OFF_HAND
-                                ? EquipmentSlot.OFFHAND
-                                : EquipmentSlot.MAINHAND;
-                        stack.hurtAndBreak(1, player, equipmentslot);
-                    }
-                }
-                return InteractionResult.SUCCESS;
-            }
-        }
-
-        return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
-        ItemStack stack = player.getItemInHand(usedHand);
-
-        if (isValidToClearSelection(stack, player)) {
-            if (!level.isClientSide) {
-                cancelSelection(stack, level, hologramBlock);
-            }
-            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
-        }
-
-        if (!level.isClientSide) {
-            if (isSelecting(stack)) {
-                List<BlockPos> posList = stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST);
-                selectSecond(stack);
-
-                if (posList == null) return InteractionResultHolder.pass(stack);
-
-                for (BlockPos blockPos : posList) {
-                    if (level.getBlockState(blockPos).isAir()) {
-                        level.setBlockAndUpdate(blockPos, hologramBlock.defaultBlockState().setValue(HologramBlock.PLACED_BY_RULER, true));
-                        EquipmentSlot equipmentslot = usedHand == InteractionHand.OFF_HAND
-                                ? EquipmentSlot.OFFHAND
-                                : EquipmentSlot.MAINHAND;
-                        stack.hurtAndBreak(1, player, equipmentslot);
-                    }
-                }
-                return InteractionResultHolder.success(stack);
-            }
-        }
-
-        return InteractionResultHolder.pass(stack);
-    }
-    @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         if (!(entity instanceof Player player) || level.isClientSide) return;
         if (stack.get(ModDataComponents.IS_USED) == null || !isSelected) return;
@@ -154,7 +70,6 @@ public class CopperSextant extends AbstractHologramBuilderTool {
 
         if (!secondaryPos.equals(lastLookedAtPos)) {
             List<BlockPos> previewPositions = getFlatCircleBlocks(initialPos, secondaryPos, direction.getAxis());
-
             stack.set(ModDataComponents.TEMPORAL_BLOCKPOS_LIST, previewPositions);
             stack.set(ModDataComponents.TEMPORARY_LAST_REGISTERED_BLOCK, secondaryPos);
         }
@@ -168,14 +83,11 @@ public class CopperSextant extends AbstractHologramBuilderTool {
             tooltipComponents.add(Component.translatable("tooltip.copperoverthrow.when_used_on_block.tooltip"));
             tooltipComponents.add(Component.translatable("tooltip.copperoverthrow.copper_sextant.tooltip"));
         } else {
-            if (stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) != null) {
-                tooltipComponents.add(Component.literal("§7" + (stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS).toShortString())));
-            }
-
-            if (stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS) != null) {
+            BlockPos initialPos = stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS);
+            if (initialPos != null) {
+                tooltipComponents.add(Component.literal("§7" + initialPos.toShortString()));
                 tooltipComponents.add(Component.empty());
             }
-
             tooltipComponents.add(Component.translatable("tooltip.copperoverthrow.press_shift.tooltip"));
         }
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
