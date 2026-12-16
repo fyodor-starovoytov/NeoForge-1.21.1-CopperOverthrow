@@ -40,6 +40,9 @@ public class ModItems {
     public static final DeferredItem<Item> COPPER_ERASER = ITEMS.register("copper_eraser",
             () -> new CopperEraser(new Properties().durability(472).stacksTo(1)));
 
+    public static final DeferredItem<Item> COPPER_PAN_TOOL = ITEMS.register("copper_pan_tool",
+            () -> new CopperEraser(new Properties().durability(472).stacksTo(1)));
+
     public static final DeferredItem<Item> COPPER_CHISEL = ITEMS.register("copper_chisel",
             () -> new CopperChiselItem(new Properties().durability(472).stacksTo(1)));
 

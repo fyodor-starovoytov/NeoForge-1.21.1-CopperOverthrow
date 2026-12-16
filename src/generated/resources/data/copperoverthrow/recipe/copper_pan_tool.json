@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "tag": "c:ingots/copper"
+    },
+    "B": {
+      "tag": "copperoverthrow:hologram_block_item"
+    },
+    "C": {
+      "tag": "c:ender_pearls"
+    }
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "copperoverthrow:copper_pan_tool"
+  }
+}

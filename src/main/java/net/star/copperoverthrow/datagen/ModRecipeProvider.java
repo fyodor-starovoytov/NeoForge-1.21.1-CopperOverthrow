@@ -146,7 +146,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('B', Tags.Items.INGOTS_COPPER)
                 .define('A', Items.SPYGLASS)
                 .define('C', Tags.Items.GEMS_AMETHYST)
-                .define('D', ModBlocks.HOLOGRAM_BLOCK)
+                .define('D', ModTags.Items.HOLOGRAM)
                 .unlockedBy("has_amethyst", has(Tags.Items.GEMS_AMETHYST))
                 .save(recipeOutput, "copperoverthrow:copper_tape_measure_alt");
 
@@ -157,7 +157,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('B', Tags.Items.INGOTS_COPPER)
                 .define('A', Items.SPYGLASS)
                 .define('C', Tags.Items.GEMS_AMETHYST)
-                .define('D', ModBlocks.HOLOGRAM_BLOCK)
+                .define('D', ModTags.Items.HOLOGRAM)
                 .unlockedBy("has_amethyst", has(Tags.Items.GEMS_AMETHYST))
                 .save(recipeOutput);
 
@@ -167,7 +167,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .pattern(" CB")
                 .define('B', Tags.Items.INGOTS_COPPER)
                 .define('C', Tags.Items.GEMS_AMETHYST)
-                .define('D', ModBlocks.HOLOGRAM_BLOCK)
+                .define('D', ModTags.Items.HOLOGRAM)
                 .unlockedBy("has_amethyst", has(Tags.Items.GEMS_AMETHYST))
                 .save(recipeOutput, "copperoverthrow:copper_long_ruler_alt");
 
@@ -177,7 +177,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .pattern("BC ")
                 .define('B', Tags.Items.INGOTS_COPPER)
                 .define('C', Tags.Items.GEMS_AMETHYST)
-                .define('D', ModBlocks.HOLOGRAM_BLOCK)
+                .define('D', ModTags.Items.HOLOGRAM)
                 .unlockedBy("has_amethyst", has(Tags.Items.GEMS_AMETHYST))
                 .save(recipeOutput);
 
@@ -197,6 +197,16 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .pattern("A")
                 .define('A', Tags.Items.INGOTS_COPPER)
                 .define('B', ItemTags.WOOL)
+                .unlockedBy("has_copper", has(Tags.Items.INGOTS_COPPER))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.COPPER_PAN_TOOL.get(), 1)
+                .pattern(" A ")
+                .pattern("ABA")
+                .pattern("ACA")
+                .define('A', Tags.Items.INGOTS_COPPER)
+                .define('B', ModTags.Items.HOLOGRAM)
+                .define('C', Tags.Items.ENDER_PEARLS)
                 .unlockedBy("has_copper", has(Tags.Items.INGOTS_COPPER))
                 .save(recipeOutput);
 

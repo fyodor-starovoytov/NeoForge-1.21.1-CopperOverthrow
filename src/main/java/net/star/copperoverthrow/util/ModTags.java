@@ -33,7 +33,7 @@ public class ModTags {
 
         public static final TagKey<Item> C_COPPER_NUGGETS = createTag("c", "nuggets/copper");
 
-        public static final TagKey<Item> HOLOGRAM = createTag(CopperOverthrow.MOD_ID, "hologram_block");
+        public static final TagKey<Item> HOLOGRAM = createTag(CopperOverthrow.MOD_ID, "hologram_block_item");
 
         public static final TagKey<Item> HAMMER_ENCHANTABLE = createTag("c", "hammer/enchantable");
 

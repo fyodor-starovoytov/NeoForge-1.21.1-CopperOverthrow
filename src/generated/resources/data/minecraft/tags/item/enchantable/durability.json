@@ -1,6 +1,7 @@
 {
   "values": [
     "#c:tools/builders",
+    "#c:tools/hologram_tool",
     "#c:tools/hammers",
     "#c:tools/saws",
     "#c:tools/paxels",

@@ -1,6 +1,7 @@
 package net.star.copperoverthrow.item.custom;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -58,7 +59,7 @@ public class CopperEraser extends AbstractRepairableCopperItem{
         toDelete.addFirst(initialPos);
         toCheck.addFirst(initialPos);
 
-        while (!toCheck.isEmpty() && toDelete.size() < CommonConfig.MEASURE_MAX_DISTANCE.get()) {
+        while (!toCheck.isEmpty() && toDelete.size() < CommonConfig.MEASURE_MAX_DISTANCE.get() * Mth.PI) {
             int r = 1;
             BlockPos comparable = toCheck.removeLast();
 

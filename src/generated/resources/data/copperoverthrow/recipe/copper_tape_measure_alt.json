@@ -12,7 +12,7 @@
       "tag": "c:gems/amethyst"
     },
     "D": {
-      "item": "copperoverthrow:hologram_block"
+      "tag": "copperoverthrow:hologram_block_item"
     }
   },
   "pattern": [
