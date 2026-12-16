@@ -1,20 +1,30 @@
 {
-  "parent": "minecraft:item/handheld",
-  "loader": "neoforge:separate_transforms",
-
-  "base": {
-    "parent": "copperoverthrow:item/copper_trowel_3d"
-  },
-
-  "perspectives": {
-    "gui": {
-      "parent": "copperoverthrow:item/copper_trowel_2d"
-    },
-    "ground": {
-      "parent": "copperoverthrow:item/copper_trowel_2d"
-    },
-    "fixed": {
-      "parent": "copperoverthrow:item/copper_trowel_2d"
-    }
-  }
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:item/handheld",
+	"textures": {
+		"layer0": "copperoverthrow:item/copper_trowel"
+	},
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [0, 90, 55],
+			"translation": [0, 4, 2],
+			"scale": [0.85, 0.85, 0.85]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, -90, -55],
+			"translation": [0, 4, 2],
+			"scale": [0.85, 0.85, 0.85]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 90, 25],
+			"translation": [1.13, 3.2, 1.13],
+			"scale": [0.68, 0.68, 0.68]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, -90, -25],
+			"translation": [1.13, 3.2, 1.13],
+			"scale": [0.68, 0.68, 0.68]
+		}
+	}
 }
