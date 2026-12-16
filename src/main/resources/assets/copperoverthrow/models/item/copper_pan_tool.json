@@ -3,7 +3,7 @@
   "loader": "neoforge:separate_transforms",
 
   "base": {
-    "parent": "copperoverthrow:item/copper_pan_tool_2d"
+    "parent": "copperoverthrow:item/copper_pan_tool_3d"
   },
 
   "perspectives": {
