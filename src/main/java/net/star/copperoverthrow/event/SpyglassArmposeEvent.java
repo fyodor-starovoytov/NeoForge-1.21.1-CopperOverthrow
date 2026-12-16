@@ -16,6 +16,7 @@ public class SpyglassArmposeEvent implements IClientItemExtensions {
         if (stack.get(ModDataComponents.IS_USED) != null && entity.getUsedItemHand() == hand) {
             return HumanoidModel.ArmPose.SPYGLASS;
         }
+
         return HumanoidModel.ArmPose.ITEM;
     }
 

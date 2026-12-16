@@ -24,5 +24,6 @@ public class ModClientEvents {
 
         event.registerItem(SpyglassArmposeEvent.INSTANCE, ModItems.COPPER_SEXTANT.get());
         event.registerItem(SpyglassArmposeEvent.INSTANCE, ModItems.COPPER_LONG_RULER.get());
+        event.registerItem(SpyglassArmposeEvent.INSTANCE, ModItems.COPPER_COPY_HAND.get());
     }
 }
