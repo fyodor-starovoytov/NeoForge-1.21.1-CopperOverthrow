@@ -1,4 +1,4 @@
-package net.star.copperoverthrow.item.custom;
+package net.star.copperoverthrow.item.custom.hologram;
 
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -23,6 +23,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.BlockHitResult;
 import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.block.custom.HologramBlock;
+import net.star.copperoverthrow.item.custom.AbstractRepairableCopperItem;
+import net.star.copperoverthrow.item.custom.CopperTrowelItem;
 
 import java.util.ArrayList;
 import java.util.HashSet;

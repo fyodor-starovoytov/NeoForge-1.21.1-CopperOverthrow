@@ -1,4 +1,4 @@
-package net.star.copperoverthrow.item.custom;
+package net.star.copperoverthrow.item.custom.diggers;
 
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;

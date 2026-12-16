@@ -1,4 +1,4 @@
-package net.star.copperoverthrow.item.custom;
+package net.star.copperoverthrow.item.custom.hologram;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -13,13 +13,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.block.custom.HologramBlock;
+import net.star.copperoverthrow.item.custom.AbstractRepairableCopperItem;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class CopperEraser extends AbstractRepairableCopperItem{
+public class CopperEraser extends AbstractRepairableCopperItem {
     public CopperEraser(Properties properties) {
         super(properties);
     }

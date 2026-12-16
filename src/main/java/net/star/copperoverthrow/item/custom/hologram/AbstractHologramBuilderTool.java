@@ -1,4 +1,4 @@
-package net.star.copperoverthrow.item.custom;
+package net.star.copperoverthrow.item.custom.hologram;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,12 +10,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.BlockHitResult;
 import net.star.copperoverthrow.component.ModDataComponents;
+import net.star.copperoverthrow.item.custom.AbstractRepairableCopperItem;
 import net.star.copperoverthrow.util.ModTags;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class AbstractHologramBuilderTool extends AbstractRepairableCopperItem{
+public class AbstractHologramBuilderTool extends AbstractRepairableCopperItem {
     public AbstractHologramBuilderTool(Properties properties) {
         super(properties);
     }

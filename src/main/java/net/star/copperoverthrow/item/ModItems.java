@@ -17,6 +17,8 @@ import net.star.copperoverthrow.block.ModBlocks;
 import net.star.copperoverthrow.effect.ModEffects;
 import net.star.copperoverthrow.item.armor.*;
 import net.star.copperoverthrow.item.custom.*;
+import net.star.copperoverthrow.item.custom.diggers.*;
+import net.star.copperoverthrow.item.custom.hologram.*;
 
 public class ModItems {
 
@@ -41,7 +43,7 @@ public class ModItems {
             () -> new CopperEraser(new Properties().durability(472).stacksTo(1)));
 
     public static final DeferredItem<Item> COPPER_PAN_TOOL = ITEMS.register("copper_pan_tool",
-            () -> new CopperEraser(new Properties().durability(472).stacksTo(1)));
+            () -> new CopperPanTool(new Properties().durability(472).stacksTo(1)));
 
     public static final DeferredItem<Item> COPPER_CHISEL = ITEMS.register("copper_chisel",
             () -> new CopperChiselItem(new Properties().durability(472).stacksTo(1)));

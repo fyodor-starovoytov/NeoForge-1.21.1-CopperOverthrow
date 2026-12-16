@@ -28,7 +28,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.enchantment.ModEnchantments;
 import net.star.copperoverthrow.item.ModItems;
-import net.star.copperoverthrow.item.custom.HammerItem;
+import net.star.copperoverthrow.item.custom.diggers.HammerItem;
 import net.star.copperoverthrow.sound.ModSounds;
 
 import java.util.Set;

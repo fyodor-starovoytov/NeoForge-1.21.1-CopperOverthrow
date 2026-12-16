@@ -1,4 +1,4 @@
-package net.star.copperoverthrow.item.custom;
+package net.star.copperoverthrow.item.custom.diggers;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
