@@ -96,6 +96,11 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
         return InteractionResultHolder.pass(stack);
     }
 
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return false;
+    }
+
     protected boolean lockAndPlacePreview(Level level, Player player, ItemStack stack, InteractionHand hand) {
         List<BlockPos> posList = stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST);
         selectSecond(stack);
