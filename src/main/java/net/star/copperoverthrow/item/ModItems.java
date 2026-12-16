@@ -42,7 +42,7 @@ public class ModItems {
     public static final DeferredItem<Item> COPPER_ERASER = ITEMS.register("copper_eraser",
             () -> new CopperEraser(new Properties().durability(472).stacksTo(1)));
 
-    public static final DeferredItem<Item> COPPER_COPY_HAND = ITEMS.register("copper_pan_tool",
+    public static final DeferredItem<Item> COPPER_COPY_HAND = ITEMS.register("copper_copy_hand",
             () -> new CopperCopyHand(new Properties().durability(472).stacksTo(1),
                     ModBlocks.HOLOGRAM_BLOCK.get()));
 
