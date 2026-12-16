@@ -201,9 +201,9 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(recipeOutput);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.COPPER_PAN_TOOL.get(), 1)
-                .pattern(" A ")
-                .pattern("ABA")
+                .pattern("BAB")
                 .pattern("ACA")
+                .pattern("AAA")
                 .define('A', Tags.Items.INGOTS_COPPER)
                 .define('B', ModTags.Items.HOLOGRAM)
                 .define('C', Tags.Items.ENDER_PEARLS)

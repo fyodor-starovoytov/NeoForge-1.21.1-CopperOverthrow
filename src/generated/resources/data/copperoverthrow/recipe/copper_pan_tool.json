@@ -13,9 +13,9 @@
     }
   },
   "pattern": [
-    " A ",
-    "ABA",
-    "ACA"
+    "BAB",
+    "ACA",
+    "AAA"
   ],
   "result": {
     "count": 1,
