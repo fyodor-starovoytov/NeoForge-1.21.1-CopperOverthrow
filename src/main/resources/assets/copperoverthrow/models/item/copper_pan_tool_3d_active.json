@@ -77,12 +77,12 @@
 	"display": {
 		"thirdperson_righthand": {
 			"rotation": [90, 0, 0],
-			"translation": [-6, -2, -7.5],
+			"translation": [-6, -2, -5.5],
 			"scale": [1, 1.25, 1]
 		},
 		"thirdperson_lefthand": {
 			"rotation": [90, 0, 0],
-			"translation": [6, -2, -7.5],
+			"translation": [6, -2, -5.5],
 			"scale": [1, 1.25, 1]
 		},
 		"firstperson_righthand": {

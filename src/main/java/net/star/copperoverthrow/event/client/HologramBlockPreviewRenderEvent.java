@@ -11,6 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -28,6 +29,8 @@ import java.util.List;
 public class HologramBlockPreviewRenderEvent {
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
+        Block targetBlock = ModBlocks.HOLOGRAM_BLOCK_PREVIEW.get();
+
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
 
         Minecraft mc = Minecraft.getInstance();
@@ -37,6 +40,16 @@ public class HologramBlockPreviewRenderEvent {
         ItemStack useItem = player.getMainHandItem();
         if (!useItem.is(ModTags.Items.C_TOOLS_HOLOGRAM_TOOL)) return;
         if (useItem.get(ModDataComponents.IS_USED) == null) return;
+        Block b = useItem.get(ModDataComponents.TARGET_BLOCK);
+        if (b != null) {
+            if (b == ModBlocks.HOLOGRAM_BLOCK.get()) {
+                targetBlock = ModBlocks.HOLOGRAM_BLOCK_PREVIEW.get();
+            } else if (b == ModBlocks.DENSE_HOLOGRAM_BLOCK.get()) {
+                targetBlock = ModBlocks.DENSE_HOLOGRAM_BLOCK_PREVIEW.get();
+            } else if (b == ModBlocks.LIGHT_HOLOGRAM_BLOCK.get()) {
+                targetBlock = ModBlocks.LIGHT_HOLOGRAM_BLOCK_PREVIEW.get();
+            }
+        }
 
         List<BlockPos> blockPosList = useItem.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST);
         if (blockPosList == null || blockPosList.isEmpty()) return;
@@ -67,7 +80,7 @@ public class HologramBlockPreviewRenderEvent {
                 int packedLight = LightTexture.pack(blockLight, skyLight);
 
                 mc.getBlockRenderer().renderSingleBlock(
-                        ModBlocks.HOLOGRAM_BLOCK_PREVIEW.get().defaultBlockState(),
+                        targetBlock.defaultBlockState(),
                         poseStack,
                         bufferSource,
                         packedLight,

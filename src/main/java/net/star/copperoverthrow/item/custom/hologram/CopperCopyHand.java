@@ -42,6 +42,7 @@ public class CopperCopyHand extends AbstractHologramBuilderTool {
         selectFirst(stack, dir, targetPos);
         List<BlockPos> previewPositions = getAdjacentHologramBlocks(clickedPos, level, clickedHologram);
         stack.set(ModDataComponents.TEMPORAL_BLOCKPOS_LIST, previewPositions);
+        stack.set(ModDataComponents.TARGET_BLOCK, level.getBlockState(clickedPos).getBlock());
 
         List<BlockPos> relativeOffsets = new ArrayList<>(previewPositions.size());
         for (BlockPos worldPos : previewPositions) {

@@ -4,8 +4,11 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -33,6 +36,10 @@ public class ModDataComponents {
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<BlockPos>>> TEMPORAL_BLOCKPOS_OFFSET_LIST =
             register("temporal_blockpos_offset_list", builder -> builder.persistent(BlockPos.CODEC.listOf()));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Block>> TARGET_BLOCK =
+            register("target_block", builder -> builder.persistent(BuiltInRegistries.BLOCK.byNameCodec())
+                    .networkSynchronized(ByteBufCodecs.registry(Registries.BLOCK)));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> IS_USED =
             register("is_used", builder -> builder.persistent(Codec.INT));

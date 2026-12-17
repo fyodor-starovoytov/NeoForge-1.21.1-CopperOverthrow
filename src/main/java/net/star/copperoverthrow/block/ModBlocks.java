@@ -96,6 +96,17 @@ public class ModBlocks {
                     .replaceable().noCollission().noOcclusion().instabreak().noTerrainParticles().noLootTable()),
             block -> new HologramScaffoldingBlockItem(block, new Item.Properties()));
 
+    public static final DeferredBlock<HologramBlock> DENSE_HOLOGRAM_BLOCK_PREVIEW = registerBlock("dense_hologram_block_preview",
+            () -> new HologramBlock(BlockBehaviour.Properties.of()
+                    .replaceable().noCollission().noOcclusion().instabreak().noTerrainParticles().noLootTable()),
+            block -> new HologramScaffoldingBlockItem(block, new Item.Properties()));
+
+    public static final DeferredBlock<HologramBlock> LIGHT_HOLOGRAM_BLOCK_PREVIEW = registerBlock("light_hologram_block_preview",
+            () -> new HologramBlock(BlockBehaviour.Properties.of()
+                    .replaceable().noCollission().noOcclusion().instabreak().noTerrainParticles().noLootTable()),
+            block -> new HologramScaffoldingBlockItem(block, new Item.Properties()));
+
+
     public static final DeferredBlock<HologramBlock> DENSE_HOLOGRAM_BLOCK = registerBlock("dense_hologram_block",
             () -> new HologramBlock(BlockBehaviour.Properties.of()
                     .replaceable().noOcclusion().instabreak().noTerrainParticles().dynamicShape()),
