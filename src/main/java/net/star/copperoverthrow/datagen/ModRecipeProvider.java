@@ -201,12 +201,13 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(recipeOutput);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.COPPER_COPY_HAND.get(), 1)
-                .pattern("BAB")
+                .pattern("BDB")
                 .pattern("ACA")
                 .pattern("AAA")
                 .define('A', Tags.Items.INGOTS_COPPER)
                 .define('B', ModTags.Items.HOLOGRAM)
                 .define('C', Tags.Items.ENDER_PEARLS)
+                .define('D', Tags.Items.GEMS_AMETHYST)
                 .unlockedBy("has_copper", has(Tags.Items.INGOTS_COPPER))
                 .save(recipeOutput);
 
