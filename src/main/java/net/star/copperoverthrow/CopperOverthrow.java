@@ -20,8 +20,6 @@ import net.star.copperoverthrow.sound.ModSounds;
 import net.star.copperoverthrow.util.ModKeymappings;
 import org.slf4j.Logger;
 
-//TODO: Add MDC TargetBlock to Hologram Tool slot as renderFake item when it is active retrieve the target block.
-
 @Mod(CopperOverthrow.MOD_ID)
 public class CopperOverthrow {
 

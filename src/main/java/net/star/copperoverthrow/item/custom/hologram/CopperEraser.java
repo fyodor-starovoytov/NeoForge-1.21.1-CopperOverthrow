@@ -39,7 +39,11 @@ public class CopperEraser extends AbstractRepairableCopperItem {
             List<BlockPos> toDelete = blocksToDestroy(targetBlock, initialPos, level);
 
             for (BlockPos pos : toDelete) {
-                level.destroyBlock(pos, true, player);
+                if (!level.getBlockState(pos).getValue(HologramBlock.PLACED_BY_RULER)){
+                    player.addItem(new ItemStack(level.getBlockState(pos).getBlock().asItem()));
+                }
+
+                level.destroyBlock(pos, false, player);
                 EquipmentSlot equipmentslot = context.getHand() == InteractionHand.OFF_HAND
                         ? EquipmentSlot.OFFHAND
                         : EquipmentSlot.MAINHAND;
