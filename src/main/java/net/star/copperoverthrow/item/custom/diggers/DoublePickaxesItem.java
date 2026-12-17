@@ -10,7 +10,7 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.Tags;
-import net.star.copperoverthrow.component.ModDataComponents;
+import net.star.copperoverthrow.component.MDC;
 import net.star.copperoverthrow.item.ModItems;
 
 public class DoublePickaxesItem extends DiggerItem {
@@ -25,7 +25,7 @@ public class DoublePickaxesItem extends DiggerItem {
                 || (state.is(Tags.Blocks.COBBLESTONES)
                 || (state.is(Tags.Blocks.END_STONES)
                 || (state.is(Tags.Blocks.NETHERRACKS)))))
-                && stack.get(ModDataComponents.IS_USED) != null) {
+                && stack.get(MDC.IS_USED) != null) {
             return super.getDestroySpeed(stack, state) * 16;
         }
         return super.getDestroySpeed(stack, state) / 2;
@@ -42,14 +42,14 @@ public class DoublePickaxesItem extends DiggerItem {
         boolean isHeldInMainHand = isSelected && mainHandStack == stack;
 
         if (!isHeldInMainHand) {
-            if (stack.has(ModDataComponents.IS_USED.get())) {
-                stack.remove(ModDataComponents.IS_USED.get());
+            if (stack.has(MDC.IS_USED.get())) {
+                stack.remove(MDC.IS_USED.get());
             }
             return;
         }
 
-        if (!stack.has(ModDataComponents.IS_USED.get()) && offhandStack.is(ModItems.COPPER_DOUBLE_PICKAXES_LEFT.get())) {
-            stack.set(ModDataComponents.IS_USED.get(), 1);
+        if (!stack.has(MDC.IS_USED.get()) && offhandStack.is(ModItems.COPPER_DOUBLE_PICKAXES_LEFT.get())) {
+            stack.set(MDC.IS_USED.get(), 1);
         }
 
         if (offhandStack.isEmpty()) {
@@ -59,6 +59,6 @@ public class DoublePickaxesItem extends DiggerItem {
 
     @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
-        return oldStack.get(ModDataComponents.IS_USED) == null && super.shouldCauseReequipAnimation(oldStack, newStack, slotChanged);
+        return oldStack.get(MDC.IS_USED) == null && super.shouldCauseReequipAnimation(oldStack, newStack, slotChanged);
     }
 }

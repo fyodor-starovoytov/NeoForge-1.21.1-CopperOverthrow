@@ -1,11 +1,10 @@
 package net.star.copperoverthrow.networking;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.star.copperoverthrow.component.ModDataComponents;
+import net.star.copperoverthrow.component.MDC;
 import net.star.copperoverthrow.networking.packet.KeyData;
 
 import java.util.ArrayList;
@@ -18,9 +17,9 @@ public class ClientPayloadHandler {
         if (player == null) return;
 
         ItemStack stack = player.getMainHandItem();
-        if (stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_OFFSET_LIST) == null) return;
+        if (stack.get(MDC.TEMPORAL_BLOCKPOS_OFFSET_LIST) == null) return;
 
-        List<BlockPos> oldOffsets = new ArrayList<>(stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_OFFSET_LIST));
+        List<BlockPos> oldOffsets = new ArrayList<>(stack.get(MDC.TEMPORAL_BLOCKPOS_OFFSET_LIST));
         List<BlockPos> newOffsets = new ArrayList<>(oldOffsets.size());
 
         for (BlockPos pos : oldOffsets) {
@@ -36,13 +35,13 @@ public class ClientPayloadHandler {
             newOffsets.add(new BlockPos(rotationValue[0], pos.getY(), rotationValue[1]));
         }
 
-        stack.set(ModDataComponents.TEMPORAL_BLOCKPOS_OFFSET_LIST, newOffsets);
+        stack.set(MDC.TEMPORAL_BLOCKPOS_OFFSET_LIST, newOffsets);
         List<BlockPos> newPreviewPositions = new ArrayList<>(newOffsets.size());
         for (BlockPos offset : newOffsets) {
-            newPreviewPositions.add(stack.get(ModDataComponents.TEMPORARY_LAST_REGISTERED_BLOCK).offset(offset));
+            newPreviewPositions.add(stack.get(MDC.TEMPORARY_LAST_REGISTERED_BLOCK).offset(offset));
         }
 
-        stack.set(ModDataComponents.TEMPORAL_BLOCKPOS_LIST, newPreviewPositions);
+        stack.set(MDC.TEMPORAL_BLOCKPOS_LIST, newPreviewPositions);
     }
 
     private static int[] rotateClockWise(int x, int y){

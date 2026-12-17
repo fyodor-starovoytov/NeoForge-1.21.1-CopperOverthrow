@@ -5,7 +5,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.star.copperoverthrow.component.ModDataComponents;
+import net.star.copperoverthrow.component.MDC;
 
 public class SpyglassArmpose implements IClientItemExtensions {
 
@@ -13,7 +13,7 @@ public class SpyglassArmpose implements IClientItemExtensions {
 
     @Override
     public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
-        if (stack.get(ModDataComponents.IS_USED) != null && entity.getUsedItemHand() == hand) {
+        if (stack.get(MDC.IS_USED) != null && entity.getUsedItemHand() == hand) {
             return HumanoidModel.ArmPose.SPYGLASS;
         }
 

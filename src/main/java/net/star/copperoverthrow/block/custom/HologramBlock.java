@@ -3,6 +3,7 @@ package net.star.copperoverthrow.block.custom;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -61,8 +62,14 @@ public class HologramBlock extends ScaffoldingBlock {
 
     @Override
     protected boolean canBeReplaced(BlockState state, BlockPlaceContext useContext) {
+        if (useContext.getItemInHand().getItem() instanceof BlockItem blockItem) {
+            if (blockItem.getBlock().getClass() == this.getClass() && !blockItem.getBlock().equals(this)) {
+                return false;
+            }
+        }
         return true;
     }
+
 
     @Override
     public boolean isScaffolding(BlockState state, LevelReader level, BlockPos pos, LivingEntity entity) {

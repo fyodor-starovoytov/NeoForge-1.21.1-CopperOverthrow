@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.block.custom.HologramBlock;
-import net.star.copperoverthrow.component.ModDataComponents;
+import net.star.copperoverthrow.component.MDC;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -41,14 +41,14 @@ public class CopperCopyHand extends AbstractHologramBuilderTool {
 
         selectFirst(stack, dir, targetPos);
         List<BlockPos> previewPositions = getAdjacentHologramBlocks(clickedPos, level, clickedHologram);
-        stack.set(ModDataComponents.TEMPORAL_BLOCKPOS_LIST, previewPositions);
-        stack.set(ModDataComponents.TARGET_BLOCK, level.getBlockState(clickedPos).getBlock());
+        stack.set(MDC.TEMPORAL_BLOCKPOS_LIST, previewPositions);
+        stack.set(MDC.TARGET_BLOCK, level.getBlockState(clickedPos).getBlock());
 
         List<BlockPos> relativeOffsets = new ArrayList<>(previewPositions.size());
         for (BlockPos worldPos : previewPositions) {
             relativeOffsets.add(worldPos.subtract(targetPos));
         }
-        stack.set(ModDataComponents.TEMPORAL_BLOCKPOS_OFFSET_LIST, relativeOffsets);
+        stack.set(MDC.TEMPORAL_BLOCKPOS_OFFSET_LIST, relativeOffsets);
 
         return true;
     }
@@ -83,17 +83,17 @@ public class CopperCopyHand extends AbstractHologramBuilderTool {
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         if (!(entity instanceof Player player) || level.isClientSide) return;
-        if (stack.get(ModDataComponents.IS_USED) == null || !isSelected) return;
+        if (stack.get(MDC.IS_USED) == null || !isSelected) return;
 
-        BlockPos initialPos = stack.get(ModDataComponents.TEMPORAL_INITIAL_BLOCKPOS);
+        BlockPos initialPos = stack.get(MDC.TEMPORAL_INITIAL_BLOCKPOS);
         BlockPos secondaryPos = getBlockLookedAt(player);
 
         if (initialPos == null || secondaryPos == null) return;
 
-        BlockPos lastLookedAtPos = stack.get(ModDataComponents.TEMPORARY_LAST_REGISTERED_BLOCK);
+        BlockPos lastLookedAtPos = stack.get(MDC.TEMPORARY_LAST_REGISTERED_BLOCK);
 
         if (!secondaryPos.equals(lastLookedAtPos)) {
-            List<BlockPos> relativeOffsets = stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_OFFSET_LIST);
+            List<BlockPos> relativeOffsets = stack.get(MDC.TEMPORAL_BLOCKPOS_OFFSET_LIST);
             if (relativeOffsets == null || relativeOffsets.isEmpty()) return;
 
             List<BlockPos> newPreviewPositions = new ArrayList<>(relativeOffsets.size());
@@ -101,8 +101,8 @@ public class CopperCopyHand extends AbstractHologramBuilderTool {
                 newPreviewPositions.add(secondaryPos.offset(offset));
             }
 
-            stack.set(ModDataComponents.TEMPORAL_BLOCKPOS_LIST, newPreviewPositions);
-            stack.set(ModDataComponents.TEMPORARY_LAST_REGISTERED_BLOCK, secondaryPos);
+            stack.set(MDC.TEMPORAL_BLOCKPOS_LIST, newPreviewPositions);
+            stack.set(MDC.TEMPORARY_LAST_REGISTERED_BLOCK, secondaryPos);
         }
     }
 

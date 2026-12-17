@@ -15,6 +15,12 @@ public class ClientConfig {
             .translation("copperoverthrow.config.goggles_green_overlay")
             .define("gogglesOverlayBoolean", true);
 
+    public static final ModConfigSpec.BooleanValue RENDER_TARGET_BLOCK = BUILDER
+            .comment("Whether Hologram Tools should render their target Hologram Block. Default: TRUE")
+            .translation("copperoverthrow.config.target_block_render")
+            .define("renderTargetBlock", true);
+
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     @SubscribeEvent

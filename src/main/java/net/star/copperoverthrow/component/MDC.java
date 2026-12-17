@@ -17,7 +17,7 @@ import net.star.copperoverthrow.CopperOverthrow;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
-public class ModDataComponents {
+public class MDC {
 
     public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENT_TYPES =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, CopperOverthrow.MOD_ID);

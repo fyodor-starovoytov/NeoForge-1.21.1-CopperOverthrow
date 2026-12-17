@@ -8,13 +8,13 @@
 
   "perspectives": {
     "gui": {
-      "parent": "copperoverthrow:item/copper_sextant_2d_active"
+      "parent": "copperoverthrow:item/copper_sextant"
     },
     "ground": {
-      "parent": "copperoverthrow:item/copper_sextant_2d_active"
+      "parent": "copperoverthrow:item/copper_sextant"
     },
     "fixed": {
-      "parent": "copperoverthrow:item/copper_sextant_2d_active"
+      "parent": "copperoverthrow:item/copper_sextant"
     }
   }
 }
