@@ -1,4 +1,4 @@
-package net.star.copperoverthrow.event;
+package net.star.copperoverthrow.util;
 
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.InteractionHand;
@@ -7,9 +7,9 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.star.copperoverthrow.component.ModDataComponents;
 
-public class SpyglassArmposeEvent implements IClientItemExtensions {
+public class SpyglassArmpose implements IClientItemExtensions {
 
-    public static final SpyglassArmposeEvent INSTANCE = new SpyglassArmposeEvent();
+    public static final SpyglassArmpose INSTANCE = new SpyglassArmpose();
 
     @Override
     public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {

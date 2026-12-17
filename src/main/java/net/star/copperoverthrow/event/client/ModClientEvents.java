@@ -3,15 +3,17 @@ package net.star.copperoverthrow.event.client;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.star.copperoverthrow.CopperOverthrow;
-import net.star.copperoverthrow.event.SpyglassArmposeEvent;
+import net.star.copperoverthrow.util.SpyglassArmpose;
 import net.star.copperoverthrow.item.ModItems;
 import net.star.copperoverthrow.item.armor.client.ArmorClientExtension;
 import net.star.copperoverthrow.item.armor.client.model.CopperExoskeletonModel;
 import net.star.copperoverthrow.item.armor.client.model.CrashHelmetModel;
 import net.star.copperoverthrow.item.armor.client.model.GlowingGogglesModel;
 import net.star.copperoverthrow.item.armor.client.provider.SimpleModelProvider;
+import net.star.copperoverthrow.util.ModKeymappings;
 
 @EventBusSubscriber(modid = CopperOverthrow.MOD_ID, value = Dist.CLIENT)
 public class ModClientEvents {
@@ -22,8 +24,13 @@ public class ModClientEvents {
         event.registerItem(new ArmorClientExtension(new SimpleModelProvider(GlowingGogglesModel::createBodyLayer, GlowingGogglesModel::new)), ModItems.COPPER_GLOWING_GOGGLES);
         event.registerItem(new ArmorClientExtension(new SimpleModelProvider(CopperExoskeletonModel::createBodyLayer, CopperExoskeletonModel::new)), ModItems.COPPER_EXOSKELETON);
 
-        event.registerItem(SpyglassArmposeEvent.INSTANCE, ModItems.COPPER_SEXTANT.get());
-        event.registerItem(SpyglassArmposeEvent.INSTANCE, ModItems.COPPER_LONG_RULER.get());
-        event.registerItem(SpyglassArmposeEvent.INSTANCE, ModItems.COPPER_COPY_HAND.get());
+        event.registerItem(SpyglassArmpose.INSTANCE, ModItems.COPPER_SEXTANT.get());
+        event.registerItem(SpyglassArmpose.INSTANCE, ModItems.COPPER_LONG_RULER.get());
+        event.registerItem(SpyglassArmpose.INSTANCE, ModItems.COPPER_COPY_HAND.get());
+    }
+
+    @SubscribeEvent
+    public static void onRegisterKeyBind(RegisterKeyMappingsEvent event){
+        event.register(ModKeymappings.PRESS_R.get());
     }
 }
