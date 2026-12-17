@@ -21,8 +21,8 @@ import java.util.Set;
 
 public class CopperCopyHand extends AbstractHologramBuilderTool {
 
-    public CopperCopyHand(Properties properties, Block block) {
-        super(properties, block);
+    public CopperCopyHand(Properties properties) {
+        super(properties);
     }
 
     @Override

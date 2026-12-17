@@ -18,8 +18,8 @@ import java.util.List;
 
 public class CopperLongRuler extends AbstractHologramBuilderTool {
 
-    public CopperLongRuler(Properties properties, HologramBlock block) {
-        super(properties, block);
+    public CopperLongRuler(Properties properties) {
+        super(properties);
     }
 
     public static List<BlockPos> getVector(BlockPos initial, BlockPos secondary) {

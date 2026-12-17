@@ -13,6 +13,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.BlockHitResult;
+import net.star.copperoverthrow.block.ModBlocks;
 import net.star.copperoverthrow.block.custom.HologramBlock;
 import net.star.copperoverthrow.component.ModDataComponents;
 import net.star.copperoverthrow.item.custom.AbstractRepairableCopperItem;
@@ -22,11 +23,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopperItem {
-    protected final Block hologramBlock;
 
-    public AbstractHologramBuilderTool(Properties properties, Block hologramBlock) {
+    public AbstractHologramBuilderTool(Properties properties) {
         super(properties);
-        this.hologramBlock = hologramBlock;
     }
 
     /**
@@ -111,9 +110,13 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
                 ? EquipmentSlot.OFFHAND
                 : EquipmentSlot.MAINHAND;
 
+        Block targetBlock = ModBlocks.HOLOGRAM_BLOCK.get();
+        Block b = stack.get(ModDataComponents.TARGET_BLOCK);
+        if (b != null) targetBlock = b;
+
         for (BlockPos blockPos : posList) {
             if (level.getBlockState(blockPos).isAir()) {
-                level.setBlockAndUpdate(blockPos, hologramBlock.defaultBlockState().setValue(HologramBlock.PLACED_BY_RULER, true));
+                level.setBlockAndUpdate(blockPos, targetBlock.defaultBlockState().setValue(HologramBlock.PLACED_BY_RULER, true));
                 stack.hurtAndBreak(1, player, equipmentSlot);
             }
         }
@@ -130,9 +133,12 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
         List<BlockPos> currentList = stack.get(ModDataComponents.TEMPORAL_BLOCKPOS_LIST);
         if (currentList != null) {
             if (canDestroyHologramsOnClear()) {
+                Block targetBlock = ModBlocks.HOLOGRAM_BLOCK.get();
+                Block b = stack.get(ModDataComponents.TARGET_BLOCK);
+                if (b != null) targetBlock = b;
                 List<BlockPos> toDelete = new ArrayList<>(currentList);
                 for (BlockPos position : toDelete) {
-                    if (level.getBlockState(position).is(hologramBlock)) {
+                    if (level.getBlockState(position).is(targetBlock)) {
                         level.destroyBlock(position, false);
                     }
                 }

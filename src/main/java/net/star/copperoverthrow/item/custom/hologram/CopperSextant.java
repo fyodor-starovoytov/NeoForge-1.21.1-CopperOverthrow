@@ -18,8 +18,8 @@ import java.util.List;
 
 public class CopperSextant extends AbstractHologramBuilderTool {
 
-    public CopperSextant(Properties properties, HologramBlock block) {
-        super(properties, block);
+    public CopperSextant(Properties properties) {
+        super(properties);
     }
 
     public static List<BlockPos> getFlatCircleBlocks(BlockPos initial, BlockPos secondary, Direction.Axis axis) {
