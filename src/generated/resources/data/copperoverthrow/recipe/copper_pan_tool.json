@@ -10,10 +10,13 @@
     },
     "C": {
       "tag": "c:ender_pearls"
+    },
+    "D": {
+      "tag": "c:gems/amethyst"
     }
   },
   "pattern": [
-    "BAB",
+    "BDB",
     "ACA",
     "AAA"
   ],
