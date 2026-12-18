@@ -1,16 +1,24 @@
 package net.star.copperoverthrow.util;
 
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.star.copperoverthrow.component.ModComponent;
+import net.star.copperoverthrow.item.ModItems;
+import net.star.copperoverthrow.item.armor.GlowingGogglesArmorItem;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.CuriosCapability;
+import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.SlotResult;
+import top.theillusivec4.curios.api.type.capability.ICurio;
 
 public final class CuriosCompat {
     private CuriosCompat() {}
-
-    public static final boolean CURIOS_LOADED = ModList.get().isLoaded("curios");
 
     public static ItemStack findFirstCurio(Player player, Item item) {
         return CuriosApi.getCuriosInventory(player)
@@ -18,5 +26,28 @@ public final class CuriosCompat {
                 .map(SlotResult::stack)
                 .orElse(ItemStack.EMPTY);
     }
-}
 
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerItem(
+                CuriosCapability.ITEM,
+                (stack, context) -> new ICurio() {
+                    @Override
+                    public ItemStack getStack() {
+                        return stack;
+                    }
+
+                    @Override
+                    public void curioTick(SlotContext slotContext) {
+                        LivingEntity livingEntity = slotContext.entity();
+
+                        int currentLight = GlowingGogglesArmorItem.getLight(livingEntity);
+                        stack.set(ModComponent.LIGHT_LEVEL, currentLight);
+
+                        MobEffectInstance nightVision = new MobEffectInstance(MobEffects.NIGHT_VISION, 220, 0, false, false, false);
+                        livingEntity.addEffect(nightVision);
+                    }
+                },
+                ModItems.COPPER_GLOWING_GOGGLES.asItem()
+        );
+    }
+}

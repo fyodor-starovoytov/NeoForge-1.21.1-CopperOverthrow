@@ -21,6 +21,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.Tags;
@@ -40,6 +41,7 @@ import net.star.copperoverthrow.item.custom.diggers.HammerItem;
 import net.star.copperoverthrow.networking.ClientPayloadHandler;
 import net.star.copperoverthrow.networking.packet.KeyData;
 import net.star.copperoverthrow.sound.ModSounds;
+import net.star.copperoverthrow.util.CuriosCompat;
 import top.theillusivec4.curios.api.CuriosCapability;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurio;
@@ -59,26 +61,9 @@ public class ModEvents {
     }
 
     @SubscribeEvent
-    public static void registerCurios(RegisterCapabilitiesEvent event){
-        event.registerItem(
-                CuriosCapability.ITEM,
-                (stack, context) -> new ICurio() {
-                    @Override
-                    public ItemStack getStack() {
-                        return null;
-                    }
-
-                    @Override
-                    public void curioTick(SlotContext slotContext) {
-                        LivingEntity livingEntity = slotContext.entity();
-
-                        int currentLight = GlowingGogglesArmorItem.getLight(livingEntity);
-                        stack.set(ModComponent.LIGHT_LEVEL, currentLight);
-
-                        MobEffectInstance nightVision = new MobEffectInstance(MobEffects.NIGHT_VISION, 220, 0, false, false, false);
-                        livingEntity.addEffect(nightVision);
-                    }
-                }, ModItems.COPPER_GLOWING_GOGGLES.asItem()
-        );
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        if (ModList.get().isLoaded("curios")) {
+            CuriosCompat.registerCapabilities(event);
+        }
     }
 }

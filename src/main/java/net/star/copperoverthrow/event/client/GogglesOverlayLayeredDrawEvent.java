@@ -38,7 +38,7 @@ public class GogglesOverlayLayeredDrawEvent implements LayeredDraw.Layer {
 
         if (helmetStack.is(ModItems.COPPER_GLOWING_GOGGLES.get())) {
             activeGoggles = helmetStack;
-        } else if (CuriosCompat.CURIOS_LOADED) {
+        } else if (CopperOverthrow.CURIOS_LOADED) {
             activeGoggles = CuriosCompat.findFirstCurio(mc.player, ModItems.COPPER_GLOWING_GOGGLES.get());
         }
 
