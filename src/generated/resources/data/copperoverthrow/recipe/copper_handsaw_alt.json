@@ -2,9 +2,6 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "A": {
-      "tag": "c:nuggets/copper"
-    },
     "B": {
       "tag": "c:ingots/copper"
     },
@@ -14,8 +11,8 @@
   },
   "pattern": [
     "B  ",
-    "AB ",
-    " AC"
+    "BB ",
+    " BC"
   ],
   "result": {
     "count": 1,

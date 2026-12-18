@@ -20,8 +20,10 @@ import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.attribute.ModAttributes;
 import net.star.copperoverthrow.component.ModComponent;
 import org.jetbrains.annotations.Nullable;
+import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
-public class GlowingGogglesArmorItem extends AbstractExtendedArmorItem {
+public class GlowingGogglesArmorItem extends AbstractExtendedArmorItem{
     private static final ResourceLocation TEXTURE = makeCustomTextureLocation(CopperOverthrow.MOD_ID, "copper_glowing_goggles");
 
     public GlowingGogglesArmorItem(Holder<ArmorMaterial> material, Type type, Properties properties) {
@@ -32,7 +34,6 @@ public class GlowingGogglesArmorItem extends AbstractExtendedArmorItem {
     public @Nullable ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
         return TEXTURE;
     }
-
 
     @Override
     public ItemAttributeModifiers getDefaultAttributeModifiers() {
@@ -53,10 +54,6 @@ public class GlowingGogglesArmorItem extends AbstractExtendedArmorItem {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        if (!CommonConfig.GOGGLES_BLINDING.getAsBoolean()) {
-            return;
-        }
-
         if (level.isClientSide()) {
             return;
         }

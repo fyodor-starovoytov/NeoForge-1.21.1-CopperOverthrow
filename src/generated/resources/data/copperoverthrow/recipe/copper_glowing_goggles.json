@@ -2,9 +2,6 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "tag": "c:nuggets/copper"
-    },
     "B": {
       "tag": "c:leathers"
     },
@@ -17,7 +14,7 @@
   },
   "pattern": [
     "BBB",
-    "A A",
+    "D D",
     "CDC"
   ],
   "result": {

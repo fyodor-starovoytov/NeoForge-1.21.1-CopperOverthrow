@@ -10,6 +10,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -18,6 +19,7 @@ import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.item.ModItems;
+import net.star.copperoverthrow.util.CuriosCompat;
 
 @EventBusSubscriber(modid = CopperOverthrow.MOD_ID, value = Dist.CLIENT)
 public class GogglesOverlayLayeredDrawEvent implements LayeredDraw.Layer {
@@ -32,7 +34,15 @@ public class GogglesOverlayLayeredDrawEvent implements LayeredDraw.Layer {
         if (mc.player == null) return;
 
         ItemStack helmetStack = mc.player.getItemBySlot(EquipmentSlot.HEAD);
-        if (!helmetStack.is(ModItems.COPPER_GLOWING_GOGGLES.get())) {
+        ItemStack activeGoggles = ItemStack.EMPTY;
+
+        if (helmetStack.is(ModItems.COPPER_GLOWING_GOGGLES.get())) {
+            activeGoggles = helmetStack;
+        } else if (CuriosCompat.CURIOS_LOADED) {
+            activeGoggles = CuriosCompat.findFirstCurio(mc.player, ModItems.COPPER_GLOWING_GOGGLES.get());
+        }
+
+        if (activeGoggles.isEmpty()) {
             return;
         }
 
@@ -40,25 +50,22 @@ public class GogglesOverlayLayeredDrawEvent implements LayeredDraw.Layer {
         int height = guiGraphics.guiHeight();
         guiGraphics.fillGradient(0, 0, width, height, 0x4D067d00, 0x3A067d00);
 
-
         if (CommonConfig.GOGGLES_BLINDING.getAsBoolean()) {
-            int lightLevel = Math.max(0, helmetStack.getOrDefault(ModComponent.LIGHT_LEVEL.get(), 0) - 10);
+            int lightLevel = Math.max(0, activeGoggles.getOrDefault(ModComponent.LIGHT_LEVEL.get(), 0) - 10);
 
             float alpha = Mth.clamp(lightLevel / 5.0f, 0.0f, 1.0f);
-
             int alphaInt = (int) (alpha * 255.0f);
-            int color = (alphaInt << 24) | 0xFFFFFF;
+            int color = (alphaInt << 24) | 0xCCCCCC;
 
             guiGraphics.fill(0, 0, width, height, color);
         }
-
     }
 
     @SubscribeEvent
     public static void registerGuiLayers(RegisterGuiLayersEvent event) {
         event.registerBelow(
                 VanillaGuiLayers.CAMERA_OVERLAYS,
-                ResourceLocation.fromNamespaceAndPath("copperoverthrow", "goggles_overlay"),
+                ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "goggles_overlay"),
                 new GogglesOverlayLayeredDrawEvent()
         );
     }

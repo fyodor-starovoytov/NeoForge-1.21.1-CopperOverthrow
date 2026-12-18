@@ -23,14 +23,6 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
     @Override
     protected void buildRecipes(RecipeOutput recipeOutput) {
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.COPPER_INGOT, 1)
-                .pattern("AAA")
-                .pattern("AAA")
-                .pattern("AAA")
-                .define('A', ModTags.Items.C_COPPER_NUGGETS)
-                .unlockedBy("has_copper_nugget", has(ModItems.COPPER_NUGGET.get()))
-                .save(recipeOutput, "copperoverthrow:copper_ingot_from_nuggets");
-
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.COPPER_CHISEL.get())
                 .pattern("  A")
                 .pattern(" A ")
@@ -120,20 +112,18 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.COPPER_HANDSAW.get(), 1)
                 .pattern("  B")
-                .pattern(" BA")
-                .pattern("CA ")
+                .pattern(" BB")
+                .pattern("CB ")
                 .define('B', Tags.Items.INGOTS_COPPER)
-                .define('A', ModTags.Items.C_COPPER_NUGGETS)
                 .define('C', Tags.Items.RODS_BLAZE)
                 .unlockedBy("has_blaze_rod", has(Items.BLAZE_ROD)).save(recipeOutput);
 
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.COPPER_HANDSAW.get(), 1)
                 .pattern("B  ")
-                .pattern("AB ")
-                .pattern(" AC")
+                .pattern("BB ")
+                .pattern(" BC")
                 .define('B', Tags.Items.INGOTS_COPPER)
-                .define('A', ModTags.Items.C_COPPER_NUGGETS)
                 .define('C', Tags.Items.RODS_BLAZE)
                 .unlockedBy("has_blaze_rod", has(Items.BLAZE_ROD))
                 .save(recipeOutput, "copperoverthrow:copper_handsaw_alt");
@@ -236,9 +226,8 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COPPER_GLOWING_GOGGLES.get(), 1)
                 .pattern("BBB")
-                .pattern("A A")
+                .pattern("D D")
                 .pattern("CDC")
-                .define('A', ModTags.Items.C_COPPER_NUGGETS)
                 .define('B', Tags.Items.LEATHERS)
                 .define('C', Items.GLOW_INK_SAC)
                 .define('D', Tags.Items.INGOTS_COPPER)
@@ -284,10 +273,6 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .pattern("A")
                 .define('A', ModBlocks.HOLOGRAM_BLOCK)
                 .unlockedBy("has_hologram", has(ModBlocks.HOLOGRAM_BLOCK)).save(recipeOutput);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.COPPER_NUGGET.get(), 9)
-                .requires(Tags.Items.INGOTS_COPPER)
-                .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.HOLOGRAM_BLOCK.get(), 24)
                 .requires(Items.COPPER_GRATE)
