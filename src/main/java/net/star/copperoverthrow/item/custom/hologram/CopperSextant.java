@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.star.copperoverthrow.CommonConfig;
-import net.star.copperoverthrow.component.MDC;
+import net.star.copperoverthrow.component.ModComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,20 +57,20 @@ public class CopperSextant extends AbstractHologramBuilderTool {
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         if (!(entity instanceof Player player) || level.isClientSide) return;
-        if (stack.get(MDC.IS_USED) == null || !isSelected) return;
+        if (stack.get(ModComponent.IS_USED) == null || !isSelected) return;
 
-        BlockPos initialPos = stack.get(MDC.TEMPORAL_INITIAL_BLOCKPOS);
-        Direction direction = stack.get(MDC.TEMPORAL_DIRECTION);
+        BlockPos initialPos = stack.get(ModComponent.TEMPORAL_INITIAL_BLOCKPOS);
+        Direction direction = stack.get(ModComponent.TEMPORAL_DIRECTION);
         BlockPos secondaryPos = getBlockLookedAt(player);
 
         if (initialPos == null || direction == null || secondaryPos == null) return;
 
-        BlockPos lastLookedAtPos = stack.get(MDC.TEMPORARY_LAST_REGISTERED_BLOCK);
+        BlockPos lastLookedAtPos = stack.get(ModComponent.TEMPORARY_LAST_REGISTERED_BLOCK);
 
         if (!secondaryPos.equals(lastLookedAtPos)) {
             List<BlockPos> previewPositions = getFlatCircleBlocks(initialPos, secondaryPos, direction.getAxis());
-            stack.set(MDC.TEMPORAL_BLOCKPOS_LIST, previewPositions);
-            stack.set(MDC.TEMPORARY_LAST_REGISTERED_BLOCK, secondaryPos);
+            stack.set(ModComponent.TEMPORAL_BLOCKPOS_LIST, previewPositions);
+            stack.set(ModComponent.TEMPORARY_LAST_REGISTERED_BLOCK, secondaryPos);
         }
     }
 
@@ -82,7 +82,7 @@ public class CopperSextant extends AbstractHologramBuilderTool {
             tooltipComponents.add(Component.translatable("tooltip.copperoverthrow.when_used_on_block.tooltip"));
             tooltipComponents.add(Component.translatable("tooltip.copperoverthrow.copper_sextant.tooltip"));
         } else {
-            BlockPos initialPos = stack.get(MDC.TEMPORAL_INITIAL_BLOCKPOS);
+            BlockPos initialPos = stack.get(ModComponent.TEMPORAL_INITIAL_BLOCKPOS);
             if (initialPos != null) {
                 tooltipComponents.add(Component.literal("§7" + initialPos.toShortString()));
                 tooltipComponents.add(Component.empty());

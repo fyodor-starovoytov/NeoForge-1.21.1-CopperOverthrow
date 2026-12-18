@@ -4,7 +4,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -13,7 +12,7 @@ import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.star.copperoverthrow.ClientConfig;
 import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.block.ModBlocks;
-import net.star.copperoverthrow.component.MDC;
+import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.util.ModTags;
 
 @EventBusSubscriber(modid = CopperOverthrow.MOD_ID, value = Dist.CLIENT)
@@ -34,7 +33,7 @@ public class RenderTargetBlockItemDecorator {
         for (Item item : BuiltInRegistries.ITEM) {
             event.register(item, (guiGraphics, font, stack, x, y) -> {
                 if (stack.is(ModTags.Items.C_TOOLS_HOLOGRAM_TOOL)) {
-                    if (stack.get(MDC.TARGET_BLOCK) == null) return false;
+                    if (stack.get(ModComponent.TARGET_BLOCK) == null) return false;
 
                     RenderSystem.enableBlend();
                     RenderSystem.defaultBlendFunc();
@@ -44,7 +43,7 @@ public class RenderTargetBlockItemDecorator {
 
                         guiGraphics.pose().translate(0, 0, 200);
 
-                        Block b = stack.get(MDC.TARGET_BLOCK);
+                        Block b = stack.get(ModComponent.TARGET_BLOCK);
                         if (b != null) {
                             if (b == ModBlocks.HOLOGRAM_BLOCK.get()) {
                                 guiGraphics.blit(HOLOGRAM_FRAME_TEXTURE, x, y, 0, 0, 16, 16, 16, 16);

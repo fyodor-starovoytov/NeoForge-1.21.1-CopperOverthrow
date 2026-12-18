@@ -17,7 +17,7 @@ import net.star.copperoverthrow.CopperOverthrow;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
-public class MDC {
+public class ModComponent {
 
     public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENT_TYPES =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, CopperOverthrow.MOD_ID);
@@ -33,6 +33,9 @@ public class MDC {
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<BlockPos>>> TEMPORAL_BLOCKPOS_LIST =
             register("temporal_blockpos_list", builder -> builder.persistent(BlockPos.CODEC.listOf()));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<BlockPos>>> BLOCKPOS_LIST_TO_DELETE =
+            register("blockpos_list_to_delete", builder -> builder.persistent(BlockPos.CODEC.listOf()));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<BlockPos>>> TEMPORAL_BLOCKPOS_OFFSET_LIST =
             register("temporal_blockpos_offset_list", builder -> builder.persistent(BlockPos.CODEC.listOf()));

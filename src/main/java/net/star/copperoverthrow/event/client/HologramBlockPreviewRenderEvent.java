@@ -20,7 +20,7 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.block.ModBlocks;
-import net.star.copperoverthrow.component.MDC;
+import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.util.ModTags;
 
 import java.util.List;
@@ -39,8 +39,8 @@ public class HologramBlockPreviewRenderEvent {
 
         ItemStack useItem = player.getMainHandItem();
         if (!useItem.is(ModTags.Items.C_TOOLS_HOLOGRAM_TOOL)) return;
-        if (useItem.get(MDC.IS_USED) == null) return;
-        Block b = useItem.get(MDC.TARGET_BLOCK);
+        if (useItem.get(ModComponent.IS_USED) == null) return;
+        Block b = useItem.get(ModComponent.TARGET_BLOCK);
         if (b != null) {
             if (b == ModBlocks.HOLOGRAM_BLOCK.get()) {
                 targetBlock = ModBlocks.HOLOGRAM_BLOCK_PREVIEW.get();
@@ -51,7 +51,7 @@ public class HologramBlockPreviewRenderEvent {
             }
         }
 
-        List<BlockPos> blockPosList = useItem.get(MDC.TEMPORAL_BLOCKPOS_LIST);
+        List<BlockPos> blockPosList = useItem.get(ModComponent.TEMPORAL_BLOCKPOS_LIST);
         if (blockPosList == null || blockPosList.isEmpty()) return;
 
         PoseStack poseStack = event.getPoseStack();

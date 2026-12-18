@@ -18,7 +18,7 @@ import net.minecraft.world.level.LightLayer;
 import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.attribute.ModAttributes;
-import net.star.copperoverthrow.component.MDC;
+import net.star.copperoverthrow.component.ModComponent;
 import org.jetbrains.annotations.Nullable;
 
 public class GlowingGogglesArmorItem extends AbstractExtendedArmorItem {
@@ -67,7 +67,7 @@ public class GlowingGogglesArmorItem extends AbstractExtendedArmorItem {
 
                 int currentLight = getLight(livingEntity);
 
-                headItem.set(MDC.LIGHT_LEVEL, currentLight);
+                headItem.set(ModComponent.LIGHT_LEVEL, currentLight);
 
                 MobEffectInstance nightVision = new MobEffectInstance(MobEffects.NIGHT_VISION, 220, 0, false, false, false);
                 livingEntity.addEffect(nightVision);

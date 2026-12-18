@@ -9,7 +9,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.star.copperoverthrow.CopperOverthrow;
-import net.star.copperoverthrow.component.MDC;
+import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.item.ModItems;
 import net.star.copperoverthrow.networking.packet.KeyData;
 import net.star.copperoverthrow.util.ModKeymappings;
@@ -26,7 +26,7 @@ public class KeyClientTickEvent {
 
             ItemStack stack = player.getMainHandItem();
 
-            if (stack.is(ModItems.COPPER_COPY_HAND) && stack.get(MDC.IS_USED) != null){
+            if (stack.is(ModItems.COPPER_COPY_HAND) && stack.get(ModComponent.IS_USED) != null){
                 PacketDistributor.sendToServer(new KeyData(1));
             }
         }

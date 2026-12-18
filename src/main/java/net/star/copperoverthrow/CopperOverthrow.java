@@ -12,7 +12,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.star.copperoverthrow.attribute.ModAttributes;
 import net.star.copperoverthrow.block.ModBlocks;
-import net.star.copperoverthrow.component.MDC;
+import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.effect.ModEffects;
 import net.star.copperoverthrow.item.ModCreativeModeTabs;
 import net.star.copperoverthrow.item.ModItems;
@@ -37,7 +37,7 @@ public class CopperOverthrow {
         ModBlocks.register(modEventBus);
 
         ModSounds.SOUND_EVENTS.register(modEventBus);
-        MDC.register(modEventBus);
+        ModComponent.register(modEventBus);
 
         ModAttributes.register(modEventBus);
         ModEffects.register(modEventBus);

@@ -19,7 +19,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.star.copperoverthrow.component.MDC;
+import net.star.copperoverthrow.component.ModComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,7 +49,7 @@ public class BeeCatcherItem extends Item {
                 bees.add(CustomData.of(tag));
 
                 //DOESNT SAVE THE DATA IN CREATIVE
-                stack.set(MDC.CAUGHT_BEES, bees);
+                stack.set(ModComponent.CAUGHT_BEES, bees);
                 entity.level().playSound(null, pos, SoundEvents.BEEHIVE_ENTER, SoundSource.NEUTRAL);
                 entity.discard();
 
@@ -94,7 +94,7 @@ public class BeeCatcherItem extends Item {
                     level.addFreshEntity(bee);
                 }
             }
-            stack.set(MDC.CAUGHT_BEES, null);
+            stack.set(ModComponent.CAUGHT_BEES, null);
             level.playSound(null, context.getClickedPos(), SoundEvents.BEEHIVE_ENTER, SoundSource.NEUTRAL);
             return InteractionResult.SUCCESS;
         }
@@ -118,7 +118,7 @@ public class BeeCatcherItem extends Item {
     }
 
     public List<CustomData> getBees(ItemStack stack) {
-        return stack.getOrDefault(MDC.CAUGHT_BEES, List.of());
+        return stack.getOrDefault(ModComponent.CAUGHT_BEES, List.of());
     }
 
     public boolean hasFreeSlot(ItemStack stack) {

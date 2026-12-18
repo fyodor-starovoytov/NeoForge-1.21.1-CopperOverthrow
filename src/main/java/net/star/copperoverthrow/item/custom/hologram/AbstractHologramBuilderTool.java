@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.BlockHitResult;
 import net.star.copperoverthrow.block.ModBlocks;
 import net.star.copperoverthrow.block.custom.HologramBlock;
-import net.star.copperoverthrow.component.MDC;
+import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.item.custom.AbstractRepairableCopperItem;
 import net.star.copperoverthrow.util.ModTags;
 
@@ -32,7 +32,7 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
      * Hook for choosing the initial position on block click.
      */
     protected boolean handleFirstSelection(UseOnContext context, ItemStack stack, Direction dir, BlockPos targetPos) {
-        stack.set(MDC.TARGET_BLOCK, ModBlocks.HOLOGRAM_BLOCK.get());
+        stack.set(ModComponent.TARGET_BLOCK, ModBlocks.HOLOGRAM_BLOCK.get());
         selectFirst(stack, dir, targetPos);
         return true;
     }
@@ -102,42 +102,37 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
     }
 
     protected boolean lockAndPlacePreview(Level level, Player player, ItemStack stack, InteractionHand hand) {
-        List<BlockPos> posList = stack.get(MDC.TEMPORAL_BLOCKPOS_LIST);
-        selectSecond(stack);
-
-        if (posList == null) return false;
+        List<BlockPos> posList = stack.get(ModComponent.TEMPORAL_BLOCKPOS_LIST);
+        if (posList == null) {
+            selectSecond(stack);
+            return false;
+        }
 
         EquipmentSlot equipmentSlot = hand == InteractionHand.OFF_HAND
                 ? EquipmentSlot.OFFHAND
                 : EquipmentSlot.MAINHAND;
 
-        Block targetBlock = ModBlocks.HOLOGRAM_BLOCK.get();
-        Block b = stack.get(MDC.TARGET_BLOCK);
-        if (b != null) targetBlock = b;
+        Block targetBlock = stack.getOrDefault(ModComponent.TARGET_BLOCK, ModBlocks.HOLOGRAM_BLOCK.get());
+        List<BlockPos> actuallyPlaced = new ArrayList<>();
 
         for (BlockPos blockPos : posList) {
             if (level.getBlockState(blockPos).isAir()) {
                 level.setBlockAndUpdate(blockPos, targetBlock.defaultBlockState().setValue(HologramBlock.PLACED_BY_RULER, true));
                 stack.hurtAndBreak(1, player, equipmentSlot);
+                actuallyPlaced.add(blockPos);
             }
         }
+
+        selectSecond(stack, actuallyPlaced);
         return true;
     }
 
     protected InteractionResult cancelSelection(ItemStack stack, Level level) {
-        stack.remove(MDC.IS_USED);
-        stack.remove(MDC.TEMPORAL_DIRECTION);
-        stack.remove(MDC.TEMPORAL_INITIAL_BLOCKPOS);
-        stack.remove(MDC.TEMPORARY_LAST_REGISTERED_BLOCK);
-        stack.remove(MDC.TEMPORAL_BLOCKPOS_OFFSET_LIST);
-        stack.remove(MDC.TARGET_BLOCK);
+        Block targetBlock = stack.getOrDefault(ModComponent.TARGET_BLOCK, ModBlocks.HOLOGRAM_BLOCK.get());
 
-        List<BlockPos> currentList = stack.get(MDC.TEMPORAL_BLOCKPOS_LIST);
+        List<BlockPos> currentList = stack.get(ModComponent.BLOCKPOS_LIST_TO_DELETE);
         if (currentList != null) {
             if (canDestroyHologramsOnClear()) {
-                Block targetBlock = ModBlocks.HOLOGRAM_BLOCK.get();
-                Block b = stack.get(MDC.TARGET_BLOCK);
-                if (b != null) targetBlock = b;
                 List<BlockPos> toDelete = new ArrayList<>(currentList);
                 for (BlockPos position : toDelete) {
                     if (level.getBlockState(position).is(targetBlock)) {
@@ -145,8 +140,17 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
                     }
                 }
             }
-            stack.remove(MDC.TEMPORAL_BLOCKPOS_LIST);
+            stack.remove(ModComponent.BLOCKPOS_LIST_TO_DELETE);
         }
+
+        stack.remove(ModComponent.TEMPORAL_BLOCKPOS_LIST);
+        stack.remove(ModComponent.IS_USED);
+        stack.remove(ModComponent.TEMPORAL_DIRECTION);
+        stack.remove(ModComponent.TEMPORAL_INITIAL_BLOCKPOS);
+        stack.remove(ModComponent.TEMPORARY_LAST_REGISTERED_BLOCK);
+        stack.remove(ModComponent.TEMPORAL_BLOCKPOS_OFFSET_LIST);
+        stack.remove(ModComponent.TARGET_BLOCK);
+
         return InteractionResult.SUCCESS;
     }
 
@@ -159,30 +163,41 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
     }
 
     protected boolean isNotSelecting(ItemStack stack) {
-        return stack.get(MDC.TEMPORAL_DIRECTION) == null
-                && stack.get(MDC.TEMPORAL_INITIAL_BLOCKPOS) == null
-                && stack.get(MDC.IS_USED) == null;
+        return stack.get(ModComponent.IS_USED) == null;
     }
 
     protected boolean isSelecting(ItemStack stack) {
-        return stack.get(MDC.TEMPORAL_DIRECTION) != null
-                && stack.get(MDC.TEMPORAL_INITIAL_BLOCKPOS) != null
-                && stack.get(MDC.IS_USED) != null;
+        return stack.get(ModComponent.TEMPORAL_DIRECTION) != null
+                && stack.get(ModComponent.TEMPORAL_INITIAL_BLOCKPOS) != null
+                && stack.get(ModComponent.IS_USED) != null;
     }
 
     protected boolean isValidToClearSelection(ItemStack stack, Player player) {
-        return stack.get(MDC.TEMPORAL_INITIAL_BLOCKPOS) != null
+        return stack.get(ModComponent.TEMPORAL_INITIAL_BLOCKPOS) != null
                 && player.isShiftKeyDown()
                 && stack.is(ModTags.Items.C_TOOLS_HOLOGRAM_TOOL);
     }
 
     protected void selectFirst(ItemStack stack, Direction dir, BlockPos pos) {
-        stack.set(MDC.TEMPORAL_DIRECTION, dir);
-        stack.set(MDC.TEMPORAL_INITIAL_BLOCKPOS, pos);
-        stack.set(MDC.IS_USED, 1);
+        stack.set(ModComponent.TEMPORAL_DIRECTION, dir);
+        stack.set(ModComponent.TEMPORAL_INITIAL_BLOCKPOS, pos);
+        stack.set(ModComponent.IS_USED, 1);
     }
 
     protected void selectSecond(ItemStack stack) {
-        stack.set(MDC.IS_USED, null);
+        selectSecond(stack, stack.get(ModComponent.TEMPORAL_BLOCKPOS_LIST));
+    }
+
+    protected void selectSecond(ItemStack stack, List<BlockPos> newlyPlaced) {
+        stack.remove(ModComponent.IS_USED);
+        stack.remove(ModComponent.TEMPORAL_BLOCKPOS_LIST);
+
+        if (newlyPlaced == null || newlyPlaced.isEmpty()) return;
+
+        List<BlockPos> pOld = stack.get(ModComponent.BLOCKPOS_LIST_TO_DELETE);
+        List<BlockPos> merged = pOld != null ? new ArrayList<>(pOld) : new ArrayList<>();
+        merged.addAll(newlyPlaced);
+
+        stack.set(ModComponent.BLOCKPOS_LIST_TO_DELETE, merged);
     }
 }
