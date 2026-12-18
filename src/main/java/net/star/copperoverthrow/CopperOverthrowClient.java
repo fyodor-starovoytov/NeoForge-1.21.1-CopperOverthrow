@@ -10,6 +10,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.star.copperoverthrow.compat.CuriosClientCompat;
 import net.star.copperoverthrow.util.ModItemProperties;
 
 @Mod(value = CopperOverthrow.MOD_ID, dist = Dist.CLIENT)
@@ -23,6 +24,9 @@ public class CopperOverthrowClient {
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
         ModItemProperties.addCustomItemProperties();
+        if (CopperOverthrow.CURIOS_LOADED) {
+            event.enqueueWork(CuriosClientCompat::registerRenderers);
+        }
     }
 
     @SubscribeEvent

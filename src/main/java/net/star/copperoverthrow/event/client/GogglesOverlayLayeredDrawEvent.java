@@ -10,7 +10,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -19,7 +18,7 @@ import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.item.ModItems;
-import net.star.copperoverthrow.util.CuriosCompat;
+import net.star.copperoverthrow.compat.CuriosCompat;
 
 @EventBusSubscriber(modid = CopperOverthrow.MOD_ID, value = Dist.CLIENT)
 public class GogglesOverlayLayeredDrawEvent implements LayeredDraw.Layer {
