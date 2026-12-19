@@ -25,8 +25,10 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CopperOverthrow.MOD_ID);
 
     public static final DeferredItem<Item> BEE_CATCHER = ITEMS.register("bee_catcher",
-            () -> new BeeCatcherItem(
-                    new Properties().stacksTo(1)));
+            () -> new BeeCatcherItem(new Properties().stacksTo(1)));
+
+    public static final DeferredItem<Item> CTRL_Z = ITEMS.register("ctrl_z",
+            () -> new Item(new Properties().stacksTo(1)));
 
     public static final DeferredItem<Item> COPPER_SEXTANT = ITEMS.register("copper_sextant",
             () -> new CopperSextant(new Properties().durability(727).stacksTo(1)));

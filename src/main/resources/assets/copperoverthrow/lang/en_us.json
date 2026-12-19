@@ -18,6 +18,7 @@
   "item.copperoverthrow.copper_fill_bucket": "Fill Brush",
   "item.copperoverthrow.copper_pan_tool": "Hologram Copy Hand",
   "item.copperoverthrow.copper_glowing_goggles": "Glowing Goggles",
+  "item.copperoverthrow.ctrl_z": "Ctrl Z",
   "item.copperoverthrow.copper_exoskeleton": "Copper Exoskeleton",
   "item.copperoverthrow.copper_crowbar": "Copper Crowbar",
   "item.copperoverthrow.copper_double_pickaxes_left": "Copper Dual Pickaxes",
@@ -95,5 +96,6 @@
 
   "sounds.copperoverthrow.handsaw_use": "Hand Saw Being Used",
   "sounds.copperoverthrow.crash_helmet_bonk": "BONK!",
+
   "key.copperoverthrow.r": "Rotate Hologram"
 }

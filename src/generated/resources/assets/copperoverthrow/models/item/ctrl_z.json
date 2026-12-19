@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "copperoverthrow:item/copper_nugget"
+    "layer0": "copperoverthrow:item/ctrl_z"
   }
 }
