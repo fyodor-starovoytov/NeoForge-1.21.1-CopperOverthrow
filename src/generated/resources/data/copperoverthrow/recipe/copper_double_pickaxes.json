@@ -7,14 +7,11 @@
     },
     "B": {
       "item": "minecraft:stick"
-    },
-    "C": {
-      "tag": "c:storage_blocks/copper"
     }
   },
   "pattern": [
-    "ACA",
-    " B ",
+    "AAA",
+    "ABA",
     " B "
   ],
   "result": {
