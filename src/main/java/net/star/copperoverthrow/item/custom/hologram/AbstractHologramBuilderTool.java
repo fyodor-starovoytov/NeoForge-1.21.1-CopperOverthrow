@@ -13,9 +13,11 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.NeoForge;
 import net.star.copperoverthrow.block.ModBlocks;
 import net.star.copperoverthrow.block.custom.HologramBlock;
 import net.star.copperoverthrow.component.ModComponent;
+import net.star.copperoverthrow.event.custom.HologramPlaceEvent;
 import net.star.copperoverthrow.item.custom.AbstractRepairableCopperItem;
 import net.star.copperoverthrow.util.ModTags;
 
@@ -108,6 +110,13 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
             return false;
         }
 
+        HologramPlaceEvent event = new HologramPlaceEvent(player, posList);
+        NeoForge.EVENT_BUS.post(event);
+
+        if (event.isCanceled()) {
+            return false;
+        }
+
         EquipmentSlot equipmentSlot = hand == InteractionHand.OFF_HAND
                 ? EquipmentSlot.OFFHAND
                 : EquipmentSlot.MAINHAND;
@@ -130,7 +139,7 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
     protected InteractionResult cancelSelection(ItemStack stack, Level level) {
         Block targetBlock = stack.getOrDefault(ModComponent.TARGET_BLOCK, ModBlocks.HOLOGRAM_BLOCK.get());
 
-        List<BlockPos> currentList = stack.get(ModComponent.BLOCKPOS_LIST_TO_DELETE);
+        List<BlockPos> currentList = stack.get(ModComponent.BLOCKPOS_LIST_TO_CANCEL);
         if (currentList != null) {
             if (canDestroyHologramsOnClear()) {
                 List<BlockPos> toDelete = new ArrayList<>(currentList);
@@ -140,7 +149,7 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
                     }
                 }
             }
-            stack.remove(ModComponent.BLOCKPOS_LIST_TO_DELETE);
+            stack.remove(ModComponent.BLOCKPOS_LIST_TO_CANCEL);
         }
 
         stack.remove(ModComponent.TEMPORAL_BLOCKPOS_LIST);
@@ -194,10 +203,10 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
 
         if (newlyPlaced == null || newlyPlaced.isEmpty()) return;
 
-        List<BlockPos> pOld = stack.get(ModComponent.BLOCKPOS_LIST_TO_DELETE);
+        List<BlockPos> pOld = stack.get(ModComponent.BLOCKPOS_LIST_TO_CANCEL);
         List<BlockPos> merged = pOld != null ? new ArrayList<>(pOld) : new ArrayList<>();
         merged.addAll(newlyPlaced);
 
-        stack.set(ModComponent.BLOCKPOS_LIST_TO_DELETE, merged);
+        stack.set(ModComponent.BLOCKPOS_LIST_TO_CANCEL, merged);
     }
 }

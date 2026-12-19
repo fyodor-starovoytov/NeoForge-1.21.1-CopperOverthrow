@@ -40,7 +40,6 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.COPPER_HAMMER);
                         output.accept(ModItems.COPPER_HANDSAW);
 
-                        output.accept(ModItems.COPPER_GLOWING_GOGGLES);
                         output.accept(ModItems.CRASH_HELMET);
                         output.accept(ModItems.COPPER_EXOSKELETON);
                         output.accept(ModItems.COPPER_STEPPER_LEGGINGS);
@@ -49,6 +48,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.COPPER_COOKIE);
 
                         output.accept(ModItems.BEE_CATCHER);
+
+                        output.accept(ModItems.COPPER_GLOWING_GOGGLES);
+                        output.accept(ModItems.CTRL_Z);
 
 
                     }).build());

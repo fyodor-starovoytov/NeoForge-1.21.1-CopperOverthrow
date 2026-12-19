@@ -17,6 +17,7 @@ import net.star.copperoverthrow.block.ModBlocks;
 import net.star.copperoverthrow.effect.ModEffects;
 import net.star.copperoverthrow.item.armor.*;
 import net.star.copperoverthrow.item.custom.*;
+import net.star.copperoverthrow.item.custom.curio.CtrlZItem;
 import net.star.copperoverthrow.item.custom.diggers.*;
 import net.star.copperoverthrow.item.custom.hologram.*;
 
@@ -28,7 +29,7 @@ public class ModItems {
             () -> new BeeCatcherItem(new Properties().stacksTo(1)));
 
     public static final DeferredItem<Item> CTRL_Z = ITEMS.register("ctrl_z",
-            () -> new Item(new Properties().stacksTo(1)));
+            () -> new CtrlZItem(new Properties().stacksTo(1)));
 
     public static final DeferredItem<Item> COPPER_SEXTANT = ITEMS.register("copper_sextant",
             () -> new CopperSextant(new Properties().durability(727).stacksTo(1)));
