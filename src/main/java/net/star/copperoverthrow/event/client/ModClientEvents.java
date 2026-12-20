@@ -32,5 +32,6 @@ public class ModClientEvents {
     @SubscribeEvent
     public static void onRegisterKeyBind(RegisterKeyMappingsEvent event){
         event.register(ModKeymappings.PRESS_R.get());
+        event.register(ModKeymappings.PRESS_CTRL_Z.get());
     }
 }
