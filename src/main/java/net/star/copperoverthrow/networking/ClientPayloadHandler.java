@@ -50,7 +50,7 @@ public class ClientPayloadHandler {
 
         if (keyData.value() == 2) {
             ItemStack stack = CtrlZItem.getCtrlZ(player.getInventory());
-            CtrlZItem.cancelAction(stack, context.player().level(), player);
+            if (!context.player().level().isClientSide) CtrlZItem.cancelAction(stack, context.player().level(), player);
         }
     }
 

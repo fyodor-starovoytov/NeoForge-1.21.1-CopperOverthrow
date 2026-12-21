@@ -1,6 +1,13 @@
 package net.star.copperoverthrow.item.custom.curio;
 
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.ParticleUtils;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -18,15 +25,16 @@ import net.star.copperoverthrow.item.ModItems;
 import java.util.List;
 import java.util.Map;
 
-//TODO , FIX HOLOGRAM BLOCKS NOT DESTROYING PROPERLY AND SOMETIMES IT DESTROYING EVEN NORMAL BLOCKS WITH THE HOLOGRAM ONES add compatability for fill brush AND MOST IMPORTANTLY MAKE IT MUST TO HAVE A BLOCK TO CANCEL THE BREAKING EVENT OR ONE IN ITEM NEARBY
+//TODO , add compatability for fill brush and strip and wax
 public class CtrlZItem extends Item {
     public CtrlZItem(Properties properties) {
         super(properties);
     }
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
         ItemStack stack = player.getItemInHand(usedHand);
-        cancelAction(stack, level, player);
+        if (!level.isClientSide) cancelAction(stack, level, player);
         return InteractionResultHolder.success(stack);
     }
 
@@ -45,15 +53,41 @@ public class CtrlZItem extends Item {
         return ItemStack.EMPTY;
     }
 
-    public static boolean cancelAction(ItemStack stack, Level level, Player player){
-        Map<BlockPos, BlockState> toCancel = stack.get(ModComponent.BLOCKSTATE_MAP);
+    public static boolean cancelAction(ItemStack stack, Level level, Player player) {
+        // Only execute logic on the server
+        if (level.isClientSide || !(level instanceof ServerLevel serverLevel)) {
+            return false;
+        }
 
+        Map<BlockPos, BlockState> toCancel = stack.get(ModComponent.BLOCKSTATE_MAP);
         if (toCancel == null) return false;
 
         toCancel.forEach((pos, blockState) -> {
+            //Cancel destroying a block
             if (!blockState.isAir()) {
-                level.setBlockAndUpdate(pos, blockState);
-            } else {
+                boolean placed = false;
+
+                if (player.getAbilities().instabuild) {
+                    level.setBlockAndUpdate(pos, blockState);
+                    placed = true;
+                } else {
+                    Item requiredItem = blockState.getBlock().asItem();
+                    Inventory inv = player.getInventory();
+                    int slot = inv.findSlotMatchingItem(new ItemStack(requiredItem));
+
+                    if (slot != -1) {
+                        inv.removeItem(slot, 1);
+                        level.setBlockAndUpdate(pos, blockState);
+                        placed = true;
+                    }
+                }
+
+                if (placed) {
+                    spawnBlockParticles(serverLevel, pos, ParticleTypes.WAX_ON);
+                }
+            }
+            //Cancel building a block
+            else {
                 BlockState currentState = level.getBlockState(pos);
                 boolean placedByRuler = currentState.hasProperty(HologramBlock.PLACED_BY_RULER)
                         && currentState.getValue(HologramBlock.PLACED_BY_RULER);
@@ -63,9 +97,24 @@ public class CtrlZItem extends Item {
                 }
 
                 level.destroyBlock(pos, false);
+                spawnBlockParticles(serverLevel, pos, ParticleTypes.WAX_OFF);
             }
         });
-        stack.remove(ModComponent.BLOCKSTATE_MAP);
+
         return true;
+    }
+
+    private static void spawnBlockParticles(ServerLevel level, BlockPos pos, SimpleParticleType particle) {
+        level.sendParticles(
+                particle,
+                pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                4,
+                0.5, 0.5, 0.5,
+                0.01
+        );
+    }
+
+    private static void playSound(ClientLevel level, BlockPos pos){
+        level.playLocalSound(null, pos, SoundEvents.EXP);
     }
 }

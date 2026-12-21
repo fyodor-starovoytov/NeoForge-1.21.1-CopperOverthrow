@@ -110,13 +110,6 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
             return false;
         }
 
-        HologramPlaceEvent event = new HologramPlaceEvent(player, posList);
-        NeoForge.EVENT_BUS.post(event);
-
-        if (event.isCanceled()) {
-            return false;
-        }
-
         EquipmentSlot equipmentSlot = hand == InteractionHand.OFF_HAND
                 ? EquipmentSlot.OFFHAND
                 : EquipmentSlot.MAINHAND;
@@ -125,11 +118,18 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
         List<BlockPos> actuallyPlaced = new ArrayList<>();
 
         for (BlockPos blockPos : posList) {
-            if (level.getBlockState(blockPos).isAir()) {
+            if (hologramPlaceCondition(level, blockPos)) {
                 level.setBlockAndUpdate(blockPos, targetBlock.defaultBlockState().setValue(HologramBlock.PLACED_BY_RULER, true));
                 stack.hurtAndBreak(1, player, equipmentSlot);
                 actuallyPlaced.add(blockPos);
             }
+        }
+
+        HologramPlaceEvent event = new HologramPlaceEvent(player, actuallyPlaced);
+        NeoForge.EVENT_BUS.post(event);
+
+        if (event.isCanceled()) {
+            return false;
         }
 
         selectSecond(stack, actuallyPlaced);
@@ -208,5 +208,9 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
         merged.addAll(newlyPlaced);
 
         stack.set(ModComponent.BLOCKPOS_LIST_TO_CANCEL, merged);
+    }
+
+    protected boolean hologramPlaceCondition(Level level, BlockPos pos){
+        return level.getBlockState(pos).isAir();
     }
 }

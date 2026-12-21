@@ -12,6 +12,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.star.copperoverthrow.CopperOverthrow;
+import net.star.copperoverthrow.block.custom.HologramBlock;
 import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.event.custom.HologramPlaceEvent;
 import net.star.copperoverthrow.item.custom.curio.CtrlZItem;
@@ -58,18 +59,21 @@ public class CtrlZActionRegister {
             foundStack.set(ModComponent.BLOCKSTATE_MAP, blockMap);
         }
     }
-
     @SubscribeEvent
-    public static void onBlockPlaced(BlockEvent.EntityPlaceEvent event){
+    public static void onBlockPlaced(BlockEvent.EntityPlaceEvent event) {
         Entity entity = event.getEntity();
         if (entity instanceof Player player) {
             if (player.level().isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
                 return;
             }
-            Inventory inv = serverPlayer.getInventory();
-            ItemStack foundStack = ItemStack.EMPTY;
 
-            foundStack = CtrlZItem.getCtrlZ(inv);
+            if (event.getPlacedBlock().hasProperty(HologramBlock.PLACED_BY_RULER)
+                    && event.getPlacedBlock().getValue(HologramBlock.PLACED_BY_RULER)) {
+                return;
+            }
+
+            Inventory inv = serverPlayer.getInventory();
+            ItemStack foundStack = CtrlZItem.getCtrlZ(inv);
 
             if (!foundStack.isEmpty()) {
                 Map<BlockPos, BlockState> map = new HashMap<>();
