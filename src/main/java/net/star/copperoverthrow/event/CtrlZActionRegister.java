@@ -3,7 +3,6 @@ package net.star.copperoverthrow.event;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -13,17 +12,15 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.star.copperoverthrow.CopperOverthrow;
-import net.star.copperoverthrow.block.ModBlocks;
 import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.event.custom.HologramPlaceEvent;
-import net.star.copperoverthrow.item.ModItems;
 import net.star.copperoverthrow.item.custom.curio.CtrlZItem;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @EventBusSubscriber(modid = CopperOverthrow.MOD_ID)
-public class CtrlZEActionRegister {
+public class CtrlZActionRegister {
     @SubscribeEvent
     public static void onBlockBroken(BlockEvent.BreakEvent event){
         Player player = event.getPlayer();

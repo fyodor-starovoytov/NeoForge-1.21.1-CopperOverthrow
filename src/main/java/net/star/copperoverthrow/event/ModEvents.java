@@ -20,7 +20,7 @@ public class ModEvents {
         final PayloadRegistrar registrar = event.registrar("1")
                 .executesOn(HandlerThread.MAIN);
 
-        registrar.playToServer(KeyData.TYPE, KeyData.STREAM_CODEC, ClientPayloadHandler::rotateSelection);
+        registrar.playToServer(KeyData.TYPE, KeyData.STREAM_CODEC, ClientPayloadHandler::keyDataAction);
     }
 
     @SubscribeEvent
