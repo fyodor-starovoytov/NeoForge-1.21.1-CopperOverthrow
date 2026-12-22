@@ -50,6 +50,7 @@ public class DataGenerators {
                 existingFileHelper,
                 List.of(new ModAdvancementSubProvider())
         ));
+        generator.addProvider(event.includeServer(), new ModGlobalLootModifierProvider(packOutput, lookupProvider));
 
     }
 }

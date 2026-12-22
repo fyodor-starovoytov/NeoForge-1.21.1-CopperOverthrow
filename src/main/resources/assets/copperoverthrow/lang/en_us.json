@@ -18,12 +18,11 @@
   "item.copperoverthrow.copper_fill_bucket": "Fill Brush",
   "item.copperoverthrow.copper_pan_tool": "Hologram Copy Hand",
   "item.copperoverthrow.copper_glowing_goggles": "Glowing Goggles",
-  "item.copperoverthrow.ctrl_z": "Cancel Arrow",
+  "item.copperoverthrow.ctrl_z": "CtrlZ",
   "item.copperoverthrow.copper_exoskeleton": "Copper Exoskeleton",
   "item.copperoverthrow.copper_crowbar": "Copper Crowbar",
   "item.copperoverthrow.copper_double_pickaxes_left": "Copper Dual Pickaxes",
   "item.copperoverthrow.copper_double_pickaxes": "Copper Dual Pickaxes",
-
   "block.copperoverthrow.hologram_block": "Hologram Block",
   "block.copperoverthrow.dense_hologram_block": "Dense Hologram Block",
   "block.copperoverthrow.heavy_hologram_block": "Heavy Hologram Block",

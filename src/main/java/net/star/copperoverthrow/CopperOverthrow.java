@@ -17,6 +17,7 @@ import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.effect.ModEffects;
 import net.star.copperoverthrow.item.ModCreativeModeTabs;
 import net.star.copperoverthrow.item.ModItems;
+import net.star.copperoverthrow.loot.ModLootModifier;
 import net.star.copperoverthrow.sound.ModSounds;
 import net.star.copperoverthrow.util.ModKeymappings;
 import org.slf4j.Logger;
@@ -46,6 +47,7 @@ public class CopperOverthrow {
         ModEffects.register(modEventBus);
 
         ModKeymappings.register();
+        ModLootModifier.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
 

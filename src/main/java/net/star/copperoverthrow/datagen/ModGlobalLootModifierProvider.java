@@ -1,0 +1,42 @@
+package net.star.copperoverthrow.datagen;
+
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
+import net.neoforged.neoforge.common.loot.LootTableIdCondition;
+import net.star.copperoverthrow.CopperOverthrow;
+import net.star.copperoverthrow.item.ModItems;
+import net.star.copperoverthrow.loot.AddItemModifier;
+
+import java.util.concurrent.CompletableFuture;
+
+public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
+    public ModGlobalLootModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries, CopperOverthrow.MOD_ID);
+    }
+    @Override
+    protected void start() {
+        this.add("cancel_arrow_to_end_city",
+                new AddItemModifier(
+                        new LootItemCondition[]{
+                                new LootTableIdCondition.Builder(BuiltInLootTables.END_CITY_TREASURE.location()).build(),
+                                LootItemRandomChanceCondition.randomChance(0.20f).build()
+                        },
+                        ModItems.CTRL_Z_ARROW.get()
+                )
+        );
+
+        this.add("cancel_arrow_to_simple_dungeon",
+                new AddItemModifier(
+                        new LootItemCondition[]{
+                                new LootTableIdCondition.Builder(BuiltInLootTables.SIMPLE_DUNGEON.location()).build(),
+                                LootItemRandomChanceCondition.randomChance(0.5f).build()
+                        },
+                        ModItems.CTRL_Z_ARROW.get()
+                )
+        );
+    }
+}
