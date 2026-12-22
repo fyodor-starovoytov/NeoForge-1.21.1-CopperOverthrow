@@ -1,8 +1,6 @@
 package net.star.copperoverthrow.networking;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -19,7 +17,7 @@ public class ClientPayloadHandler {
         Player player = context.player();
         if (player == null) return;
 
-        if (keyData.value() == 1) {
+        if (keyData.action() == 1) {
             ItemStack stack = player.getMainHandItem();
             if (stack.get(ModComponent.TEMPORAL_BLOCKPOS_OFFSET_LIST) == null) return;
 
@@ -34,8 +32,13 @@ public class ClientPayloadHandler {
                     newOffsets.add(pos);
                     continue;
                 }
-
-                int[] rotationValue = rotateClockWise(oldX, oldZ);
+                int[] rotationValue;
+                if (keyData.value()){
+                    rotationValue = rotateClockWise45(oldX, oldZ);
+                }
+                else {
+                    rotationValue = rotateClockWise90(oldX, oldZ);
+                }
                 newOffsets.add(new BlockPos(rotationValue[0], pos.getY(), rotationValue[1]));
             }
 
@@ -48,13 +51,23 @@ public class ClientPayloadHandler {
             stack.set(ModComponent.TEMPORAL_BLOCKPOS_LIST, newPreviewPositions);
         }
 
-        if (keyData.value() == 2) {
+        if (keyData.action() == 2) {
             ItemStack stack = CtrlZItem.getCtrlZ(player.getInventory());
             if (!context.player().level().isClientSide) CtrlZItem.cancelAction(stack, context.player().level(), player);
         }
     }
 
-    private static int[] rotateClockWise(int x, int y){
+    private static int[] rotateClockWise45(int x, int y) {
+        double radians = Math.toRadians(45);
+        double cos = Math.cos(radians);
+        double sin = Math.sin(radians);
+
+        int newX = (int) Math.round(x * cos - y * sin);
+        int newY = (int) Math.round(x * sin + y * cos);
+
+        return new int[]{newX, newY};
+    }
+    private static int[] rotateClockWise90(int x, int y){
         return new int[]{-y, x};
     }
 }

@@ -11,7 +11,7 @@ public class CommonConfig {
             .defineInRange("HandSawUse", 80, 1, 999);
 
     public static final ModConfigSpec.IntValue HANDSAW_MAX_DESTROYED_BLOCKS = BUILDER
-            .comment("Maximum of possible blocks broken at a time, having larger value may affect the frame rate")
+            .comment("Maximum of possible blocks broken at a time, having larger action may affect the frame rate")
             .translation("copperoverthrow.config.handsaw_max")
             .defineInRange("HandSawMax", 128, 1, 999);
     public static final ModConfigSpec.IntValue MEASURE_MAX_DISTANCE = BUILDER
@@ -59,6 +59,20 @@ public class CommonConfig {
             .translation("copperoverthrow.config.blinding")
             .define("gogglesBlinding", true);
 
+    public static final ModConfigSpec.BooleanValue CTRL_Z_SHOULD_CANCEL_PLACED_BLOCKS = BUILDER
+            .comment("Whether Ctrl Z Arrow should cancel placed blocks by hand. Default: TRUE")
+            .translation("copperoverthrow.config.ctrl_z_placed_blocks")
+            .define("ctrlZShouldCancelPlacedBlocks", true);
+
+    public static final ModConfigSpec.BooleanValue CTRL_Z_SHOULD_CANCEL_PLACED_BLOCKS_BY_HOLOGRAM_TOOLS = BUILDER
+            .comment("Whether Ctrl Z Arrow should cancel placed blocks by hologram tools. Default: TRUE")
+            .translation("copperoverthrow.config.ctrl_z_placed_blocks_by_hologram_tools")
+            .define("ctrlZShouldCancelPlacedBlocksByHologramTools", true);
+
+    public static final ModConfigSpec.BooleanValue CTRL_Z_SHOULD_CANCEL_BROKEN_BLOCKS = BUILDER
+            .comment("Whether Ctrl Z Arrow should cancel broken blocks by hand. Default: TRUE")
+            .translation("copperoverthrow.config.ctrl_z_broken_blocks")
+            .define("ctrlZShouldCancelBrokenBlocks", true);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 }

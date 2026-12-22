@@ -128,10 +128,6 @@ public abstract class AbstractHologramBuilderTool extends AbstractRepairableCopp
         HologramPlaceEvent event = new HologramPlaceEvent(player, actuallyPlaced);
         NeoForge.EVENT_BUS.post(event);
 
-        if (event.isCanceled()) {
-            return false;
-        }
-
         selectSecond(stack, actuallyPlaced);
         return true;
     }

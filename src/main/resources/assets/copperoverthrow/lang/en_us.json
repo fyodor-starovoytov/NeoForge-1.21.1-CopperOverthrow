@@ -18,7 +18,7 @@
   "item.copperoverthrow.copper_fill_bucket": "Fill Brush",
   "item.copperoverthrow.copper_pan_tool": "Hologram Copy Hand",
   "item.copperoverthrow.copper_glowing_goggles": "Glowing Goggles",
-  "item.copperoverthrow.ctrl_z": "Ctrl + Z",
+  "item.copperoverthrow.ctrl_z": "Cancel Arrow",
   "item.copperoverthrow.copper_exoskeleton": "Copper Exoskeleton",
   "item.copperoverthrow.copper_crowbar": "Copper Crowbar",
   "item.copperoverthrow.copper_double_pickaxes_left": "Copper Dual Pickaxes",
@@ -49,7 +49,6 @@
 
   "copperoverthrow.attribute.head_impact_resistance": "Head Impact Resistance",
   "copperoverthrow.attribute.night_vision": "Night Vision",
-
 
   "tooltip.copperoverthrow.when_placed.tooltip": "§7When placed:§r",
   "tooltip.copperoverthrow.when_used_on_block.tooltip": "§7When used on a Block:§r",
@@ -97,6 +96,7 @@
   "sounds.copperoverthrow.handsaw_use": "Hand Saw Being Used",
   "sounds.copperoverthrow.crash_helmet_bonk": "BONK!",
 
-  "key.copperoverthrow.r": "Rotate Hologram",
+  "key.copperoverthrow.r": "Rotate Hologram 90 degrees",
+  "key.copperoverthrow.r_45": "Rotate Hologram 45 degrees",
   "key.copperoverthrow.ctrl_z": "Cancel last done block-related action"
 }

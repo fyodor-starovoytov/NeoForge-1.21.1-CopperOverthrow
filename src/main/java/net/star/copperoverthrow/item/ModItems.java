@@ -13,7 +13,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.star.copperoverthrow.CopperOverthrow;
-import net.star.copperoverthrow.block.ModBlocks;
 import net.star.copperoverthrow.effect.ModEffects;
 import net.star.copperoverthrow.item.armor.*;
 import net.star.copperoverthrow.item.custom.*;
@@ -28,7 +27,7 @@ public class ModItems {
     public static final DeferredItem<Item> BEE_CATCHER = ITEMS.register("bee_catcher",
             () -> new BeeCatcherItem(new Properties().stacksTo(1)));
 
-    public static final DeferredItem<Item> CTRL_Z = ITEMS.register("ctrl_z",
+    public static final DeferredItem<Item> CTRL_Z_ARROW = ITEMS.register("ctrl_z",
             () -> new CtrlZItem(new Properties().stacksTo(1)));
 
     public static final DeferredItem<Item> COPPER_SEXTANT = ITEMS.register("copper_sextant",

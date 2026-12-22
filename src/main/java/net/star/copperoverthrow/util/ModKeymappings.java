@@ -19,6 +19,15 @@ public class ModKeymappings {
             KeyMapping.CATEGORY_MISC
     ));
 
+    public static final Lazy<KeyMapping> PRESS_SHIFT_R = Lazy.of(() -> new KeyMapping(
+            "key.copperoverthrow.r_45",
+            ModKeyConflictContext.COPY_HAND_ACTIVE,
+            KeyModifier.SHIFT,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_R,
+            KeyMapping.CATEGORY_MISC
+    ));
+
     public static final Lazy<KeyMapping> PRESS_CTRL_Z = Lazy.of(() -> new KeyMapping(
             "key.copperoverthrow.ctrl_z",
             KeyConflictContext.IN_GAME,

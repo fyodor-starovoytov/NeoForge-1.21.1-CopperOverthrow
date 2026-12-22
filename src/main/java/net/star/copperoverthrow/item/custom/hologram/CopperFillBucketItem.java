@@ -20,9 +20,13 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.NeoForge;
 import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.block.custom.HologramBlock;
+import net.star.copperoverthrow.event.custom.HologramPlaceEvent;
 import net.star.copperoverthrow.item.custom.AbstractRepairableCopperItem;
 import net.star.copperoverthrow.item.custom.CopperTrowelItem;
 
@@ -132,6 +136,8 @@ public class CopperFillBucketItem extends AbstractRepairableCopperItem {
         EquipmentSlot offhandSlot = offhand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
         boolean placedAny = false;
 
+        List<BlockPos> actuallyPlaced = new ArrayList<>();
+
         for (BlockPos fillPos : blocksToFill) {
             if (bucketStack.isEmpty() || offhandStack.isEmpty()) {
                 break;
@@ -161,11 +167,25 @@ public class CopperFillBucketItem extends AbstractRepairableCopperItem {
                 continue;
             }
 
-            if (blockItem.place(placeContext).consumesAction()) {
+            BlockState stateToPlace = blockItem.getBlock().getStateForPlacement(placeContext);
+            if (stateToPlace == null || !stateToPlace.canSurvive(level, fillPos)) {
+                continue;
+            }
+
+            if (level.setBlock(fillPos, stateToPlace, Block.UPDATE_ALL)) {
                 placedAny = true;
+
+                stateToPlace.getBlock().setPlacedBy(level, fillPos, stateToPlace, player, stackToPlace);
+                level.gameEvent(GameEvent.BLOCK_PLACE, fillPos, GameEvent.Context.of(player, stateToPlace));
+                actuallyPlaced.add(fillPos);
+
+                if (!player.getAbilities().instabuild) {
+                    stackToPlace.shrink(1);
+                }
+
                 if (level instanceof ServerLevel serverLevel) {
                     serverLevel.sendParticles(
-                            new BlockParticleOption(ParticleTypes.BLOCK, blockItem.getBlock().defaultBlockState()),
+                            new BlockParticleOption(ParticleTypes.BLOCK, stateToPlace),
                             fillPos.getX() + 0.5, fillPos.getY() + 0.5, fillPos.getZ() + 0.5,
                             4, 0.2, 0.2, 0.2, 0.05
                     );
@@ -180,6 +200,9 @@ public class CopperFillBucketItem extends AbstractRepairableCopperItem {
         if (!placedAny) {
             return InteractionResult.PASS;
         }
+
+        HologramPlaceEvent event = new HologramPlaceEvent(player, actuallyPlaced);
+        NeoForge.EVENT_BUS.post(event);
 
         if (level.isClientSide) {
             level.playLocalSound(clickedPos, SoundEvents.BRUSH_GENERIC, SoundSource.PLAYERS, 1, 1, false);

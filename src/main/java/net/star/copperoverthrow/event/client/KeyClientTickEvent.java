@@ -1,6 +1,7 @@
 package net.star.copperoverthrow.event.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -28,15 +29,23 @@ public class KeyClientTickEvent {
             ItemStack stack = player.getMainHandItem();
 
             if (stack.is(ModItems.COPPER_COPY_HAND) && stack.get(ModComponent.IS_USED) != null){
-                PacketDistributor.sendToServer(new KeyData(1));
+                PacketDistributor.sendToServer(new KeyData(1, false));
+            }
+        }
+        while (ModKeymappings.PRESS_SHIFT_R.get().consumeClick()){
+            ItemStack stack = player.getMainHandItem();
+
+            if (stack.is(ModItems.COPPER_COPY_HAND) && stack.get(ModComponent.IS_USED) != null){
+                PacketDistributor.sendToServer(new KeyData(1, true));
             }
         }
 
         while (ModKeymappings.PRESS_CTRL_Z.get().consumeClick()){
             ItemStack stack = CtrlZItem.getCtrlZ(player.getInventory());
 
-            if (stack.is(ModItems.CTRL_Z)){
-                PacketDistributor.sendToServer(new KeyData(2));
+            if (stack.is(ModItems.CTRL_Z_ARROW)){
+                ClientLevel level = Minecraft.getInstance().level;
+                PacketDistributor.sendToServer(new KeyData(2, false));
             }
         }
     }

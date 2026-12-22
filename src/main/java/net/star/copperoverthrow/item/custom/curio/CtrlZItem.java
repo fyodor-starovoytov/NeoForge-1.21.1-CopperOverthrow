@@ -1,31 +1,31 @@
 package net.star.copperoverthrow.item.custom.curio;
 
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.ParticleUtils;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.star.copperoverthrow.CommonConfig;
+import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.block.custom.HologramBlock;
+import net.star.copperoverthrow.compat.CuriosCompat;
 import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.item.ModItems;
 
 import java.util.List;
 import java.util.Map;
 
-//TODO , add compatability for fill brush and strip and wax
 public class CtrlZItem extends Item {
     public CtrlZItem(Properties properties) {
         super(properties);
@@ -38,16 +38,16 @@ public class CtrlZItem extends Item {
         return InteractionResultHolder.success(stack);
     }
 
-    @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        super.inventoryTick(stack, level, entity, slotId, isSelected);
-    }
-
     public static ItemStack getCtrlZ(Inventory inv) {
-        for (int i = 0; i < inv.getContainerSize(); i++) {
-            ItemStack stack = inv.getItem(i);
-            if (stack.is(ModItems.CTRL_Z.get())) {
-                return stack;
+        if (CopperOverthrow.CURIOS_LOADED){
+            return CuriosCompat.findFirstCurio(inv.player, ModItems.CTRL_Z_ARROW.get());
+        }
+        else {
+            for (int i = 0; i < inv.getContainerSize(); i++) {
+                ItemStack stack = inv.getItem(i);
+                if (stack.is(ModItems.CTRL_Z_ARROW.get())) {
+                    return stack;
+                }
             }
         }
         return ItemStack.EMPTY;
@@ -101,6 +101,8 @@ public class CtrlZItem extends Item {
             }
         });
 
+        playSound(level, player);
+        stack.remove(ModComponent.BLOCKSTATE_MAP);
         return true;
     }
 
@@ -114,7 +116,17 @@ public class CtrlZItem extends Item {
         );
     }
 
-    private static void playSound(ClientLevel level, BlockPos pos){
-        level.playLocalSound(null, pos, SoundEvents.EXP);
+    public static void playSound(Level level, Player player){
+        level.playSound(null, player.getOnPos().above(), SoundEvents.LAVA_POP, SoundSource.PLAYERS, 1f, 1);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        if (CommonConfig.CTRL_Z_SHOULD_CANCEL_PLACED_BLOCKS_BY_HOLOGRAM_TOOLS.isFalse()
+                && CommonConfig.CTRL_Z_SHOULD_CANCEL_BROKEN_BLOCKS.isFalse()
+                && CommonConfig.CTRL_Z_SHOULD_CANCEL_PLACED_BLOCKS.isFalse()) {
+            tooltipComponents.add(Component.literal("Item is deactivated by the config").withColor(0xFF1111));
+        }
+        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }
 }

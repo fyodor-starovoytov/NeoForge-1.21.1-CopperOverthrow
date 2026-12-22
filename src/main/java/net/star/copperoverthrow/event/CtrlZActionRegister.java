@@ -11,11 +11,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.block.custom.HologramBlock;
 import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.event.custom.HologramPlaceEvent;
 import net.star.copperoverthrow.item.custom.curio.CtrlZItem;
+import net.star.copperoverthrow.item.custom.hologram.CopperFillBucketItem;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -24,6 +26,8 @@ import java.util.Map;
 public class CtrlZActionRegister {
     @SubscribeEvent
     public static void onBlockBroken(BlockEvent.BreakEvent event){
+        if (CommonConfig.CTRL_Z_SHOULD_CANCEL_BROKEN_BLOCKS.isFalse()) return;
+
         Player player = event.getPlayer();
         if (player.level().isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
             return;
@@ -39,9 +43,9 @@ public class CtrlZActionRegister {
            foundStack.set(ModComponent.BLOCKSTATE_MAP, map);
         }
     }
-
     @SubscribeEvent
     public static void onHologramPlaced(HologramPlaceEvent event){
+        if (CommonConfig.CTRL_Z_SHOULD_CANCEL_PLACED_BLOCKS_BY_HOLOGRAM_TOOLS.isFalse()) return;
         Player player = event.getPlayer();
         if (player.level().isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
             return;
@@ -61,25 +65,26 @@ public class CtrlZActionRegister {
     }
     @SubscribeEvent
     public static void onBlockPlaced(BlockEvent.EntityPlaceEvent event) {
-        Entity entity = event.getEntity();
-        if (entity instanceof Player player) {
-            if (player.level().isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
-                return;
-            }
+        if (CommonConfig.CTRL_Z_SHOULD_CANCEL_PLACED_BLOCKS.isFalse()) return;
+        if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) {
+            return;
+        }
 
-            if (event.getPlacedBlock().hasProperty(HologramBlock.PLACED_BY_RULER)
-                    && event.getPlacedBlock().getValue(HologramBlock.PLACED_BY_RULER)) {
-                return;
-            }
+        if (serverPlayer.getMainHandItem().getItem() instanceof CopperFillBucketItem
+                || serverPlayer.getOffhandItem().getItem() instanceof CopperFillBucketItem) {
+            return;
+        }
 
-            Inventory inv = serverPlayer.getInventory();
-            ItemStack foundStack = CtrlZItem.getCtrlZ(inv);
+        if (event.getPlacedBlock().hasProperty(HologramBlock.PLACED_BY_RULER)
+                && event.getPlacedBlock().getValue(HologramBlock.PLACED_BY_RULER)) {
+            return;
+        }
 
-            if (!foundStack.isEmpty()) {
-                Map<BlockPos, BlockState> map = new HashMap<>();
-                map.put(event.getPos(), Blocks.AIR.defaultBlockState());
-                foundStack.set(ModComponent.BLOCKSTATE_MAP, map);
-            }
+        ItemStack foundStack = CtrlZItem.getCtrlZ(serverPlayer.getInventory());
+        if (!foundStack.isEmpty()) {
+            Map<BlockPos, BlockState> map = new HashMap<>();
+            map.put(event.getPos(), Blocks.AIR.defaultBlockState());
+            foundStack.set(ModComponent.BLOCKSTATE_MAP, map);
         }
     }
 }

@@ -34,6 +34,7 @@ public class ModTags {
         public static final TagKey<Item> C_COPPER_NUGGETS = createTag("c", "nuggets/copper");
 
         public static final TagKey<Item> CURIOS_HEAD = createTag("curios", "head");
+        public static final TagKey<Item> CURIOS_CHARM = createTag("curios", "charm");
 
         public static final TagKey<Item> HOLOGRAM = createTag(CopperOverthrow.MOD_ID, "hologram_block_item");
 
