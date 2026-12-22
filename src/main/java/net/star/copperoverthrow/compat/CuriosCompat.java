@@ -38,6 +38,9 @@ public final class CuriosCompat {
                     @Override
                     public void curioTick(SlotContext slotContext) {
                         LivingEntity livingEntity = slotContext.entity();
+                        if (livingEntity.level().isClientSide()) {
+                            return;
+                        }
 
                         int currentLight = GlowingGogglesArmorItem.getLight(livingEntity);
                         stack.set(ModComponent.LIGHT_LEVEL, currentLight);
