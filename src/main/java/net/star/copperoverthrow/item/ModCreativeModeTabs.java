@@ -51,6 +51,7 @@ public class ModCreativeModeTabs {
 
                         output.accept(ModItems.COPPER_GLOWING_GOGGLES);
                         output.accept(ModItems.CTRL_Z);
+                        output.accept(ModItems.STEP_LADDER);
 
 
                     }).build());
