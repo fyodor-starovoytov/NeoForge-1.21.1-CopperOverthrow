@@ -16,12 +16,9 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.star.copperoverthrow.CopperOverthrow;
-import net.star.copperoverthrow.CommonConfig;
 import net.star.copperoverthrow.attribute.ModAttributes;
 import net.star.copperoverthrow.component.ModComponent;
 import org.jetbrains.annotations.Nullable;
-import top.theillusivec4.curios.api.SlotContext;
-import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 public class GlowingGogglesArmorItem extends AbstractExtendedArmorItem{
     private static final ResourceLocation TEXTURE = makeCustomTextureLocation(CopperOverthrow.MOD_ID, "copper_glowing_goggles");
@@ -64,7 +61,7 @@ public class GlowingGogglesArmorItem extends AbstractExtendedArmorItem{
 
                 int currentLight = getLight(livingEntity);
 
-                headItem.set(ModComponent.LIGHT_LEVEL, currentLight);
+                headItem.set(ModComponent.LEVEL, currentLight);
 
                 MobEffectInstance nightVision = new MobEffectInstance(MobEffects.NIGHT_VISION, 220, 0, false, false, false);
                 livingEntity.addEffect(nightVision);

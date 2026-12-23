@@ -52,16 +52,19 @@ public class ModComponent {
             Codec.unboundedMap(STRING_BLOCKPOS_CODEC, BlockState.CODEC)
             ));
 
-
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Block>> TARGET_BLOCK =
             register("target_block", builder -> builder.persistent(BuiltInRegistries.BLOCK.byNameCodec())
+                    .networkSynchronized(ByteBufCodecs.registry(Registries.BLOCK)));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Block>> LAST_TARGET_BLOCK =
+            register("last_target_block", builder -> builder.persistent(BuiltInRegistries.BLOCK.byNameCodec())
                     .networkSynchronized(ByteBufCodecs.registry(Registries.BLOCK)));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> IS_USED =
             register("is_used", builder -> builder.persistent(Codec.INT));
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> LIGHT_LEVEL =
-            register("light_level", builder -> builder.persistent(Codec.INT));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> LEVEL =
+            register("level", builder -> builder.persistent(Codec.INT));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> TEMPORARY_LAST_REGISTERED_BLOCK =
             register("last_registered_block", builder -> builder.persistent(BlockPos.CODEC));

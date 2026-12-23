@@ -43,7 +43,7 @@ public final class CuriosCompat {
                         }
 
                         int currentLight = GlowingGogglesArmorItem.getLight(livingEntity);
-                        stack.set(ModComponent.LIGHT_LEVEL, currentLight);
+                        stack.set(ModComponent.LEVEL, currentLight);
 
                         MobEffectInstance nightVision = new MobEffectInstance(MobEffects.NIGHT_VISION, 220, 0, false, false, false);
                         livingEntity.addEffect(nightVision);

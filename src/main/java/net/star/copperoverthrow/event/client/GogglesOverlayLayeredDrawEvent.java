@@ -50,7 +50,7 @@ public class GogglesOverlayLayeredDrawEvent implements LayeredDraw.Layer {
         guiGraphics.fillGradient(0, 0, width, height, 0x4D067d00, 0x3A067d00);
 
         if (CommonConfig.GOGGLES_BLINDING.getAsBoolean()) {
-            int lightLevel = Math.max(0, activeGoggles.getOrDefault(ModComponent.LIGHT_LEVEL.get(), 0) - 10);
+            int lightLevel = Math.max(0, activeGoggles.getOrDefault(ModComponent.LEVEL.get(), 0) - 10);
 
             float alpha = Mth.clamp(lightLevel / 5.0f, 0.0f, 1.0f);
             int alphaInt = (int) (alpha * 255.0f);
