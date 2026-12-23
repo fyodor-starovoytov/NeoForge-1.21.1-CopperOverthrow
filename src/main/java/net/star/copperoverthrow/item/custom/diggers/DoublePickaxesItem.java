@@ -27,10 +27,10 @@ public class DoublePickaxesItem extends DiggerItem {
 
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
-        int level = stack.getOrDefault(ModComponent.LEVEL, 1);
+        int miningScore = stack.getOrDefault(ModComponent.LEVEL, 1);
 
-        if (stack.get(ModComponent.IS_USED) != null && level > 1) {
-            return super.getDestroySpeed(stack, state) * level;
+        if (stack.get(ModComponent.IS_USED) != null && miningScore > 1 && stack.isCorrectToolForDrops(state)) {
+            return super.getDestroySpeed(stack, state) * miningScore;
         }
         return super.getDestroySpeed(stack, state) / 2;
     }
