@@ -38,5 +38,25 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                         ModItems.CTRL_Z.get()
                 )
         );
+
+        this.add("step_ladder_to_end_city",
+                new AddItemModifier(
+                        new LootItemCondition[]{
+                                new LootTableIdCondition.Builder(BuiltInLootTables.BASTION_TREASURE.location()).build(),
+                                LootItemRandomChanceCondition.randomChance(0.20f).build()
+                        },
+                        ModItems.CTRL_Z.get()
+                )
+        );
+
+        this.add("step_ladder_to_simple_dungeon",
+                new AddItemModifier(
+                        new LootItemCondition[]{
+                                new LootTableIdCondition.Builder(BuiltInLootTables.NETHER_BRIDGE.location()).build(),
+                                LootItemRandomChanceCondition.randomChance(0.10f).build()
+                        },
+                        ModItems.CTRL_Z.get()
+                )
+        );
     }
 }

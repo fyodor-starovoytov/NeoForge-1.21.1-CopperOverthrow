@@ -1,7 +1,9 @@
 {
   "entries": [
     "copperoverthrow:cancel_arrow_to_end_city",
-    "copperoverthrow:cancel_arrow_to_simple_dungeon"
+    "copperoverthrow:cancel_arrow_to_simple_dungeon",
+    "copperoverthrow:step_ladder_to_end_city",
+    "copperoverthrow:step_ladder_to_simple_dungeon"
   ],
   "replace": false
 }
