@@ -17,6 +17,7 @@ import net.star.copperoverthrow.effect.ModEffects;
 import net.star.copperoverthrow.item.armor.*;
 import net.star.copperoverthrow.item.custom.*;
 import net.star.copperoverthrow.item.custom.curio.CtrlZItem;
+import net.star.copperoverthrow.item.custom.curio.StepLadderItem;
 import net.star.copperoverthrow.item.custom.diggers.*;
 import net.star.copperoverthrow.item.custom.hologram.*;
 

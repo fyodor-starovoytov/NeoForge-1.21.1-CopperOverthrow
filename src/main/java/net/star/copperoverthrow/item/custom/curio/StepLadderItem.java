@@ -1,7 +1,6 @@
-package net.star.copperoverthrow.item.custom;
+package net.star.copperoverthrow.item.custom.curio;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -52,7 +51,7 @@ public class StepLadderItem extends Item {
         if (level.getBlockState(targetPos.below()).isAir()) return;
 
         List<BlockPos> existing = stack.get(ModComponent.TEMPORAL_BLOCKPOS_LIST);
-        if (existing != null && existing.contains(targetPos)) return;
+        if ((existing != null && existing.contains(targetPos)) || (!level.getBlockState(targetPos.below()).is(ModBlocks.STEP_LADDER_BLOCK) && existing != null && !existing.isEmpty())) return;
 
         List<BlockPos> updatedList = existing != null ? new ArrayList<>(existing) : new ArrayList<>();
         level.setBlockAndUpdate(targetPos, ModBlocks.STEP_LADDER_BLOCK.get().defaultBlockState());

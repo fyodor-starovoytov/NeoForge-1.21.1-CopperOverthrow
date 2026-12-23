@@ -84,11 +84,9 @@ public class ModBlocks {
                     .noTerrainParticles()
                     .noCollission()
                     .noOcclusion()
-                    .requiresCorrectToolForDrops()
                     .isValidSpawn(Blocks::never)
                     .pushReaction(PushReaction.DESTROY)
-                    .sound(SoundType.COPPER)
-                    .dynamicShape()));
+                    .sound(SoundType.COPPER)));
 
     public static final DeferredBlock<HologramBlock> HOLOGRAM_BLOCK = registerBlock("hologram_block",
             () -> new HologramBlock(BlockBehaviour.Properties.of()

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "bottom=false": {
+      "model": "copperoverthrow:block/step_ladder_block"
+    },
+    "bottom=true": {
+      "model": "copperoverthrow:block/step_ladder_block"
+    }
+  }
+}

@@ -29,10 +29,12 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         ;
 
         tag(BlockTags.CLIMBABLE)
-                .add(ModBlocks.COPPER_SCAFFOLDING.allBlocks());
+                .add(ModBlocks.COPPER_SCAFFOLDING.allBlocks())
+                .add(ModBlocks.STEP_LADDER_BLOCK.get());
 
         tag(BlockTags.FALL_DAMAGE_RESETTING)
-                .add(ModBlocks.COPPER_SCAFFOLDING.allBlocks());
+                .add(ModBlocks.COPPER_SCAFFOLDING.allBlocks())
+                .add(ModBlocks.STEP_LADDER_BLOCK.get());
 
         tag(ModTags.Blocks.NEEDS_COPPER_TOOL)
                 .addTag(BlockTags.NEEDS_STONE_TOOL)
