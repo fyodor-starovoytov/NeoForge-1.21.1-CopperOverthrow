@@ -6,10 +6,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.item.ModItems;
 import net.star.copperoverthrow.item.armor.GlowingGogglesArmorItem;
+import net.star.copperoverthrow.item.custom.StepLadderItem;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.CuriosCapability;
 import top.theillusivec4.curios.api.SlotContext;
@@ -51,5 +54,30 @@ public final class CuriosCompat {
                 },
                 ModItems.COPPER_GLOWING_GOGGLES.asItem()
         );
+
+        event.registerItem(
+                CuriosCapability.ITEM,
+                (stack, context) -> new ICurio() {
+                    @Override
+                    public ItemStack getStack() {
+                        return stack;
+                    }
+
+                    @Override
+                    public void curioTick(SlotContext slotContext) {
+                        LivingEntity livingEntity = slotContext.entity();
+                        Level level = livingEntity.level();
+                        if (level.isClientSide()) {
+                            return;
+                        }
+                        if (!(livingEntity instanceof Player player)){
+                            return;
+                        }
+                        StepLadderItem.buildBlocks(player, stack, level);
+                    }
+                },
+                ModItems.STEP_LADDER.asItem()
+        );
     }
 }
+

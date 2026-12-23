@@ -17,6 +17,7 @@ import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.block.custom.ConductBlock;
 import net.star.copperoverthrow.block.custom.CopperScaffoldingBlock;
 import net.star.copperoverthrow.block.custom.HologramBlock;
+import net.star.copperoverthrow.block.custom.StepLadderBlock;
 import net.star.copperoverthrow.item.ModItems;
 
 import java.util.Collections;
@@ -76,6 +77,18 @@ public class ModBlocks {
                     .noLootTable()
                     .noTerrainParticles()
                     .air()));
+
+    public static final DeferredBlock<StepLadderBlock> STEP_LADDER_BLOCK = registerBlock("step_ladder_block",
+            () -> new StepLadderBlock(BlockBehaviour.Properties.of()
+                    .instabreak()
+                    .noTerrainParticles()
+                    .noCollission()
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops()
+                    .isValidSpawn(Blocks::never)
+                    .pushReaction(PushReaction.DESTROY)
+                    .sound(SoundType.COPPER)
+                    .dynamicShape()));
 
     public static final DeferredBlock<HologramBlock> HOLOGRAM_BLOCK = registerBlock("hologram_block",
             () -> new HologramBlock(BlockBehaviour.Properties.of()

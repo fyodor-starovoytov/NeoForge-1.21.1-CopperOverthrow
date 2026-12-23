@@ -43,7 +43,7 @@ public class KeyClientTickEvent {
         while (ModKeymappings.PRESS_CTRL_Z.get().consumeClick()){
             ItemStack stack = CtrlZItem.getCtrlZ(player.getInventory());
 
-            if (stack.is(ModItems.CTRL_Z_ARROW)){
+            if (stack.is(ModItems.CTRL_Z)){
                 ClientLevel level = Minecraft.getInstance().level;
                 PacketDistributor.sendToServer(new KeyData(2, false));
             }

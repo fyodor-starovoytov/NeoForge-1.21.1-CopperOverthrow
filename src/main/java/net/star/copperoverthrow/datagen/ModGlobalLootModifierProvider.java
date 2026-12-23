@@ -25,7 +25,7 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                                 new LootTableIdCondition.Builder(BuiltInLootTables.END_CITY_TREASURE.location()).build(),
                                 LootItemRandomChanceCondition.randomChance(0.20f).build()
                         },
-                        ModItems.CTRL_Z_ARROW.get()
+                        ModItems.CTRL_Z.get()
                 )
         );
 
@@ -35,7 +35,7 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                                 new LootTableIdCondition.Builder(BuiltInLootTables.SIMPLE_DUNGEON.location()).build(),
                                 LootItemRandomChanceCondition.randomChance(0.5f).build()
                         },
-                        ModItems.CTRL_Z_ARROW.get()
+                        ModItems.CTRL_Z.get()
                 )
         );
     }

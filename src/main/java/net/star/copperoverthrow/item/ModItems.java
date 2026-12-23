@@ -27,8 +27,11 @@ public class ModItems {
     public static final DeferredItem<Item> BEE_CATCHER = ITEMS.register("bee_catcher",
             () -> new BeeCatcherItem(new Properties().stacksTo(1)));
 
-    public static final DeferredItem<Item> CTRL_Z_ARROW = ITEMS.register("ctrl_z",
+    public static final DeferredItem<Item> CTRL_Z = ITEMS.register("ctrl_z",
             () -> new CtrlZItem(new Properties().stacksTo(1)));
+
+    public static final DeferredItem<Item> STEP_LADDER = ITEMS.register("step_ladder",
+            () -> new StepLadderItem(new Properties().stacksTo(1)));
 
     public static final DeferredItem<Item> COPPER_SEXTANT = ITEMS.register("copper_sextant",
             () -> new CopperSextant(new Properties().durability(727).stacksTo(1)));

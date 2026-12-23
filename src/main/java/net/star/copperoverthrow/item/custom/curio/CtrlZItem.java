@@ -40,12 +40,12 @@ public class CtrlZItem extends Item {
 
     public static ItemStack getCtrlZ(Inventory inv) {
         if (CopperOverthrow.CURIOS_LOADED){
-            return CuriosCompat.findFirstCurio(inv.player, ModItems.CTRL_Z_ARROW.get());
+            return CuriosCompat.findFirstCurio(inv.player, ModItems.CTRL_Z.get());
         }
         else {
             for (int i = 0; i < inv.getContainerSize(); i++) {
                 ItemStack stack = inv.getItem(i);
-                if (stack.is(ModItems.CTRL_Z_ARROW.get())) {
+                if (stack.is(ModItems.CTRL_Z.get())) {
                     return stack;
                 }
             }

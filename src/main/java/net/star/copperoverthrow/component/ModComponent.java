@@ -17,6 +17,7 @@ import net.star.copperoverthrow.CopperOverthrow;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.UnaryOperator;
 
 public class ModComponent {
@@ -43,8 +44,8 @@ public class ModComponent {
             register("temporal_blockpos_offset_list", builder -> builder.persistent(BlockPos.CODEC.listOf()));
 
     public static final Codec<BlockPos> STRING_BLOCKPOS_CODEC = Codec.STRING.xmap(
-            s -> BlockPos.of(Long.parseLong(s)),   // Reading back: String -> long -> BlockPos
-            pos -> Long.toString(pos.asLong())     // Saving:       BlockPos -> long -> String
+            s -> BlockPos.of(Long.parseLong(s)),
+            pos -> Long.toString(pos.asLong())
     );
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Map<BlockPos, BlockState>>> BLOCKSTATE_MAP =

@@ -50,7 +50,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.BEE_CATCHER);
 
                         output.accept(ModItems.COPPER_GLOWING_GOGGLES);
-                        output.accept(ModItems.CTRL_Z_ARROW);
+                        output.accept(ModItems.CTRL_Z);
 
 
                     }).build());

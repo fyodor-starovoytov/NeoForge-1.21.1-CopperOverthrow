@@ -27,7 +27,8 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.COPPER_GLOWING_GOGGLES.get());
 
         tag(ModTags.Items.CURIOS_CHARM)
-                .add(ModItems.CTRL_Z_ARROW.get());
+                .add(ModItems.CTRL_Z.get())
+                .add(ModItems.STEP_LADDER.get());
 
         tag(ItemTags.DURABILITY_ENCHANTABLE)
                 .addTag(ModTags.Items.C_TOOLS_BUILDERS)
