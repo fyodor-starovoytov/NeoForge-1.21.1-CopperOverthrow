@@ -76,6 +76,10 @@ public class ModItems {
             () -> new CrashHelmetArmorItem(ModArmorMaterials.CRASH_HELMET, ArmorItem.Type.HELMET,
                     new Properties().durability(ArmorItem.Type.HELMET.getDurability(25))));
 
+    public static final DeferredItem<ArmorItem> HOLOGRAM_MONOCLE = ITEMS.register("hologram_monocle",
+            () -> new HologramMonocleArmorItem(ModArmorMaterials.STEPPER_ARMOR, ArmorItem.Type.HELMET,
+                    new Properties().durability(ArmorItem.Type.HELMET.getDurability(10))));
+
     public static final DeferredItem<ArmorItem> COPPER_EXOSKELETON = ITEMS.register("copper_exoskeleton",
             () -> new CopperExoskeletonArmorItem(ModArmorMaterials.STEPPER_ARMOR, ArmorItem.Type.CHESTPLATE,
                     new Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(25))));

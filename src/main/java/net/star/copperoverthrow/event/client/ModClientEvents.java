@@ -6,6 +6,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.star.copperoverthrow.CopperOverthrow;
+import net.star.copperoverthrow.item.armor.client.model.HologramMonocleModel;
 import net.star.copperoverthrow.util.SpyglassArmpose;
 import net.star.copperoverthrow.item.ModItems;
 import net.star.copperoverthrow.item.armor.client.ArmorClientExtension;
@@ -23,6 +24,7 @@ public class ModClientEvents {
         event.registerItem(new ArmorClientExtension(new SimpleModelProvider(CrashHelmetModel::createBodyLayer, CrashHelmetModel::new)), ModItems.CRASH_HELMET);
         event.registerItem(new ArmorClientExtension(new SimpleModelProvider(GlowingGogglesModel::createBodyLayer, GlowingGogglesModel::new)), ModItems.COPPER_GLOWING_GOGGLES);
         event.registerItem(new ArmorClientExtension(new SimpleModelProvider(CopperExoskeletonModel::createBodyLayer, CopperExoskeletonModel::new)), ModItems.COPPER_EXOSKELETON);
+        event.registerItem(new ArmorClientExtension(new SimpleModelProvider(HologramMonocleModel::createBodyLayer, HologramMonocleModel::new)), ModItems.HOLOGRAM_MONOCLE);
 
         event.registerItem(SpyglassArmpose.INSTANCE, ModItems.COPPER_SEXTANT.get());
         event.registerItem(SpyglassArmpose.INSTANCE, ModItems.COPPER_LONG_RULER.get());

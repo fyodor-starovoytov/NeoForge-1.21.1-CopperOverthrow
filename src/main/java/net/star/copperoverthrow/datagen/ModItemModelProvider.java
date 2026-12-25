@@ -50,6 +50,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.CRASH_HELMET.get());
         basicItem(ModItems.COPPER_GLOWING_GOGGLES.get());
         basicItem(ModItems.COPPER_EXOSKELETON.get());
+        basicItem(ModItems.HOLOGRAM_MONOCLE.get());
         basicItem(ModItems.CTRL_Z.get());
         basicItem(ModItems.STEP_LADDER.get());
     }
