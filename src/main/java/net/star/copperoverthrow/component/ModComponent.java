@@ -34,6 +34,9 @@ public class ModComponent {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Direction>> TEMPORAL_DIRECTION =
             register("temporal_direction", builder -> builder.persistent(Direction.CODEC));
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<BlockState>>> BLOCKSTATE_LIST =
+            register("blockstate_list", builder -> builder.persistent(BlockState.CODEC.listOf()));
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<BlockPos>>> TEMPORAL_BLOCKPOS_LIST =
             register("temporal_blockpos_list", builder -> builder.persistent(BlockPos.CODEC.listOf()));
 
@@ -55,10 +58,6 @@ public class ModComponent {
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Block>> TARGET_BLOCK =
             register("target_block", builder -> builder.persistent(BuiltInRegistries.BLOCK.byNameCodec())
-                    .networkSynchronized(ByteBufCodecs.registry(Registries.BLOCK)));
-
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Block>> LAST_TARGET_BLOCK =
-            register("last_target_block", builder -> builder.persistent(BuiltInRegistries.BLOCK.byNameCodec())
                     .networkSynchronized(ByteBufCodecs.registry(Registries.BLOCK)));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> IS_USED =

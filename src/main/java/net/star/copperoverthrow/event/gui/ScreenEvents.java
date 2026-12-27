@@ -17,7 +17,6 @@ import net.star.copperoverthrow.item.ModItems;
 @EventBusSubscriber(modid = CopperOverthrow.MOD_ID)
 public class ScreenEvents {
     //TODO: ADD CUSTOM FONT
-    //TODO: INSTEAD RENDER AT INVENTORY SIDE A BONUS SCREEN.
 
     private static final int BUTTON_WIDTH = 6;
     private static final int BUTTON_HEIGHT = 6;
