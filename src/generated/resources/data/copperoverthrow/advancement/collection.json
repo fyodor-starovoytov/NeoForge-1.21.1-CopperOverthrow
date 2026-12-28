@@ -1,0 +1,41 @@
+{
+  "parent": "copperoverthrow:copper_ingot",
+  "criteria": {
+    "has_collection": {
+      "conditions": {
+        "items": [
+          {
+            "items": "copperoverthrow:ctrl_z"
+          },
+          {
+            "items": "copperoverthrow:step_ladder"
+          },
+          {
+            "items": "copperoverthrow:hologram_monocle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.copperoverthrow.collector.description"
+    },
+    "frame": "goal",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "copperoverthrow:hologram_monocle"
+    },
+    "title": {
+      "translate": "advancements.copperoverthrow.collector.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_collection"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

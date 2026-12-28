@@ -2,8 +2,10 @@
   "entries": [
     "copperoverthrow:cancel_arrow_to_end_city",
     "copperoverthrow:cancel_arrow_to_simple_dungeon",
-    "copperoverthrow:step_ladder_to_end_city",
-    "copperoverthrow:step_ladder_to_simple_dungeon"
+    "copperoverthrow:step_ladder_to_bastion",
+    "copperoverthrow:step_ladder_to_nether_fortress",
+    "copperoverthrow:hologram_monocle_to_buried_treasure",
+    "copperoverthrow:hologram_monocle_to_shipwreck"
   ],
   "replace": false
 }

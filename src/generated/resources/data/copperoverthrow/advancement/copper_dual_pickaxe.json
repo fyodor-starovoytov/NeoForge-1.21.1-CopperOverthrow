@@ -1,0 +1,33 @@
+{
+  "parent": "copperoverthrow:copper_ingot",
+  "criteria": {
+    "has_copper_pickaxe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "copperoverthrow:copper_double_pickaxes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.copperoverthrow.copper_dual_pickaxes.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "copperoverthrow:copper_double_pickaxes"
+    },
+    "title": {
+      "translate": "advancements.copperoverthrow.copper_dual_pickaxes.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_copper_pickaxe"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

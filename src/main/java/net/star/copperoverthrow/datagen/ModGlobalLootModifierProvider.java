@@ -39,23 +39,43 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                 )
         );
 
-        this.add("step_ladder_to_end_city",
+        this.add("step_ladder_to_bastion",
                 new AddItemModifier(
                         new LootItemCondition[]{
                                 new LootTableIdCondition.Builder(BuiltInLootTables.BASTION_TREASURE.location()).build(),
                                 LootItemRandomChanceCondition.randomChance(0.20f).build()
                         },
-                        ModItems.CTRL_Z.get()
+                        ModItems.STEP_LADDER.get()
                 )
         );
 
-        this.add("step_ladder_to_simple_dungeon",
+        this.add("step_ladder_to_nether_fortress",
                 new AddItemModifier(
                         new LootItemCondition[]{
                                 new LootTableIdCondition.Builder(BuiltInLootTables.NETHER_BRIDGE.location()).build(),
                                 LootItemRandomChanceCondition.randomChance(0.10f).build()
                         },
-                        ModItems.CTRL_Z.get()
+                        ModItems.STEP_LADDER.get()
+                )
+        );
+
+        this.add("hologram_monocle_to_buried_treasure",
+                new AddItemModifier(
+                        new LootItemCondition[]{
+                                new LootTableIdCondition.Builder(BuiltInLootTables.BURIED_TREASURE.location()).build(),
+                                LootItemRandomChanceCondition.randomChance(0.20f).build()
+                        },
+                        ModItems.HOLOGRAM_MONOCLE.get()
+                )
+        );
+
+        this.add("hologram_monocle_to_shipwreck",
+                new AddItemModifier(
+                        new LootItemCondition[]{
+                                new LootTableIdCondition.Builder(BuiltInLootTables.SHIPWRECK_TREASURE.location()).build(),
+                                LootItemRandomChanceCondition.randomChance(0.20f).build()
+                        },
+                        ModItems.HOLOGRAM_MONOCLE.get()
                 )
         );
     }

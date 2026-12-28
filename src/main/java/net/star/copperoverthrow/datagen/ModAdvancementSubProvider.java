@@ -63,7 +63,7 @@ public class ModAdvancementSubProvider implements AdvancementProvider.Advancemen
                         true,
                         false
                 )
-                .addCriterion("has_artist", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.COPPER_FILL_BUCKET.get(), ModItems.COPPER_SEXTANT.get(), ModItems.COPPER_LONG_RULER.get(), ModItems.COPPER_ERASER.get()))
+                .addCriterion("has_artist", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.COPPER_FILL_BUCKET.get(), ModItems.COPPER_SEXTANT.get(), ModItems.COPPER_LONG_RULER.get(), ModItems.COPPER_ERASER.get(), ModItems.COPPER_COPY_HAND))
                 .save(saver, ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "artist"), existingFileHelper);
 
 
@@ -158,5 +158,37 @@ public class ModAdvancementSubProvider implements AdvancementProvider.Advancemen
                 )
                 .addCriterion("has_hammer", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.COPPER_HAMMER.get()))
                 .save(saver, ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "copper_hammer"), existingFileHelper);
+
+
+        AdvancementHolder copperDualPickaxes = Advancement.Builder.advancement()
+                .parent(copperIngotAdv)
+                .display(
+                        ModItems.COPPER_DOUBLE_PICKAXES.get(),
+                        Component.translatable("advancements.copperoverthrow.copper_dual_pickaxes.title"),
+                        Component.translatable("advancements.copperoverthrow.copper_dual_pickaxes.description"),
+                        null,
+                        AdvancementType.TASK,
+                        true,
+                        true,
+                        false
+                )
+                .addCriterion("has_copper_pickaxe", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.COPPER_DOUBLE_PICKAXES.get()))
+                .save(saver, ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "copper_dual_pickaxe"), existingFileHelper);
+
+        AdvancementHolder collector = Advancement.Builder.advancement()
+                .parent(copperIngotAdv)
+                .display(
+                        ModItems.HOLOGRAM_MONOCLE.get(),
+                        Component.translatable("advancements.copperoverthrow.collector.title"),
+                        Component.translatable("advancements.copperoverthrow.collector.description"),
+                        null,
+                        AdvancementType.GOAL,
+                        true,
+                        true,
+                        true
+                )
+                .addCriterion("has_collection", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.CTRL_Z.get(), ModItems.STEP_LADDER.get(), ModItems.HOLOGRAM_MONOCLE.get()))
+                .save(saver, ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "collection"), existingFileHelper);
+
     }
 }

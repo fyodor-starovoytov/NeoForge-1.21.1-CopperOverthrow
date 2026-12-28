@@ -3,12 +3,12 @@
   "conditions": [
     {
       "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:chests/nether_bridge"
+      "loot_table_id": "minecraft:chests/bastion_treasure"
     },
     {
-      "chance": 0.1,
+      "chance": 0.2,
       "condition": "minecraft:random_chance"
     }
   ],
-  "item": "copperoverthrow:ctrl_z"
+  "item": "copperoverthrow:step_ladder"
 }

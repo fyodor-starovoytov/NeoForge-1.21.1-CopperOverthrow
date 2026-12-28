@@ -103,5 +103,9 @@
   "key.copperoverthrow.r_45": "Rotate Hologram 45 degrees",
   "key.copperoverthrow.ctrl_z": "Cancel last done block-related action",
 
-  "gui.tooltip.monocle_button": "Monocle Settings"
+  "gui.tooltip.monocle_button": "Monocle Settings",
+  "advancements.copperoverthrow.copper_dual_pickaxes.title": "I Possess Speeeeeeeed",
+  "advancements.copperoverthrow.copper_dual_pickaxes.description": "Craft Copper Dual Pickaxes",
+  "advancements.copperoverthrow.collector.title": "Collector",
+  "advancements.copperoverthrow.collector.description": "Become Taneleer Tivan"
 }
