@@ -1,5 +1,5 @@
 {
-  "parent": "copperoverthrow:copper_ingot",
+  "parent": "copperoverthrow:copper_dual_pickaxe",
   "criteria": {
     "has_mining": {
       "conditions": {
