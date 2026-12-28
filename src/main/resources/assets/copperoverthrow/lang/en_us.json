@@ -101,5 +101,7 @@
 
   "key.copperoverthrow.r": "Rotate Hologram 90 degrees",
   "key.copperoverthrow.r_45": "Rotate Hologram 45 degrees",
-  "key.copperoverthrow.ctrl_z": "Cancel last done block-related action"
+  "key.copperoverthrow.ctrl_z": "Cancel last done block-related action",
+
+  "gui.tooltip.monocle_button": "Monocle Settings"
 }
