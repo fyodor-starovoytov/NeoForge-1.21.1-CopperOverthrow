@@ -11,9 +11,14 @@ public class ClientConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public static final ModConfigSpec.BooleanValue GOGGLES_GREEN_OVERLAY = BUILDER
-            .comment("Whether copper glowing goggles will apply green overlay when equipped. Default: TRUE")
+            .comment("Whether Copper Glowing Goggles will apply green overlay when equipped. Default: TRUE")
             .translation("copperoverthrow.config.goggles_green_overlay")
             .define("gogglesOverlayBoolean", true);
+
+    public static final ModConfigSpec.BooleanValue MONOCLE_BLUE_OVERLAY = BUILDER
+            .comment("Whether Hologram Monocle will apply blue overlay when equipped. Default: FALSE")
+            .translation("copperoverthrow.config.monocle_blue_overlay")
+            .define("monocleOverlayBoolean", false);
 
     public static final ModConfigSpec.BooleanValue RENDER_TARGET_BLOCK = BUILDER
             .comment("Whether Hologram Tools should render their target Hologram Block. Default: TRUE")

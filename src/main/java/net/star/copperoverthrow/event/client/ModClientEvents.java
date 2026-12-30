@@ -1,11 +1,16 @@
 package net.star.copperoverthrow.event.client;
 
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.star.copperoverthrow.CopperOverthrow;
+import net.star.copperoverthrow.event.client.draw.GogglesOverlayLayeredDrawEvent;
+import net.star.copperoverthrow.event.client.draw.MonocleOverlayLayeredDrawEvent;
 import net.star.copperoverthrow.item.armor.client.model.HologramMonocleModel;
 import net.star.copperoverthrow.util.SpyglassArmpose;
 import net.star.copperoverthrow.item.ModItems;
@@ -35,5 +40,21 @@ public class ModClientEvents {
     public static void onRegisterKeyBind(RegisterKeyMappingsEvent event){
         event.register(ModKeymappings.PRESS_R.get());
         event.register(ModKeymappings.PRESS_CTRL_Z.get());
+    }
+
+
+    @SubscribeEvent
+    public static void registerGuiLayers(RegisterGuiLayersEvent event) {
+        event.registerBelow(
+                VanillaGuiLayers.CAMERA_OVERLAYS,
+                ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "goggles_overlay"),
+                new GogglesOverlayLayeredDrawEvent()
+        );
+
+        event.registerBelow(
+                VanillaGuiLayers.CAMERA_OVERLAYS,
+                ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "monocle_overlay"),
+                new MonocleOverlayLayeredDrawEvent()
+        );
     }
 }

@@ -1,18 +1,12 @@
-package net.star.copperoverthrow.event.client;
+package net.star.copperoverthrow.event.client.draw;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.star.copperoverthrow.ClientConfig;
 import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.CommonConfig;
@@ -20,7 +14,6 @@ import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.item.ModItems;
 import net.star.copperoverthrow.compat.CuriosCompat;
 
-@EventBusSubscriber(modid = CopperOverthrow.MOD_ID, value = Dist.CLIENT)
 public class GogglesOverlayLayeredDrawEvent implements LayeredDraw.Layer {
 
     @Override
@@ -58,14 +51,5 @@ public class GogglesOverlayLayeredDrawEvent implements LayeredDraw.Layer {
 
             guiGraphics.fill(0, 0, width, height, color);
         }
-    }
-
-    @SubscribeEvent
-    public static void registerGuiLayers(RegisterGuiLayersEvent event) {
-        event.registerBelow(
-                VanillaGuiLayers.CAMERA_OVERLAYS,
-                ResourceLocation.fromNamespaceAndPath(CopperOverthrow.MOD_ID, "goggles_overlay"),
-                new GogglesOverlayLayeredDrawEvent()
-        );
     }
 }
