@@ -23,7 +23,7 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                 new AddItemModifier(
                         new LootItemCondition[]{
                                 new LootTableIdCondition.Builder(BuiltInLootTables.END_CITY_TREASURE.location()).build(),
-                                LootItemRandomChanceCondition.randomChance(0.20f).build()
+                                LootItemRandomChanceCondition.randomChance(0.30f).build()
                         },
                         ModItems.CTRL_Z.get()
                 )
@@ -43,7 +43,7 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                 new AddItemModifier(
                         new LootItemCondition[]{
                                 new LootTableIdCondition.Builder(BuiltInLootTables.BASTION_TREASURE.location()).build(),
-                                LootItemRandomChanceCondition.randomChance(0.20f).build()
+                                LootItemRandomChanceCondition.randomChance(0.25f).build()
                         },
                         ModItems.STEP_LADDER.get()
                 )
@@ -53,7 +53,7 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                 new AddItemModifier(
                         new LootItemCondition[]{
                                 new LootTableIdCondition.Builder(BuiltInLootTables.NETHER_BRIDGE.location()).build(),
-                                LootItemRandomChanceCondition.randomChance(0.10f).build()
+                                LootItemRandomChanceCondition.randomChance(0.20f).build()
                         },
                         ModItems.STEP_LADDER.get()
                 )
@@ -73,6 +73,16 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                 new AddItemModifier(
                         new LootItemCondition[]{
                                 new LootTableIdCondition.Builder(BuiltInLootTables.SHIPWRECK_TREASURE.location()).build(),
+                                LootItemRandomChanceCondition.randomChance(0.20f).build()
+                        },
+                        ModItems.HOLOGRAM_MONOCLE.get()
+                )
+        );
+
+        this.add("hologram_monocle_to_shipwreck1",
+                new AddItemModifier(
+                        new LootItemCondition[]{
+                                new LootTableIdCondition.Builder(BuiltInLootTables.SHIPWRECK_SUPPLY.location()).build(),
                                 LootItemRandomChanceCondition.randomChance(0.20f).build()
                         },
                         ModItems.HOLOGRAM_MONOCLE.get()
