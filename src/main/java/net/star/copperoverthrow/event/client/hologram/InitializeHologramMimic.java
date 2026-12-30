@@ -11,7 +11,7 @@ import net.star.copperoverthrow.item.ModItems;
 
 @EventBusSubscriber(modid = CopperOverthrow.MOD_ID, value = Dist.CLIENT)
 public class InitializeHologramMimic {
-    private static boolean showAltTexture = false;
+    public static boolean showAltTexture = false;
 
     public static boolean shouldShowAlt() {
         return showAltTexture;

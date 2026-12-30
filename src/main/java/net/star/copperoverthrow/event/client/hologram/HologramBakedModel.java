@@ -6,10 +6,13 @@ import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
@@ -18,6 +21,7 @@ import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.event.client.hologram.InitializeHologramMimic;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.List;
 
 public class HologramBakedModel extends BakedModelWrapper<BakedModel> {
@@ -42,10 +46,25 @@ public class HologramBakedModel extends BakedModelWrapper<BakedModel> {
             return null;
         }
 
-        ItemStack stack = player.getItemBySlot(EquipmentSlot.HEAD);
-        List<BlockState> states = stack.get(ModComponent.BLOCKSTATE_LIST.get());
 
-        if (states != null && this.index >= 0 && this.index < states.size()) {
+        ItemStack stack = player.getItemBySlot(EquipmentSlot.HEAD);
+        ItemContainerContents contents = stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
+        if (contents == ItemContainerContents.EMPTY) return null;
+
+        List<BlockState> states = new ArrayList<>(3);
+
+        for (int i = 0; i < 3; i++) {
+            if (i < contents.getSlots()) {
+                ItemStack slotStack = contents.getStackInSlot(i);
+                if (slotStack.getItem() instanceof BlockItem blockItem) {
+                    states.add(blockItem.getBlock().defaultBlockState());
+                    continue;
+                }
+            }
+            states.add(null);
+        }
+
+        if (this.index >= 0 && this.index < states.size()) {
             BlockState chosen = states.get(this.index);
             if (chosen != null) {
                 return chosen;

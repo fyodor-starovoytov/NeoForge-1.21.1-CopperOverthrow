@@ -56,7 +56,6 @@ public class ClientPayloadHandler {
             if (!context.player().level().isClientSide) CtrlZItem.cancelAction(stack, context.player().level(), player);
         }
     }
-
     private static int[] rotateClockWise45(int x, int y) {
         double radians = Math.toRadians(45);
         double cos = Math.cos(radians);
