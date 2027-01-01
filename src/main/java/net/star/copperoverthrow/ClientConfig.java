@@ -25,6 +25,10 @@ public class ClientConfig {
             .translation("copperoverthrow.config.target_block_render")
             .define("renderTargetBlock", true);
 
+    public static final ModConfigSpec.BooleanValue SHOULD_RENDER_CUSTOM_TOOLTIP = BUILDER
+            .comment("Whether Copper Overthrow items will have custom tooltip. Default: TRUE")
+            .translation("copperoverthrow.config.custom_tooltip")
+            .define("customTooltip", true);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 
