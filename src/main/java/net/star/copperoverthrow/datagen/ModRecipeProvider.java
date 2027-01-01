@@ -223,16 +223,6 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('B', Tags.Items.STORAGE_BLOCKS_COPPER)
                 .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COPPER_GLOWING_GOGGLES.get(), 1)
-                .pattern("BBB")
-                .pattern("D D")
-                .pattern("CDC")
-                .define('B', Tags.Items.LEATHERS)
-                .define('C', Items.GLOW_INK_SAC)
-                .define('D', Tags.Items.INGOTS_COPPER)
-
-                .unlockedBy("has_copper", has(Items.COPPER_INGOT)).save(recipeOutput);
-
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.COPPER_EXOSKELETON.get(), 1)
                 .pattern("A A")
                 .pattern("ECE")

@@ -6,7 +6,8 @@
     "copperoverthrow:step_ladder_to_nether_fortress",
     "copperoverthrow:hologram_monocle_to_buried_treasure",
     "copperoverthrow:hologram_monocle_to_shipwreck",
-    "copperoverthrow:hologram_monocle_to_shipwreck1"
+    "copperoverthrow:hologram_monocle_to_shipwreck1",
+    "copperoverthrow:glowing_goggles_to_cave"
   ],
   "replace": false
 }

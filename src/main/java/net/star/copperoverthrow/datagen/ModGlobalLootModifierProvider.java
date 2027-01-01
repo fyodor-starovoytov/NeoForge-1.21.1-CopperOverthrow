@@ -88,5 +88,25 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                         ModItems.HOLOGRAM_MONOCLE.get()
                 )
         );
+
+        this.add("glowing_goggles_to_cave",
+                new AddItemModifier(
+                        new LootItemCondition[]{
+                                new LootTableIdCondition.Builder(BuiltInLootTables.ABANDONED_MINESHAFT.location()).build(),
+                                LootItemRandomChanceCondition.randomChance(0.25f).build()
+                        },
+                        ModItems.COPPER_GLOWING_GOGGLES.get()
+                )
+        );
+
+        this.add("glowing_goggles_to_cave",
+                new AddItemModifier(
+                        new LootItemCondition[]{
+                                new LootTableIdCondition.Builder(BuiltInLootTables.SIMPLE_DUNGEON.location()).build(),
+                                LootItemRandomChanceCondition.randomChance(0.20f).build()
+                        },
+                        ModItems.COPPER_GLOWING_GOGGLES.get()
+                )
+        );
     }
 }
