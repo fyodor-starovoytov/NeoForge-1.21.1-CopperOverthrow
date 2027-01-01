@@ -50,10 +50,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.BEE_CATCHER);
 
                         output.accept(ModItems.COPPER_GLOWING_GOGGLES);
-                        output.accept(ModItems.CTRL_Z);
-                        output.accept(ModItems.STEP_LADDER);
                         output.accept(ModItems.HOLOGRAM_MONOCLE);
-
+                        output.accept(ModItems.STEP_LADDER);
+                        output.accept(ModItems.CTRL_Z);
 
                     }).build());
 
