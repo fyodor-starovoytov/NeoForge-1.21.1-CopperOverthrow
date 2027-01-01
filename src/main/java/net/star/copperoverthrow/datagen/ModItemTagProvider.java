@@ -24,7 +24,8 @@ public class ModItemTagProvider extends ItemTagsProvider {
     protected void addTags(HolderLookup.Provider provider) {
 
         tag(ModTags.Items.CURIOS_HEAD)
-                .add(ModItems.COPPER_GLOWING_GOGGLES.get());
+                .add(ModItems.COPPER_GLOWING_GOGGLES.get())
+                .add(ModItems.HOLOGRAM_MONOCLE.get());
 
         tag(ModTags.Items.CURIOS_CHARM)
                 .add(ModItems.CTRL_Z.get())
@@ -38,6 +39,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .addTag(ModTags.Items.C_TOOLS_PAXELS)
                 .add(ModItems.CRASH_HELMET.get())
                 .add(ModItems.COPPER_GLOWING_GOGGLES.get())
+                .add(ModItems.HOLOGRAM_MONOCLE.get())
                 .add(ModItems.COPPER_EXOSKELETON.get())
                 .add(ModItems.COPPER_STEPPER_BOOTS.get())
                 .add(ModItems.COPPER_STEPPER_LEGGINGS.get())

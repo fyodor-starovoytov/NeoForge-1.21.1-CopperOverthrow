@@ -78,5 +78,17 @@ public final class CuriosCompat {
                 ModItems.STEP_LADDER.asItem()
         );
     }
+
+    public static ItemStack getCurioStack(Player player, String curioId, int slotIndex) {
+        return CuriosApi.getCuriosInventory(player)
+                .flatMap(inv -> inv.getStacksHandler(curioId))
+                .map(handler -> {
+                    if (slotIndex >= 0 && slotIndex < handler.getStacks().getSlots()) {
+                        return handler.getStacks().getStackInSlot(slotIndex);
+                    }
+                    return ItemStack.EMPTY;
+                })
+                .orElse(ItemStack.EMPTY);
+    }
 }
 

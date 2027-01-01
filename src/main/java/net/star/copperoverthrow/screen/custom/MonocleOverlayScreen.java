@@ -51,9 +51,6 @@ public class MonocleOverlayScreen extends AbstractContainerScreen<MonocleMenu> {
 
 
             boolean hasMonocle = this.minecraft.player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.HOLOGRAM_MONOCLE.get());
-            if (hasMonocle) {
-                this.minecraft.levelRenderer.allChanged();
-            }
             this.minecraft.setScreen(new InventoryScreen(this.minecraft.player));
         }
 

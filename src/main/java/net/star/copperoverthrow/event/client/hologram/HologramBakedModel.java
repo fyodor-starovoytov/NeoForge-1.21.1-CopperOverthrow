@@ -17,8 +17,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.data.ModelData;
+import net.star.copperoverthrow.CopperOverthrow;
+import net.star.copperoverthrow.compat.CuriosCompat;
 import net.star.copperoverthrow.component.ModComponent;
 import net.star.copperoverthrow.event.client.hologram.InitializeHologramMimic;
+import net.star.copperoverthrow.item.ModItems;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -46,9 +49,16 @@ public class HologramBakedModel extends BakedModelWrapper<BakedModel> {
             return null;
         }
 
+        ItemStack helmetStack = player.getItemBySlot(EquipmentSlot.HEAD);
+        ItemStack activeGoggles = ItemStack.EMPTY;
 
-        ItemStack stack = player.getItemBySlot(EquipmentSlot.HEAD);
-        ItemContainerContents contents = stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
+        if (helmetStack.is(ModItems.HOLOGRAM_MONOCLE.get())) {
+            activeGoggles = helmetStack;
+        } else if (CopperOverthrow.CURIOS_LOADED) {
+            activeGoggles = CuriosCompat.findFirstCurio(player, ModItems.HOLOGRAM_MONOCLE.get());
+        }
+
+        ItemContainerContents contents = activeGoggles.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
         if (contents == ItemContainerContents.EMPTY) return null;
 
         List<BlockState> states = new ArrayList<>(3);

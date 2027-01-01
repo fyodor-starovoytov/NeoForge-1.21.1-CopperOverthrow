@@ -1,5 +1,5 @@
 package net.star.copperoverthrow.networking.packet;
-
+/*
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -47,3 +47,4 @@ public record OpenMonocleMenuPayload(int slotIndex) implements CustomPacketPaylo
         });
     }
 }
+*/

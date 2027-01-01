@@ -1,5 +1,6 @@
-package net.star.copperoverthrow.event.gui;
 
+package net.star.copperoverthrow.event.gui;
+/*
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -90,10 +91,18 @@ public class ScreenEvents {
 
         if (isMouseOver(event.getMouseX(), event.getMouseY(), X, Y, BUTTON_WIDTH, BUTTON_HEIGHT)) {
             Slot slot = containerScreen.getSlotUnderMouse();
-            if (slot != null && slot.getItem().is(ModItems.HOLOGRAM_MONOCLE)) {
+            System.out.println("SLOT UNDER MOUSE: " + slot);
+
+            if (slot != null){
+                System.out.println(slot.getItem() + " ");
+                System.out.println(slot != null && slot.getItem().is(ModItems.HOLOGRAM_MONOCLE.get()));
+            }
+
+            if (slot != null && slot.getItem().is(ModItems.HOLOGRAM_MONOCLE.get())) {
                 PacketDistributor.sendToServer(new OpenMonocleMenuPayload(slot.getContainerSlot()));
                 event.setCanceled(true);
             }
         }
     }
 }
+*/

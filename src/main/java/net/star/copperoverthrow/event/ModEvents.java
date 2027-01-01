@@ -12,7 +12,6 @@ import net.star.copperoverthrow.CopperOverthrow;
 import net.star.copperoverthrow.networking.ClientPayloadHandler;
 import net.star.copperoverthrow.networking.packet.KeyData;
 import net.star.copperoverthrow.compat.CuriosCompat;
-import net.star.copperoverthrow.networking.packet.OpenMonocleMenuPayload;
 
 @EventBusSubscriber(modid = CopperOverthrow.MOD_ID)
 public class ModEvents {
@@ -23,7 +22,7 @@ public class ModEvents {
                 .executesOn(HandlerThread.MAIN);
 
         registrar.playToServer(KeyData.TYPE, KeyData.STREAM_CODEC, ClientPayloadHandler::keyDataAction);
-        registrar.playToServer(OpenMonocleMenuPayload.TYPE, OpenMonocleMenuPayload.STREAM_CODEC, OpenMonocleMenuPayload::handle);
+//      registrar.playToServer(OpenMonocleMenuPayload.TYPE, OpenMonocleMenuPayload.STREAM_CODEC, OpenMonocleMenuPayload::handle);
     }
 
     @SubscribeEvent
