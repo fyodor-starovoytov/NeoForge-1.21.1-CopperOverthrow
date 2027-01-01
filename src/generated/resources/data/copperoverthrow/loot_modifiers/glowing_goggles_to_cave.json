@@ -3,10 +3,10 @@
   "conditions": [
     {
       "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:chests/simple_dungeon"
+      "loot_table_id": "minecraft:chests/abandoned_mineshaft"
     },
     {
-      "chance": 0.2,
+      "chance": 0.25,
       "condition": "minecraft:random_chance"
     }
   ],

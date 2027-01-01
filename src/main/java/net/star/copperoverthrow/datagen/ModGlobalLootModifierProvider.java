@@ -99,7 +99,7 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                 )
         );
 
-        this.add("glowing_goggles_to_cave",
+        this.add("glowing_goggles_to_simple_dungeon",
                 new AddItemModifier(
                         new LootItemCondition[]{
                                 new LootTableIdCondition.Builder(BuiltInLootTables.SIMPLE_DUNGEON.location()).build(),
